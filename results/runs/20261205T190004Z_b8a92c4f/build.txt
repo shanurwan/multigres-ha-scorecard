@@ -1,0 +1,9 @@
+build=b8a92c4f
+commit=b8a92c4fc17736fdf1fcbfb380bf1d37feefd96a
+image=ghcr.io/multigres/multigres-operator@sha256:4a35d5f86ac1e7206164d40662d4db6daa8d045ec0bb8cc6ccd6b0ddea09ba2a
+started=20261205T190004Z
+kind=v0.29.0
+drills=primary-pod-delete primary-postgres-crash primary-sidecar-kill primary-node-kill
+repeat=2
+observer=yes
+observer=yes

@@ -1,0 +1,34 @@
+{
+  "run": "b8a92c4f-20261205T190004Z-primary-pod-delete-1",
+  "attempts": 14563,
+  "acked": 14559,
+  "failed": 0,
+  "ambiguous": 4,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 2,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:03:21.575",
+  "last_event": "19:05:51.523",
+  "outages": [
+    {
+      "from": "19:03:41.665",
+      "to": "19:03:44.754",
+      "seconds": 3.089073,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1084,
+    "p50": 4,
+    "p95": 26,
+    "p99": 43
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "run": "b8a92c4f-20261205T190004Z-primary-sidecar-kill-1",
+  "attempts": 14000,
+  "acked": 13909,
+  "failed": 87,
+  "ambiguous": 4,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 3,
+  "unexpected_rows": 0,
+  "first_event": "19:14:29.082",
+  "last_event": "19:16:59.026",
+  "outages": [
+    {
+      "from": "19:14:49.183",
+      "to": "19:14:52.054",
+      "seconds": 2.870393,
+      "errors_in_window": 87,
+      "first_error": "08006 connection to server lost"
+    },
+    {
+      "from": "19:15:50.063",
+      "to": "19:15:53.178",
+      "seconds": 3.11521,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 1,
+    "57P03 database is temporarily unavailable; please retry": 82,
+    "timeout: context deadline exceeded": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1282,
+    "p50": 8,
+    "p95": 45,
+    "p99": 81
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "run": "b8a92c4f-20261205T190004Z-primary-postgres-crash-1",
+  "attempts": 14802,
+  "acked": 14654,
+  "failed": 148,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:08:53.445",
+  "last_event": "19:11:23.379",
+  "outages": [
+    {
+      "from": "19:09:13.459",
+      "to": "19:09:15.355",
+      "seconds": 1.896324,
+      "errors_in_window": 148,
+      "first_error": "08006 connection to server lost"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 4,
+    "57P03 database is temporarily unavailable; please retry": 140
+  },
+  "ok_latency_ms": {
+    "p100": 319,
+    "p50": 4,
+    "p95": 34,
+    "p99": 54
+  }
+}

@@ -1,0 +1,24 @@
+# One control plane for the scorecard's writer, and one worker per zone for the
+# cluster under test. The operator places cells by the AWS zone-id label, so
+# each worker carries it. BACKUP_DIR (a directory on the machine running Kind)
+# is mounted into every worker at /shared, so the backup volume is shared the
+# way network storage would be.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      topology.k8s.aws/zone-id: z1
+      topology.kubernetes.io/zone: z1
+    extraMounts: [{hostPath: BACKUP_DIR, containerPath: /shared}]
+  - role: worker
+    labels:
+      topology.k8s.aws/zone-id: z2
+      topology.kubernetes.io/zone: z2
+    extraMounts: [{hostPath: BACKUP_DIR, containerPath: /shared}]
+  - role: worker
+    labels:
+      topology.k8s.aws/zone-id: z3
+      topology.kubernetes.io/zone: z3
+    extraMounts: [{hostPath: BACKUP_DIR, containerPath: /shared}]

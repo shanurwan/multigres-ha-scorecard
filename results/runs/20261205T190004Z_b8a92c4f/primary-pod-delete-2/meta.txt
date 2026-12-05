@@ -1,0 +1,17 @@
+drill=primary-pod-delete
+run=b8a92c4f-20261205T190004Z-primary-pod-delete-2
+primary_before=z2
+primary_pod=demo-postgres-default-0-inf-pool-default-az2-7166e172-0
+primary_node=scorecard-worker2
+t_fault=1796497587.214
+primary_after=z3
+archive_ok=yes
+archive_s=3.6
+archive_failed=0
+archive_contiguous=yes
+archive_timelines=4
+archive_segments=9
+archive_gaps=0
+history_missing=0
+timeline_jumps=0
+t_end=1796497731.216
