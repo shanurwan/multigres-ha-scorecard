@@ -46,7 +46,7 @@ The pod-delete and postgres-crash drills overlap the end-to-end tests in [multig
 - Cluster: one shard, one pooler per zone, `MULTI_CELL_AT_LEAST_2`, filesystem backups on a directory shared by all three workers (Kind has no network storage).
 - Operator: the `install.yaml` attached to the `current` release, checked against the commit in the release notes. The observer is built from the same operator commit.
 
-Limits: Kind is not a cloud. There is no real network or disk, and backups go to a shared directory, so the S3 path is not exercised.
+Limits: Kind is not a cloud. There is no real network or disk, and backups go to a shared directory, so the S3 path is not exercised. Once a month the newest scored build also runs a shorter campaign (a zone cut off, a node isolated, a full disk) on a three-zone EKS cluster: [monthly results](https://github.com/shanurwan/multigres-eks-drills/tree/main/monthly/results).
 
 ## Run it
 
