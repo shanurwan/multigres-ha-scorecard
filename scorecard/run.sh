@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# Score one Multigres operator `current` build.
+#
+# Deploys the build on a fresh Kind cluster, runs each drill REPEAT times with
+# a writer recording every acknowledged insert, appends one row per run to
+# results/scorecard.csv, rebuilds the page, and deletes the cluster.
+#
+#   scorecard/run.sh                                  newest build; skip if already scored
+#   FORCE=1 scorecard/run.sh                          score it again
+#   DRILLS=primary-pod-delete REPEAT=1 scorecard/run.sh
+#   KEEP=1 scorecard/run.sh                           leave the cluster up afterwards
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "$here/.." && pwd)"
+. "$here/lib.sh"
+
+DRILLS="${DRILLS:-primary-pod-delete primary-node-kill}"
+REPEAT="${REPEAT:-2}"
+WRITE_FOR="${WRITE_FOR:-150}"   # seconds of writes per drill
+FAULT_AT="${FAULT_AT:-20}"      # seconds into the writes
+NODE_DOWN="${NODE_DOWN:-90}"    # seconds a killed node stays down
+CLUSTER=scorecard
+export KUBECONFIG="$root/.kubeconfig"
+
+# A Kind node that restarts with the default inotify limits brings kube-proxy back
+# with "too many open files", which breaks Services on that node. That would be
+# scored as a Multigres failure, so refuse to run.
+if [ "$(sysctl -n fs.inotify.max_user_instances)" -lt 512 ]; then
+  echo "raise fs.inotify.max_user_instances to 512+ (and max_user_watches to 524288+) first" >&2; exit 1
+fi
+
+# --- which build ----------------------------------------------------------------
+rel="$(curl -fsSL https://api.github.com/repos/multigres/multigres-operator/releases/tags/current)"
+commit="$(printf '%s' "$rel" | python3 -c 'import json,re,sys; b=json.load(sys.stdin)["body"]; print(re.search(r"\*\*Commit:\*\* `([0-9a-f]{40})`", b).group(1))')"
+build="${commit:0:8}"
+if [ -z "${FORCE:-}" ] && grep -q ",$build," "$root/results/scorecard.csv" 2>/dev/null; then
+  echo "build $build already scored"; exit 0
+fi
+started="$(date -u +%Y%m%dT%H%M%SZ)"
+out="$root/results/runs/${started}_$build"
+mkdir -p "$out"
+for a in install.yaml image.txt; do
+  curl -fsSL -o "$out/$a" "https://github.com/multigres/multigres-operator/releases/download/current/$a"
+done
+# The release can move between the API call and the download; refuse a mismatch.
+grep -q "$commit" "$out/install.yaml" || { log "install.yaml is not build $build; try again"; exit 1; }
+{ echo "build=$build"; echo "commit=$commit"; echo "image=$(head -1 "$out/image.txt")"; echo "started=$started"
+  echo "kind=$(kind version | awk '{print $2}')"; echo "drills=$DRILLS"; echo "repeat=$REPEAT"; } > "$out/build.txt"
+log "scoring build $build ($commit)"
+
+# --- cluster --------------------------------------------------------------------
+kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true
+# A fresh backup directory per run; the pods write it as uid 999.
+backup_dir="$root/.backups/$started"; mkdir -p "$backup_dir"; chmod 0777 "$backup_dir"
+cp "$here/kind.yaml" "$out/kind.yaml"   # kept with BACKUP_DIR unexpanded: no local paths in results
+sed "s|BACKUP_DIR|$backup_dir|" "$here/kind.yaml" > "$root/.backups/kind-$started.yaml"
+kind create cluster --name $CLUSTER --config "$root/.backups/kind-$started.yaml" --kubeconfig "$KUBECONFIG" >/dev/null
+cleanup() {
+  if [ -z "${KEEP:-}" ]; then kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true; fi
+}
+trap cleanup EXIT
+
+kubectl apply -f "$here/manifests/backup-volume.yaml" >/dev/null
+kubectl apply --server-side -f "$out/install.yaml" >/dev/null
+kubectl wait --for=condition=Available deployment --all -A --timeout=10m >/dev/null
+log "operator ready: $(kubectl get deploy -A -o jsonpath='{range .items[*]}{.spec.template.spec.containers[0].image}{"\n"}{end}' | grep -i multigres | head -1)"
+
+kubectl create namespace $ns >/dev/null
+kubectl -n $ns create secret generic multigres-admin-password --from-literal=password="$(openssl rand -hex 16)" >/dev/null
+# Retry: the operator's webhook can refuse the first apply while it starts.
+for _ in $(seq 1 30); do kubectl apply -f "$here/manifests/cluster.yaml" >/dev/null 2>&1 && break; sleep 10; done
+if ! wait_ready 1500; then
+  log "cluster never became Healthy; recording a failed bootstrap"
+  kubectl -n $ns get pods -o wide > "$out/bootstrap-pods.txt" 2>&1 || true
+  kubectl -n $ns get shard -o yaml > "$out/bootstrap-shard.yaml" 2>&1 || true
+  python3 "$root/analysis/score.py" bootstrap-failed "$out" "$root/results/scorecard.csv"
+  exit 1
+fi
+log "cluster Healthy, primary: $(primary)"
+
+kubectl apply -f "$here/manifests/writer.yaml" >/dev/null
+kubectl -n $ns wait pod/ackcheck --for=condition=Ready --timeout=5m >/dev/null
+(cd "$root/tools/ackcheck" && kubectl -n $ns cp ackcheck ackcheck:/ackcheck)
+kubectl -n $ns exec ackcheck -- chmod +x /ackcheck
+
+# --- drills ---------------------------------------------------------------------
+drill() { # name repeat
+  local name="$1" i="$2" d run pz ppod pnode obs t_fault t_back="" deadline
+  d="$out/$name-$i"; mkdir -p "$d"
+  run="${build}-${started}-${name}-${i}"   # unique: ackcheck keys rows by run
+  if ! wait_ready 900; then log "$name-$i: cluster not ready, skipped"; echo "skipped=not-ready" > "$d/meta.txt"; return 0; fi
+  read -r pz ppod pnode <<< "$(primary)"
+  { echo "drill=$name"; echo "run=$run"; echo "primary_before=$pz"; echo "primary_pod=$ppod"; echo "primary_node=$pnode"; } > "$d/meta.txt"
+
+  observe > "$d/shard.log" 2>&1 & obs=$!
+  kubectl -n $ns exec ackcheck -- sh -c "mkdir -p /tmp/$run; /ackcheck run -run $run -workers 4 -rate 25 -timeout 2s -duration ${WRITE_FOR}s -out /tmp/$run > /tmp/$run/run.log 2>&1 &"
+  log "$name-$i: writer started, primary $pz ($ppod on $pnode)"
+  sleep "$FAULT_AT"
+
+  t_fault="$(now)"
+  case "$name" in
+    primary-pod-delete)
+      kubectl -n $ns delete pod "$ppod" --wait=false >/dev/null 2>&1 || true ;;
+    primary-node-kill)
+      docker kill "$pnode" >/dev/null 2>&1 || true
+      sleep "$NODE_DOWN"
+      docker start "$pnode" >/dev/null 2>&1 || true
+      t_back="$(now)" ;;
+  esac
+  echo "t_fault=$t_fault" >> "$d/meta.txt"
+  [ -n "$t_back" ] && echo "t_back=$t_back" >> "$d/meta.txt"
+  log "$name-$i: fault done"
+
+  deadline=$(( $(date +%s) + WRITE_FOR + 120 ))
+  while [ "$(writer_running "$run")" != no ] && [ "$(date +%s)" -lt "$deadline" ]; do sleep 5; done
+  kubectl -n $ns exec ackcheck -- /ackcheck verify -run "$run" -out "/tmp/$run" > "$d/verify.json" 2> "$d/verify.err" || log "$name-$i: verify failed"
+
+  wait_ready 900 || log "$name-$i: not Healthy 15 min after the writes ended"
+  sleep 5; kill $obs 2>/dev/null || true
+  echo "primary_after=$(primary | awk '{print $1}')" >> "$d/meta.txt"
+  python3 "$root/analysis/score.py" drill "$d" "$root/results/scorecard.csv" "$build" "$started"
+  log "$name-$i: $(tail -1 "$root/results/scorecard.csv")"
+}
+
+for name in $DRILLS; do
+  for i in $(seq 1 "$REPEAT"); do drill "$name" "$i"; done
+done
+
+python3 "$root/analysis/page.py" "$root/results/scorecard.csv" "$root/site/index.html"
+log "done: build $build"

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Turn one drill directory into one scorecard row.
+
+  score.py drill <dir> <csv> <build> <started>
+  score.py bootstrap-failed <run dir> <csv>
+"""
+import csv
+import json
+import os
+import sys
+
+COLUMNS = [
+    "date", "build", "started", "drill", "repeat", "result",
+    "primary_before", "primary_after", "failover",
+    "write_gap_s", "acked", "lost_acked", "ambiguous",
+    "unhealthy_s", "time_to_healthy_s", "note",
+]
+
+
+def kv(path):
+    out = {}
+    if os.path.exists(path):
+        for line in open(path):
+            if "=" in line:
+                k, v = line.rstrip("\n").split("=", 1)
+                out[k] = v
+    return out
+
+
+def shard_times(path, t_fault):
+    """(seconds not Healthy after the fault, seconds from the fault until Healthy for good)."""
+    samples = []
+    if os.path.exists(path):
+        for line in open(path):
+            p = line.split()
+            if len(p) >= 3:
+                try:
+                    t = float(p[0])
+                except ValueError:
+                    continue
+                ok = p[1] == "Healthy" and p[2].split("/")[0] == p[2].split("/")[-1] != "0"
+                samples.append((t, ok))
+    after = [s for s in samples if s[0] >= t_fault]
+    if not after:
+        return "", ""
+    bad = 0.0
+    for (t, ok), (t2, _) in zip(after, after[1:]):
+        if not ok:
+            bad += t2 - t
+    last_bad = max((t for t, ok in after if not ok), default=None)
+    if last_bad is None:
+        return "0", "0"
+    back = next((t for t, ok in after if t > last_bad and ok), None)
+    return f"{bad:.0f}", (f"{back - t_fault:.0f}" if back else "")
+
+
+def append(csv_path, row):
+    new = not os.path.exists(csv_path)
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+    with open(csv_path, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        if new:
+            w.writeheader()
+        w.writerow({k: row.get(k, "") for k in COLUMNS})
+
+
+def drill(d, csv_path, build, started):
+    meta = kv(os.path.join(d, "meta.txt"))
+    name = os.path.basename(d.rstrip("/"))
+    drill_name, _, rep = name.rpartition("-")
+    row = {"date": started[:8], "build": build, "started": started, "drill": drill_name, "repeat": rep}
+    if "skipped" in meta:
+        row.update(result="skipped", note=meta["skipped"])
+        return append(csv_path, row)
+
+    v = {}
+    try:
+        v = json.load(open(os.path.join(d, "verify.json")))
+    except (OSError, ValueError):
+        row["note"] = "verify failed"
+    gap = max((o.get("seconds", 0) for o in v.get("outages") or []), default=0)
+    row.update(
+        primary_before=meta.get("primary_before", ""),
+        primary_after=meta.get("primary_after", ""),
+        write_gap_s=f"{gap:.1f}" if v else "",
+        acked=v.get("acked", ""),
+        lost_acked=v.get("lost_acked", ""),
+        ambiguous=v.get("ambiguous", ""),
+    )
+    pb, pa = row["primary_before"], row["primary_after"]
+    row["failover"] = "" if not (pb and pa) else ("yes" if pb != pa else "no")
+    t_fault = float(meta.get("t_fault", "0") or 0)
+    row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(os.path.join(d, "shard.log"), t_fault)
+
+    problems = []
+    if not v:
+        problems.append("no verify")
+    elif v.get("lost_acked", 0):
+        problems.append(f"{v['lost_acked']} acknowledged writes lost")
+    if v and v.get("unexpected_rows", 0):
+        problems.append(f"{v['unexpected_rows']} unexpected rows")
+    if not row["time_to_healthy_s"]:
+        problems.append("never Healthy again")
+    if not pa:
+        problems.append("no primary after")
+    row["result"] = "fail" if problems else "pass"
+    if problems:
+        row["note"] = "; ".join(problems)
+    append(csv_path, row)
+
+
+def bootstrap_failed(run_dir, csv_path):
+    b = kv(os.path.join(run_dir, "build.txt"))
+    append(csv_path, {
+        "date": b.get("started", "")[:8], "build": b.get("build", ""), "started": b.get("started", ""),
+        "drill": "bootstrap", "repeat": "1", "result": "fail", "note": "cluster never Healthy",
+    })
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "drill":
+        drill(*sys.argv[2:6])
+    elif sys.argv[1] == "bootstrap-failed":
+        bootstrap_failed(*sys.argv[2:4])
+    else:
+        sys.exit(__doc__)

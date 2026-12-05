@@ -1,0 +1,4 @@
+.kubeconfig
+tools/ackcheck/ackcheck
+__pycache__/
+.backups/

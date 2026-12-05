@@ -1,0 +1,41 @@
+{
+  "run": "f61f1370-20261205T104847Z-primary-node-kill-1",
+  "attempts": 12179,
+  "acked": 12085,
+  "failed": 92,
+  "ambiguous": 2,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "10:54:52.801",
+  "last_event": "10:57:22.735",
+  "outages": [
+    {
+      "from": "10:55:12.822",
+      "to": "10:55:41.241",
+      "seconds": 28.419893,
+      "errors_in_window": 91,
+      "first_error": "read tcp 10.244.0.5:37604-\u003e10.96.115.58:5432: read: connection reset by peer"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 2,
+    "57P03 no writable primary is currently available": 33,
+    "connection refused": 1,
+    "context deadline exceeded": 51,
+    "i/o timeout": 4,
+    "no route to host": 1,
+    "read tcp 10.244.0.5:37574-\u003e10.96.115.58:5432: read: connection reset by peer": 1,
+    "read tcp 10.244.0.5:37604-\u003e10.96.115.58:5432: read: connection reset by peer": 1
+  },
+  "ok_latency_ms": {
+    "p100": 132,
+    "p50": 5,
+    "p95": 33,
+    "p99": 48
+  }
+}

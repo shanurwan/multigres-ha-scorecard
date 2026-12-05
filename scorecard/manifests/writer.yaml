@@ -1,0 +1,20 @@
+# The write checker. It runs on the control plane, which no drill breaks, and
+# reads the admin password from the cluster's Secret.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ackcheck
+  namespace: multigres-demo
+spec:
+  nodeSelector: {node-role.kubernetes.io/control-plane: ""}
+  tolerations: [{key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}]
+  restartPolicy: Never
+  containers:
+    - name: ackcheck
+      image: alpine:3.20
+      command: ["sleep", "86400"]
+      env:
+        - name: PGPASSWORD
+          valueFrom: {secretKeyRef: {name: multigres-admin-password, key: password}}
+        - name: DATABASE_URL
+          value: "postgres://postgres:$(PGPASSWORD)@demo-multigateway:5432/postgres?sslmode=disable"

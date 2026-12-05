@@ -1,0 +1,42 @@
+# Kind has no ReadWriteMany storage. These volumes are the same /shared
+# directory on every worker, so any pod on any worker sees one backup store.
+# Three, in case the operator makes one claim per cell.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: shared-backup
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: Immediate
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: shared-backup-1
+spec:
+  capacity: {storage: 5Gi}
+  accessModes: [ReadWriteMany]
+  storageClassName: shared-backup
+  persistentVolumeReclaimPolicy: Retain
+  hostPath: {path: /shared, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: shared-backup-2
+spec:
+  capacity: {storage: 5Gi}
+  accessModes: [ReadWriteMany]
+  storageClassName: shared-backup
+  persistentVolumeReclaimPolicy: Retain
+  hostPath: {path: /shared, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: shared-backup-3
+spec:
+  capacity: {storage: 5Gi}
+  accessModes: [ReadWriteMany]
+  storageClassName: shared-backup
+  persistentVolumeReclaimPolicy: Retain
+  hostPath: {path: /shared, type: Directory}

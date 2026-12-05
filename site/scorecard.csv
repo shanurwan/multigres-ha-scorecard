@@ -1,0 +1,3 @@
+date,build,started,drill,repeat,result,primary_before,primary_after,failover,write_gap_s,acked,lost_acked,ambiguous,unhealthy_s,time_to_healthy_s,note
+20261205,f61f1370,20261205T104847Z,primary-pod-delete,1,pass,z2,z1,yes,3.5,14183,0,4,35,39,
+20261205,f61f1370,20261205T104847Z,primary-node-kill,1,pass,z1,z2,yes,28.4,12085,0,2,130,177,
