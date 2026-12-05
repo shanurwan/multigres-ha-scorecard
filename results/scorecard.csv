@@ -1,7 +1,13 @@
-date,build,started,drill,repeat,result,primary_before,primary_after,failover,write_gap_s,acked,lost_acked,ambiguous,unhealthy_s,time_to_healthy_s,archive_ok,archive_s,note
-20261205,f61f1370,20261205T104847Z,primary-pod-delete,1,pass,z2,z1,yes,3.5,14183,0,4,35,39,,,
-20261205,f61f1370,20261205T104847Z,primary-node-kill,1,pass,z1,z2,yes,28.4,12085,0,2,130,177,,,
-20261205,f61f1370,20261205T111540Z,primary-pod-delete,1,pass,z1,z3,yes,3.1,14405,0,7,35,36,yes,5.5,
-20261205,f61f1370,20261205T111540Z,primary-postgres-crash,1,pass,z3,z1,yes,6.2,14193,0,0,0,0,yes,0.8,
-20261205,f61f1370,20261205T111540Z,primary-sidecar-kill,1,pass,z1,z2,yes,1.9,14643,0,0,6,11,yes,2.0,
-20261205,f61f1370,20261205T111540Z,primary-node-kill,1,pass,z2,z1,yes,17.2,12990,0,2,26,121,yes,3.7,
+date,build,started,drill,repeat,result,primary_before,primary_after,failover,write_gap_s,acked,lost_acked,ambiguous,unhealthy_s,time_to_healthy_s,archive_ok,archive_s,archive_contiguous,archive_timelines,two_primaries_s,roles_stale_s,observer_errors,observer_first_s,observer_pre,note
+20261205,f61f1370,20261205T104847Z,primary-pod-delete,1,pass,z2,z1,yes,3.5,14183,0,4,35,39,,,,,,,,,,
+20261205,f61f1370,20261205T104847Z,primary-node-kill,1,pass,z1,z2,yes,28.4,12085,0,2,130,177,,,,,,,,,,
+20261205,f61f1370,20261205T111540Z,primary-pod-delete,1,pass,z1,z3,yes,3.1,14405,0,7,35,36,yes,5.5,,,,,,,,
+20261205,f61f1370,20261205T111540Z,primary-postgres-crash,1,pass,z3,z1,yes,6.2,14193,0,0,0,0,yes,0.8,,,,,,,,
+20261205,f61f1370,20261205T111540Z,primary-sidecar-kill,1,pass,z1,z2,yes,1.9,14643,0,0,6,11,yes,2.0,,,,,,,,
+20261205,f61f1370,20261205T111540Z,primary-node-kill,1,pass,z2,z1,yes,17.2,12990,0,2,26,121,yes,3.7,,,,,,,,
+20261205,f61f1370,20261205T115259Z,primary-pod-delete,1,pass,z1,z2,yes,3.4,13937,0,4,40,42,yes,3.3,yes,3,0,,1,7,3,
+20261205,f61f1370,20261205T115259Z,primary-postgres-crash,1,pass,z2,z1,yes,4.5,13898,0,0,0,0,yes,1.5,yes,4,0,,24,10,5,
+20261205,f61f1370,20261205T115259Z,primary-sidecar-kill,1,pass,z1,z2,yes,9.8,13497,0,0,11,13,yes,5.4,yes,5,0,,25,6,30,
+20261205,f61f1370,20261205T115259Z,primary-node-kill,1,pass,z2,z3,yes,28.3,11050,0,13,21,118,yes,0.9,yes,6,0,,50,79,56,
+20261205,f61f1370,20261205T115259Z,upgrade,1,pass,z1,z1,no,0.0,46743,0,0,0,0,yes,1.0,yes,2,0,,0,,2,from f61f1370; data-plane images unchanged
+20261205,f61f1370,20261205T115259Z,rollback,1,pass,z1,z1,no,0.0,46817,0,0,0,0,yes,0.9,yes,2,0,,0,,1,from f61f1370; data-plane images unchanged

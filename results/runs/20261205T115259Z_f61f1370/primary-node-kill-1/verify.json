@@ -1,0 +1,54 @@
+{
+  "run": "f61f1370-20261205T115259Z-primary-node-kill-1",
+  "attempts": 11165,
+  "acked": 11050,
+  "failed": 102,
+  "ambiguous": 13,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 12,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "12:05:39.023",
+  "last_event": "12:08:08.918",
+  "outages": [
+    {
+      "from": "12:05:55.532",
+      "to": "12:06:00.659",
+      "seconds": 5.126429,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "12:06:00.671",
+      "to": "12:06:29.003",
+      "seconds": 28.331446,
+      "errors_in_window": 97,
+      "first_error": "unexpected EOF"
+    },
+    {
+      "from": "12:07:57.532",
+      "to": "12:08:00.145",
+      "seconds": 2.613504,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 3,
+    "57P03 no writable primary is currently available": 40,
+    "connection refused": 1,
+    "context deadline exceeded": 52,
+    "i/o timeout": 6,
+    "timeout: context deadline exceeded": 12,
+    "unexpected EOF": 1
+  },
+  "ok_latency_ms": {
+    "p100": 1100,
+    "p50": 7,
+    "p95": 40,
+    "p99": 68
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run": "f61f1370-20261205T115259Z-primary-sidecar-kill-1",
+  "attempts": 14112,
+  "acked": 13497,
+  "failed": 615,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 4,
+  "unexpected_rows": 0,
+  "first_event": "12:02:46.898",
+  "last_event": "12:05:16.843",
+  "outages": [
+    {
+      "from": "12:03:06.926",
+      "to": "12:03:16.742",
+      "seconds": 9.815889,
+      "errors_in_window": 615,
+      "first_error": "08006 connection to server lost"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 5,
+    "57P03 database is temporarily unavailable; please retry": 16,
+    "57P03 no writable primary is currently available": 590
+  },
+  "ok_latency_ms": {
+    "p100": 759,
+    "p50": 10,
+    "p95": 50,
+    "p99": 86
+  }
+}

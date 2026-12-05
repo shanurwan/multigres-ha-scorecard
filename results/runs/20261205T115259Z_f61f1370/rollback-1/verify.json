@@ -1,0 +1,24 @@
+{
+  "run": "f61f1370-20261205T115259Z-rollback-1",
+  "attempts": 46817,
+  "acked": 46817,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "12:20:27.969",
+  "last_event": "12:28:27.907",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 1994,
+    "p50": 9,
+    "p95": 42,
+    "p99": 71
+  }
+}
