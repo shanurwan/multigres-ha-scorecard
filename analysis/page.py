@@ -14,8 +14,10 @@ import sys
 from collections import OrderedDict
 
 METRICS = [("write_gap_s", "Write gap (s)"), ("lost_acked", "Acked writes lost"),
-           ("time_to_healthy_s", "Time to Healthy (s)"), ("archive_s", "WAL archived after switch (s)")]
-SLACK = {"write_gap_s": 1.5, "time_to_healthy_s": 1.5, "lost_acked": 1.0, "archive_s": 2.0}  # factor before "worse"
+           ("time_to_healthy_s", "Time to Healthy (s)"), ("archive_s", "WAL archived after switch (s)"),
+           ("two_primaries_s", "Two primaries (s)"), ("roles_stale_s", "podRoles wrong (s)"),
+           ("observer_errors", "Observer errors")]
+SLACK = {"write_gap_s": 1.5, "time_to_healthy_s": 1.5, "lost_acked": 1.0, "archive_s": 2.0, "observer_errors": 1.0, "two_primaries_s": 1.0, "roles_stale_s": 1.5}  # factor before "worse"
 
 
 def num(x):
@@ -40,7 +42,9 @@ def main(csv_path, out):
     def worse(key, cur, prev):
         if cur is None or prev is None:
             return False
-        if key == "lost_acked":
+        if key == "observer_errors":
+            return False  # informational: more findings is not a regression by itself
+        if key in ("lost_acked", "two_primaries_s"):
             return cur > prev
         return cur > max(prev * SLACK[key], prev + 2)
 

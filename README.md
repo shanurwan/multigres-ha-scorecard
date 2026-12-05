@@ -1,19 +1,25 @@
 # multigres-ha-scorecard
 
-Nightly failure drills against every Multigres operator `current` build. Each build gets a fresh three-zone cluster, a writer that records every acknowledged insert, and the same set of faults. Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.csv), and [the scorecard page](https://shanurwan.github.io/multigres-ha-scorecard/) shows each build next to the one before it.
+Every night, the newest Multigres operator `current` build goes through failover drills on a fresh three-zone cluster, under continuous writes, and is checked against three of the criteria in the dev-cluster qualification of [multigres-operator#876](https://github.com/multigres/multigres-operator/pull/876): no acknowledged write lost, the WAL archive contiguous with every timeline history file present, and never two primaries. The operator's own [observer](https://github.com/multigres/multigres-operator/tree/main/tools/observer) runs during every drill, and an upgrade from the previous scored build and a rollback to it run under the same writer. That qualification covers more than this (backup restores, standby backups, Lite clusters, arm64 on EKS); these are the checks that can run unattended on Kind.
 
-What each row measures:
+Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.csv), and [the scorecard page](https://shanurwan.github.io/multigres-ha-scorecard/) shows each build next to the one before it.
+
+## What each row checks
 
 | Column | Meaning |
 |---|---|
-| `write_gap_s` | Longest stretch with no acknowledged insert |
 | `lost_acked` | Inserts the client saw committed that are missing afterwards |
+| `write_gap_s` | Longest stretch with no acknowledged insert |
 | `ambiguous` | Inserts that errored after being sent (may or may not exist) |
-| `time_to_healthy_s` | From the fault until the Shard is `Healthy` with every pooler Ready, for good |
 | `failover` | Whether a different zone held the primary afterwards |
+| `two_primaries_s` | Seconds in which more than one Postgres reported it was not in recovery (each pod sampled once a second, so a shorter overlap can be missed; Postgres-level, so a pod counted here may still be fenced from writes) |
+| `roles_stale_s` | Seconds after the fault in which one Postgres was primary but the Shard's `status.podRoles` named a different pod, or none, as PRIMARY (sampled once a second) |
 | `archive_ok`, `archive_s` | After recovery, the primary switches WAL segment; was the finished segment archived, and how long did it take |
+| `archive_contiguous`, `archive_timelines` | In the backup repository, by file name: segments without gaps on every timeline, each timeline's `.history` file present, each timeline starting where its parent ended |
+| `time_to_healthy_s` | From the fault until the Shard is `Healthy` with every pooler Ready, for good |
+| `observer_errors`, `observer_first_s`, `observer_pre` | What the operator's own [observer](https://github.com/multigres/multigres-operator/tree/main/tools/observer) reported at its default 10 s cycle: new error or fatal findings during the drill, seconds until the first, and findings already present before the fault |
 
-A run fails if any acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or the primary does not archive WAL within 60 s.
+A run fails if an acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or WAL is not archived within 60 s or not contiguous. `two_primaries_s`, `roles_stale_s` and the observer columns are recorded, not judged: they show what was seen, and the raw samples are kept with each run.
 
 ## Drills
 
@@ -23,30 +29,38 @@ A run fails if any acknowledged insert is lost, the shard never becomes Healthy 
 | `primary-postgres-crash` | SIGKILL the primary's postmaster; pod, containers and node stay up |
 | `primary-sidecar-kill` | Stop the primary's pgctld/postgres sidecar container through the container runtime |
 | `primary-node-kill` | Kill the Kind node holding the primary, bring it back after 90 s |
+| `upgrade`, `rollback` | On a cluster started on the previous scored build: apply this build's operator, let it roll the cluster, then apply the previous one again, all under the same writer |
 
-The writer runs 4 workers at 25 inserts/s each for 150 s through the multigateway; the fault lands 20 s in. `REPEAT` sets how many times each drill runs per build (default 2).
+The writer runs 4 workers at 25 inserts/s each through the multigateway, for 150 s (480 s for upgrade and rollback); the fault lands 20 s in. `REPEAT` sets how many times each fault drill runs per build (default 2). Upgrade and rollback start from the second scored build onwards.
 
-[Where the time goes when the primary's node dies](findings/node-kill-breakdown.md) breaks one node-kill run down second by second. [A postmaster crash and failover that the Shard status does not show](findings/postgres-crash-status.md) covers the postgres-crash drill.
+The pod-delete and postgres-crash drills overlap the end-to-end tests in [multigres](https://github.com/multigres/multigres/tree/main/go/test/endtoend) (dead primary recovery, postmaster kill, crash with unarchived WAL), which go deeper on correctness. Here they are baselines: the same faults on the full Kubernetes stack, with the client's numbers recorded per build.
+
+## Findings
+
+- [Where the time goes when the primary's node dies](findings/node-kill-breakdown.md): one node-kill run, second by second.
+- [A postmaster crash and failover that the Shard status does not show](findings/postgres-crash-status.md), and what the observer saw.
 
 ## Setup
 
 - Kind: one control plane (runs the writer, never faulted) and three workers labelled `z1`, `z2`, `z3`.
 - Cluster: one shard, one pooler per zone, `MULTI_CELL_AT_LEAST_2`, filesystem backups on a directory shared by all three workers (Kind has no network storage).
-- Operator: the `install.yaml` attached to the `current` release, checked against the commit in the release notes.
+- Operator: the `install.yaml` attached to the `current` release, checked against the commit in the release notes. The observer is built from the same operator commit.
+
+Limits: Kind is not a cloud. There is no real network or disk, and backups go to a shared directory, so the S3 path is not exercised.
 
 ## Run it
 
-Needs `kind`, `kubectl`, `docker`, `openssl`, `python3` and Go (to build the writer). The node-kill drill needs `fs.inotify.max_user_instances` of at least 512; with the usual default of 128, the restarted node's kube-proxy fails with "too many open files" and its Services stop working.
+Needs `kind`, `kubectl`, `docker`, `git`, `openssl`, `python3` and Go (to build the writer). The node-kill drill needs `fs.inotify.max_user_instances` of at least 512; with the usual default of 128, the restarted node's kube-proxy fails with "too many open files" and its Services stop working.
 
 ```sh
 (cd tools/ackcheck && CGO_ENABLED=0 go build -o ackcheck .)
 scorecard/run.sh                         # newest build, skipped if already scored
 FORCE=1 scorecard/run.sh                 # score it again
-DRILLS=primary-pod-delete REPEAT=1 scorecard/run.sh
+DRILLS=primary-pod-delete REPEAT=1 SKIP_UPGRADE=1 scorecard/run.sh
 ```
 
 `scorecard/nightly.sh` is the scheduled entry point: it runs `run.sh` inside a VM, copies the results back, and commits them.
 
-Raw evidence for each build is kept in `results/runs/<started>_<build>/`: the install manifest, timeline, per-second shard samples and the writer's verify output.
+Raw evidence for each build is kept in `results/runs/<started>_<build>/`: the install manifest, timeline, per-second shard and primary samples, the observer's history and the writer's verify output.
 
 The write checker is the one from [multigres-eks-drills](https://github.com/shanurwan/multigres-eks-drills). Independent project.

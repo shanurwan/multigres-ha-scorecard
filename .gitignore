@@ -3,3 +3,4 @@ tools/ackcheck/ackcheck
 __pycache__/
 .backups/
 .nightly.log
+.observer/

@@ -5,6 +5,7 @@
   score.py bootstrap-failed <run dir> <csv>
 """
 import csv
+import datetime
 import json
 import os
 import sys
@@ -13,7 +14,9 @@ COLUMNS = [
     "date", "build", "started", "drill", "repeat", "result",
     "primary_before", "primary_after", "failover",
     "write_gap_s", "acked", "lost_acked", "ambiguous",
-    "unhealthy_s", "time_to_healthy_s", "archive_ok", "archive_s", "note",
+    "unhealthy_s", "time_to_healthy_s", "archive_ok", "archive_s",
+    "archive_contiguous", "archive_timelines", "two_primaries_s", "roles_stale_s",
+    "observer_errors", "observer_first_s", "observer_pre", "note",
 ]
 
 
@@ -52,6 +55,69 @@ def shard_times(path, t_fault):
         return "0", "0"
     back = next((t for t, ok in after if t > last_bad and ok), None)
     return f"{bad:.0f}", (f"{back - t_fault:.0f}" if back else "")
+
+
+def iso(s):
+    return datetime.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def observer(path, t_fault, t_end):
+    """(distinct error/fatal findings from the fault to the end, seconds from the fault to the
+    first one, distinct error/fatal findings in the cycles before the fault)."""
+    try:
+        h = json.load(open(path))
+    except (OSError, ValueError):
+        return "", "", ""
+    during, before, first = set(), set(), None
+    for c in h.get("cycles") or []:
+        t = iso(c["cycleEnd"])
+        # The observer's cycle findings carry "level"; its classified lists carry "severity".
+        bad = {f.get("key") or f"{f.get('check')}|{f.get('component')}|{f.get('message')}"
+               for f in c.get("findings") or [] if (f.get("severity") or f.get("level")) in ("error", "fatal")}
+        if t < t_fault:
+            before |= bad
+        elif t <= t_end + 1:
+            during |= bad
+            if bad and first is None:
+                first = t - t_fault
+    new = during - before
+    return str(len(new)), (f"{first:.0f}" if first is not None and new else ""), str(len(before))
+
+
+def two_primaries(path):
+    """Seconds in which more than one Postgres reported it was not in recovery."""
+    if not os.path.exists(path):
+        return ""
+    rows = []
+    for line in open(path):
+        p = line.split()
+        if len(p) >= 2 and "/" in p[1]:
+            try:
+                rows.append((float(p[0]), int(p[1].split("/")[0])))
+            except ValueError:
+                pass
+    return f"{sum(t2 - t for (t, n), (t2, _) in zip(rows, rows[1:]) if n > 1):.0f}"
+
+
+def roles_stale(path, t_fault):
+    """Seconds after the fault in which exactly one Postgres was primary but the Shard's
+    status.podRoles named a different pod, or none, as PRIMARY."""
+    if not os.path.exists(path):
+        return ""
+    rows = []
+    for line in open(path):
+        p = line.split()
+        if len(p) != 4 or not p[3].startswith("roles="):
+            continue
+        try:
+            t = float(p[0]); n = int(p[1].split("/")[0])
+        except ValueError:
+            continue
+        rows.append((t, n == 1 and p[2] != p[3][len("roles="):]))
+    if not rows:
+        return ""
+    after = [r for r in rows if r[0] >= t_fault]
+    return f"{sum(t2 - t for (t, s), (t2, _) in zip(after, after[1:]) if s):.0f}"
 
 
 def append(csv_path, row):
@@ -104,8 +170,18 @@ def drill(d, csv_path, build, started):
     row["archive_s"] = meta.get("archive_s", "")
     t_fault = float(meta.get("t_fault", "0") or 0)
     row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(os.path.join(d, "shard.log"), t_fault)
+    row["archive_contiguous"] = meta.get("archive_contiguous", "")
+    row["archive_timelines"] = meta.get("archive_timelines", "")
+    row["two_primaries_s"] = two_primaries(os.path.join(d, "primaries.log"))
+    row["roles_stale_s"] = roles_stale(os.path.join(d, "primaries.log"), t_fault)
+    t_end = float(meta.get("t_end", "0") or 0)
+    row["observer_errors"], row["observer_first_s"], row["observer_pre"] = observer(
+        os.path.join(d, "observer.json"), t_fault, t_end)
 
     problems = []
+    if meta.get("from_build"):
+        changed = meta.get("images_before") != meta.get("images_after")
+        row["note"] = f"from {meta['from_build']}; data-plane images {'changed' if changed else 'unchanged'}"
     if not v:
         problems.append("no verify")
     elif v.get("lost_acked", 0):
@@ -118,11 +194,13 @@ def drill(d, csv_path, build, started):
         problems.append("no primary after")
     if meta.get("archive_ok") == "no":
         problems.append("WAL not archived on the new primary within 60 s")
+    if meta.get("archive_contiguous") == "no":
+        problems.append("WAL archive not contiguous (gap, missing .history or timeline jump)")
     if meta.get("archive_failed", "0") not in ("", "0"):
         problems.append(f"{meta['archive_failed']} failed archive attempts")
     row["result"] = "fail" if problems else "pass"
     if problems:
-        row["note"] = "; ".join(problems)
+        row["note"] = "; ".join(([row["note"]] if row.get("note") else []) + problems)
     append(csv_path, row)
 
 
