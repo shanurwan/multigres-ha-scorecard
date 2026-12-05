@@ -56,7 +56,11 @@ cp "$here/kind.yaml" "$out/kind.yaml"   # kept with BACKUP_DIR unexpanded: no lo
 sed "s|BACKUP_DIR|$backup_dir|" "$here/kind.yaml" > "$root/.backups/kind-$started.yaml"
 kind create cluster --name $CLUSTER --config "$root/.backups/kind-$started.yaml" --kubeconfig "$KUBECONFIG" >/dev/null
 cleanup() {
-  if [ -z "${KEEP:-}" ]; then kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true; fi
+  if [ -z "${KEEP:-}" ]; then
+    kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true
+    # The backup files belong to the pods' uid, so remove them from a container.
+    docker run --rm -v "$root/.backups:/b" alpine:3.20 rm -rf "/b/$started" "/b/kind-$started.yaml" >/dev/null 2>&1 || true
+  fi
 }
 trap cleanup EXIT
 
@@ -126,5 +130,5 @@ for name in $DRILLS; do
   for i in $(seq 1 "$REPEAT"); do drill "$name" "$i"; done
 done
 
-python3 "$root/analysis/page.py" "$root/results/scorecard.csv" "$root/site/index.html"
+python3 "$root/analysis/page.py" "$root/results/scorecard.csv" "$root/docs/index.html"
 log "done: build $build"

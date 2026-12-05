@@ -1,6 +1,6 @@
 # multigres-ha-scorecard
 
-Nightly failure drills against every Multigres operator `current` build. Each build gets a fresh three-zone cluster, a writer that records every acknowledged insert, and the same set of faults. Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.csv), and the page in `site/` shows each build next to the one before it.
+Nightly failure drills against every Multigres operator `current` build. Each build gets a fresh three-zone cluster, a writer that records every acknowledged insert, and the same set of faults. Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.csv), and [the scorecard page](https://shanurwan.github.io/multigres-ha-scorecard/) shows each build next to the one before it.
 
 What each row measures:
 
@@ -39,6 +39,8 @@ scorecard/run.sh                         # newest build, skipped if already scor
 FORCE=1 scorecard/run.sh                 # score it again
 DRILLS=primary-pod-delete REPEAT=1 scorecard/run.sh
 ```
+
+`scorecard/nightly.sh` is the scheduled entry point: it runs `run.sh` inside a VM, copies the results back, and commits them.
 
 Raw evidence for each build is kept in `results/runs/<started>_<build>/`: the install manifest, timeline, per-second shard samples and the writer's verify output.
 
