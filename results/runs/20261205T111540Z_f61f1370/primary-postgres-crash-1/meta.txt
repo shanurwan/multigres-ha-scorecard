@@ -1,0 +1,10 @@
+drill=primary-postgres-crash
+run=f61f1370-20261205T111540Z-primary-postgres-crash-1
+primary_before=z3
+primary_pod=demo-postgres-default-0-inf-pool-default-az3-97695bdb-0
+primary_node=scorecard-worker3
+t_fault=1796469747.556
+primary_after=z1
+archive_ok=yes
+archive_s=0.8
+archive_failed=0

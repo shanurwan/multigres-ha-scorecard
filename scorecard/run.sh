@@ -14,7 +14,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/.." && pwd)"
 . "$here/lib.sh"
 
-DRILLS="${DRILLS:-primary-pod-delete primary-node-kill}"
+DRILLS="${DRILLS:-primary-pod-delete primary-postgres-crash primary-sidecar-kill primary-node-kill}"
 REPEAT="${REPEAT:-2}"
 WRITE_FOR="${WRITE_FOR:-150}"   # seconds of writes per drill
 FAULT_AT="${FAULT_AT:-20}"      # seconds into the writes
@@ -105,6 +105,14 @@ drill() { # name repeat
   case "$name" in
     primary-pod-delete)
       kubectl -n $ns delete pod "$ppod" --wait=false >/dev/null 2>&1 || true ;;
+    primary-postgres-crash)
+      # SIGKILL the postmaster only; the pod, its containers and the node stay up.
+      kubectl -n $ns exec "$ppod" -c postgres -- sh -c 'kill -9 "$(head -1 /var/lib/pooler/pg_data/postmaster.pid)"' >/dev/null 2>&1 || true ;;
+    primary-sidecar-kill)
+      # Stop the pgctld + postgres sidecar container; the kubelet restarts it in place.
+      cid="$(docker exec "$pnode" crictl ps -q --name '^postgres$' --label "io.kubernetes.pod.name=$ppod" 2>/dev/null | head -1)"
+      [ -n "$cid" ] && docker exec "$pnode" crictl stop --timeout 0 "$cid" >/dev/null 2>&1 || true
+      echo "container=$cid" >> "$d/meta.txt" ;;
     primary-node-kill)
       docker kill "$pnode" >/dev/null 2>&1 || true
       sleep "$NODE_DOWN"
@@ -122,6 +130,7 @@ drill() { # name repeat
   wait_ready 900 || log "$name-$i: not Healthy 15 min after the writes ended"
   sleep 5; kill $obs 2>/dev/null || true
   echo "primary_after=$(primary | awk '{print $1}')" >> "$d/meta.txt"
+  archive_check | tr ' ' '\n' >> "$d/meta.txt"
   python3 "$root/analysis/score.py" drill "$d" "$root/results/scorecard.csv" "$build" "$started"
   log "$name-$i: $(tail -1 "$root/results/scorecard.csv")"
 }

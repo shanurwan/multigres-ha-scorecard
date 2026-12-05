@@ -11,17 +11,22 @@ What each row measures:
 | `ambiguous` | Inserts that errored after being sent (may or may not exist) |
 | `time_to_healthy_s` | From the fault until the Shard is `Healthy` with every pooler Ready, for good |
 | `failover` | Whether a different zone held the primary afterwards |
+| `archive_ok`, `archive_s` | After recovery, the primary switches WAL segment; was the finished segment archived, and how long did it take |
 
-A run fails if any acknowledged insert is lost, the shard never becomes Healthy again, or no primary answers afterwards.
+A run fails if any acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or the primary does not archive WAL within 60 s.
 
 ## Drills
 
 | Drill | Fault |
 |---|---|
 | `primary-pod-delete` | Delete the primary's pooler pod (graceful shutdown) |
+| `primary-postgres-crash` | SIGKILL the primary's postmaster; pod, containers and node stay up |
+| `primary-sidecar-kill` | Stop the primary's pgctld/postgres sidecar container through the container runtime |
 | `primary-node-kill` | Kill the Kind node holding the primary, bring it back after 90 s |
 
 The writer runs 4 workers at 25 inserts/s each for 150 s through the multigateway; the fault lands 20 s in. `REPEAT` sets how many times each drill runs per build (default 2).
+
+[Where the time goes when the primary's node dies](findings/node-kill-breakdown.md) breaks one node-kill run down second by second. [A postmaster crash and failover that the Shard status does not show](findings/postgres-crash-status.md) covers the postgres-crash drill.
 
 ## Setup
 

@@ -14,8 +14,8 @@ import sys
 from collections import OrderedDict
 
 METRICS = [("write_gap_s", "Write gap (s)"), ("lost_acked", "Acked writes lost"),
-           ("time_to_healthy_s", "Time to Healthy (s)")]
-SLACK = {"write_gap_s": 1.5, "time_to_healthy_s": 1.5, "lost_acked": 1.0}  # factor before "worse"
+           ("time_to_healthy_s", "Time to Healthy (s)"), ("archive_s", "WAL archived after switch (s)")]
+SLACK = {"write_gap_s": 1.5, "time_to_healthy_s": 1.5, "lost_acked": 1.0, "archive_s": 2.0}  # factor before "worse"
 
 
 def num(x):

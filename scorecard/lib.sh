@@ -61,3 +61,30 @@ observe() {
 writer_running() {
   kubectl -n $ns exec ackcheck -- sh -c "pgrep -f '[a]ckcheck run -run $1 ' >/dev/null && echo yes || echo no" 2>/dev/null || echo unknown
 }
+
+# Run SQL as postgres on a pooler pod's local socket. Prints the result; empty on error.
+psql_on() { # pod sql
+  timeout 15 kubectl -n $ns exec "$1" -c postgres -- sh -c \
+    "PGPASSWORD=\"\$(cat /etc/postgres-password/* | head -1)\" psql -h /var/lib/pooler/pg_sockets -U postgres -d postgres -Atc \"$2\"" 2>/dev/null || true
+}
+
+# WAL archiving on the current primary: switch to a new segment and time how long
+# until the finished one is archived. Prints "archive_ok=yes|no archive_s=N archive_failed=N".
+archive_check() {
+  local z p n seg before t0 last failed
+  read -r z p n <<< "$(primary)" || { echo "archive_ok=no archive_s= archive_failed="; return; }
+  seg="$(psql_on "$p" "select pg_walfile_name(pg_current_wal_lsn())")"
+  before="$(psql_on "$p" "select failed_count from pg_stat_archiver")"
+  psql_on "$p" "select pg_switch_wal()" >/dev/null
+  t0=$(date +%s.%N)
+  for _ in $(seq 1 120); do
+    IFS='|' read -r last failed <<< "$(psql_on "$p" "select coalesce(last_archived_wal,''), failed_count from pg_stat_archiver")"
+    # Same timeline prefix, so names compare in order. ".partial" files do not count.
+    if [ -n "$seg" ] && [ -n "$last" ] && [[ "$last" != *.partial ]] && [[ ! "$last" < "$seg" ]]; then
+      printf 'archive_ok=yes archive_s=%.1f archive_failed=%s\n' "$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{print b-a}')" "$(( ${failed:-0} - ${before:-0} ))"
+      return
+    fi
+    sleep 0.5
+  done
+  echo "archive_ok=no archive_s= archive_failed=$(( ${failed:-0} - ${before:-0} ))"
+}

@@ -1,0 +1,11 @@
+drill=primary-sidecar-kill
+run=f61f1370-20261205T111540Z-primary-sidecar-kill-1
+primary_before=z1
+primary_pod=demo-postgres-default-0-inf-pool-default-az1-4b646709-0
+primary_node=scorecard-worker
+container=dc20f6c64f6896f3804a0f7b89deefc2b67dcbb195f767a2b5c7ed662d841fb7
+t_fault=1796469909.032
+primary_after=z2
+archive_ok=yes
+archive_s=2.0
+archive_failed=0

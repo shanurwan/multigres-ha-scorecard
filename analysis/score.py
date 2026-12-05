@@ -13,7 +13,7 @@ COLUMNS = [
     "date", "build", "started", "drill", "repeat", "result",
     "primary_before", "primary_after", "failover",
     "write_gap_s", "acked", "lost_acked", "ambiguous",
-    "unhealthy_s", "time_to_healthy_s", "note",
+    "unhealthy_s", "time_to_healthy_s", "archive_ok", "archive_s", "note",
 ]
 
 
@@ -55,6 +55,17 @@ def shard_times(path, t_fault):
 
 
 def append(csv_path, row):
+    # Older files may have fewer columns: rewrite them with the current header.
+    if os.path.exists(csv_path):
+        with open(csv_path, newline="") as f:
+            r = csv.DictReader(f)
+            if r.fieldnames != COLUMNS:
+                old = list(r)
+                with open(csv_path, "w", newline="") as g:
+                    w = csv.DictWriter(g, fieldnames=COLUMNS)
+                    w.writeheader()
+                    for o in old:
+                        w.writerow({k: o.get(k, "") for k in COLUMNS})
     new = not os.path.exists(csv_path)
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
     with open(csv_path, "a", newline="") as f:
@@ -89,6 +100,8 @@ def drill(d, csv_path, build, started):
     )
     pb, pa = row["primary_before"], row["primary_after"]
     row["failover"] = "" if not (pb and pa) else ("yes" if pb != pa else "no")
+    row["archive_ok"] = meta.get("archive_ok", "")
+    row["archive_s"] = meta.get("archive_s", "")
     t_fault = float(meta.get("t_fault", "0") or 0)
     row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(os.path.join(d, "shard.log"), t_fault)
 
@@ -103,6 +116,10 @@ def drill(d, csv_path, build, started):
         problems.append("never Healthy again")
     if not pa:
         problems.append("no primary after")
+    if meta.get("archive_ok") == "no":
+        problems.append("WAL not archived on the new primary within 60 s")
+    if meta.get("archive_failed", "0") not in ("", "0"):
+        problems.append(f"{meta['archive_failed']} failed archive attempts")
     row["result"] = "fail" if problems else "pass"
     if problems:
         row["note"] = "; ".join(problems)
