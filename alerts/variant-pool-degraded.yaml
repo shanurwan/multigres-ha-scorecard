@@ -1,0 +1,13 @@
+# MultigresShardPoolDegraded with ignoring(state), so the ready and desired series of a pool
+# can match; see test-pool-degraded.yaml.
+groups:
+  - name: scorecard-variants-pool
+    rules:
+      - alert: MultigresShardPoolDegradedMatched
+        expr: >-
+          multigres_operator_shard_pool_replicas{state="ready"}
+          < ignoring(state)
+          multigres_operator_shard_pool_replicas{state="desired"}
+        for: 10m
+        labels:
+          severity: warning

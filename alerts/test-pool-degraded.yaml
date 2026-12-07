@@ -1,0 +1,52 @@
+# MultigresShardPoolDegraded: shard_pool_replicas{state="ready"} < shard_pool_replicas{state="desired"}, for 10m.
+#
+# The operator exports one gauge per pool with labels cluster, shard, pool, cell, namespace
+# and state (desired or ready); see pkg/monitoring/recorder.go SetShardPoolReplicas. The two
+# sides of the comparison differ by state, so one-to-one matching finds no pair and the
+# expression is empty whatever the counts. These tests record that, and that the same rule
+# with ignoring(state) (variant-pool-degraded.yaml) fires.
+rule_files: [rules.yaml, variant-pool-degraded.yaml]
+evaluation_interval: 30s
+tests:
+  - name: 1 of 3 replicas ready for 30 minutes does not fire
+    interval: 1m
+    input_series:
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="desired"}
+        values: "3x30"
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="ready"}
+        values: "1x30"
+    promql_expr_test:
+      - expr: multigres_operator_shard_pool_replicas{state="ready"} < multigres_operator_shard_pool_replicas{state="desired"}
+        eval_time: 20m
+        exp_samples: []
+    alert_rule_test:
+      - {eval_time: 20m, alertname: MultigresShardPoolDegraded, exp_alerts: []}
+      - alertname: MultigresShardPoolDegradedMatched
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, shard: s1, pool: primary, cell: z1, namespace: default}
+
+  - name: with ignoring(state), a pool fires only after 10 minutes below desired
+    interval: 1m
+    input_series:
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="desired"}
+        values: "3x40"
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="ready"}
+        values: "3x10 2x30"
+    alert_rule_test:
+      - {eval_time: 18m, alertname: MultigresShardPoolDegradedMatched, exp_alerts: []}
+      - alertname: MultigresShardPoolDegradedMatched
+        eval_time: 22m
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, shard: s1, pool: primary, cell: z1, namespace: default}
+
+  - name: a pool at desired fires neither
+    interval: 1m
+    input_series:
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="desired"}
+        values: "3x30"
+      - series: multigres_operator_shard_pool_replicas{cluster="demo",shard="s1",pool="primary",cell="z1",namespace="default",state="ready"}
+        values: "3x30"
+    alert_rule_test:
+      - {eval_time: 20m, alertname: MultigresShardPoolDegraded, exp_alerts: []}
+      - {eval_time: 20m, alertname: MultigresShardPoolDegradedMatched, exp_alerts: []}
