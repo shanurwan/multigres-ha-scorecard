@@ -3,7 +3,7 @@
 # The operator increments the counter once per Pod whose drain times out, and the series
 # does not exist before the first timeout (no Pod drain had timed out yet, so no
 # result="timeout" child of the counter). These tests record when the alert fires.
-rule_files: [rules.yaml]
+rule_files: [rules.yaml, variant-drain-timeout.yaml]
 evaluation_interval: 30s
 tests:
   - name: the first timeout on a shard does not fire (the series appears at 1; rate counts no increase)
@@ -48,3 +48,25 @@ tests:
               summary: "Drain operations are timing out for s1"
               description: "Shard s1 in cluster demo has had drain timeouts for the last 10 minutes. Pods may be stuck in a drain state. Check pod logs and topology server connectivity."
               runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDrainTimeout.md"
+
+  # A variant that fires on a single timeout (alert MultigresDrainTimeoutSingle in
+  # variant-drain-timeout.yaml): the result="timeout" series created at 0 for each shard,
+  # and increase() over 15 minutes with no "for".
+  - name: variant - a single timeout fires when the series starts at 0
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "0x20 1x100"
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: MultigresDrainTimeoutSingle
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout}
+      - {eval_time: 40m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}
+  - name: variant - without the series at 0, the first timeout is still missed
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "_x20 1x100"
+    alert_rule_test:
+      - {eval_time: 12m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}

@@ -1,0 +1,10 @@
+# A variant of MultigresDrainTimeout that fires on a single drain timeout. It needs the
+# operator to create drain_operations_total{result="timeout"} at 0 for each shard; see
+# test-drain-timeout.yaml.
+groups:
+  - name: scorecard-variants
+    rules:
+      - alert: MultigresDrainTimeoutSingle
+        expr: increase(multigres_operator_drain_operations_total{result="timeout"}[15m]) > 0
+        labels:
+          severity: warning

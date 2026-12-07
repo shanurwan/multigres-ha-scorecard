@@ -14,7 +14,7 @@ work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 curl -fsSL "https://raw.githubusercontent.com/multigres/multigres-operator/$ref/config/monitoring/prometheus-rules.yaml" -o "$work/prometheus-rule.yaml"
 # The rule groups are under spec: drop the wrapper and one level of indentation.
 awk '/^spec:/ {p = 1; next} p {sub(/^  /, ""); print}' "$work/prometheus-rule.yaml" > "$work/rules.yaml"
-cp "$here"/test-*.yaml "$work/"; chmod -R a+rX "$work"
+cp "$here"/test-*.yaml "$here"/variant-*.yaml "$work/"; chmod -R a+rX "$work"
 promtool() { docker run --rm -v "$work:/w" -w /w --entrypoint promtool "$prom" "$@"; }
 echo "multigres-operator $ref, $prom"
 promtool check rules rules.yaml
