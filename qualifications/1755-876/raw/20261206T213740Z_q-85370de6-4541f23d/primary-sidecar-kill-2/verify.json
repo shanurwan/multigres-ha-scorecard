@@ -1,0 +1,45 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-primary-sidecar-kill-2",
+  "attempts": 13484,
+  "acked": 12172,
+  "failed": 1308,
+  "ambiguous": 4,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 4,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:56:35.303",
+  "last_event": "21:59:05.273",
+  "outages": [
+    {
+      "from": "21:56:55.446",
+      "to": "21:57:11.481",
+      "seconds": 16.03465,
+      "errors_in_window": 1308,
+      "first_error": "08006 connection to server lost"
+    },
+    {
+      "from": "21:58:15.093",
+      "to": "21:58:17.697",
+      "seconds": 2.604086,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 5,
+    "57P03 database is temporarily unavailable; please retry": 526,
+    "57P03 no writable primary is currently available": 773,
+    "timeout: context deadline exceeded": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1675,
+    "p50": 7,
+    "p95": 53,
+    "p99": 108
+  }
+}

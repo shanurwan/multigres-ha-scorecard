@@ -1,0 +1,17 @@
+drill=lite-delete-restore
+created_healthy_s=69
+pod=lite-postgres-default-0-inf-pool-main-z1-f6e95d47-0
+gateway=lite-multigateway
+backup_ok=yes
+backup_s=4
+backup_role=PRIMARY
+backup_id=20261206-223337F
+t_writes_end=1796596620.994
+last_wal_archived=yes
+pvcs_left_after_delete=0
+restored_healthy_s=51
+restore_ok=yes
+uid_changed=yes
+pvcs_new=yes
+restore_logged=yes
+t_end=1796596691.281

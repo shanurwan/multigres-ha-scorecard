@@ -1,0 +1,14 @@
+## Kind qualification
+
+multigres `85370de6` (#1755) with operator `4541f23d` (#876), against release N = operator `current` build `b8a92c4f` (the newest scored release), with the WAL executables enabled (`MT_WAL_COMMAND_WRAPPERS=true` on every multipooler, set by an admission policy, on release N's pods and the candidate's alike, as a deployment-wide setting would be: neither operator has a setting for it). Kind v0.29.0, three workers as three cells, one pooler each, `MULTI_CELL_AT_LEAST_2`, filesystem backups on a volume shared by the workers, amd64, Postgres 17.7 from `Dockerfile.pgctld`. Each fault was injected under acknowledged writes (4 workers, 25 inserts/s each, through the gateway); the steps that run after the writes end say so.
+
+- **Upgrade, b8a92c4f to the candidate:** each pool pod replaced once; pgBackRest sidecar added; `archive_command` ran `pgbackrest-archive-wal` before; `archive_command` runs `pgbackrest-archive-wal` afterwards (all pods: pgbackrest-archive-wal:3); a backup taken on b8a92c4f beforehand (yes); after the writes, a standby rebuilt on the candidate from the repository (new volume, 'restoring from backup' in its log) in 42 s, holding 44370 of the primary's 44370 rows; WAL archived 0.8 s after a switch; write gap 5.3 s, 0 of 44347 acknowledged writes lost: pass.
+- **Rollback to b8a92c4f:** pool pods replaced 1 to 2 times each; pgBackRest sidecar removed; `archive_command` ran `pgbackrest-archive-wal` before; `archive_command` runs `pgbackrest-archive-wal` afterwards (all pods: pgbackrest-archive-wal:3); a backup taken on the candidate beforehand (yes); after the writes, a standby rebuilt on b8a92c4f from the repository (new volume, 'restoring from backup' in its log) in 51 s, holding 38838 of the primary's 38838 rows; WAL archived 0.9 s after a switch; write gap 23.1 s, 0 of 38790 acknowledged writes lost: **FAIL**.
+- **Across the run:** 0 of 83137 acknowledged writes lost; WAL archive contiguous, with every timeline's history file, after 2 of 2 steps; more than one Postgres out of recovery for 0 s at most (each pod sampled every 1.7 s on average).
+
+**Failed checks:**
+- rollback: from q-85370de6-4541f23d; data-plane images changed; each pool pod replaced 1 to 2 times; pgBackRest sidecar removed; pool pods replaced 1-2 times, not once each
+
+Not covered here: S3 and IRSA, arm64, the failover, backup and sidecar drills on the candidate (an upgrade-only run), a Lite cluster, Postgres images other than `Dockerfile.pgctld`'s, the catalog fence, slot-based replication. Kind has no real network or disk, so timings are not comparable with EKS.
+
+Raw evidence for every line: [`raw/20261206T230616Z_q-85370de6-4541f23d/`](raw/20261206T230616Z_q-85370de6-4541f23d/) (per drill: meta.txt, the writer's verify output, shard and primary samples; the run's timeline.txt and build.txt).

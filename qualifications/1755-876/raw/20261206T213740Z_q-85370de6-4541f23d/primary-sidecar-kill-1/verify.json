@@ -1,0 +1,36 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-primary-sidecar-kill-1",
+  "attempts": 14519,
+  "acked": 14383,
+  "failed": 136,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:53:51.797",
+  "last_event": "21:56:21.738",
+  "outages": [
+    {
+      "from": "21:54:11.983",
+      "to": "21:54:15.662",
+      "seconds": 3.679066,
+      "errors_in_window": 136,
+      "first_error": "08006 connection to server lost"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 4,
+    "57P03 database is temporarily unavailable; please retry": 128
+  },
+  "ok_latency_ms": {
+    "p100": 637,
+    "p50": 5,
+    "p95": 38,
+    "p99": 69
+  }
+}

@@ -16,6 +16,7 @@ COLUMNS = [
     "write_gap_s", "acked", "lost_acked", "ambiguous",
     "unhealthy_s", "time_to_healthy_s", "archive_ok", "archive_s",
     "archive_contiguous", "archive_timelines", "two_primaries_s", "roles_stale_s",
+    "backup_standby_s", "backup_primary_s", "rebuild_s", "sidecar_restart_s", "sidecar_archive_s",
     "observer_errors", "observer_first_s", "observer_pre", "note",
 ]
 
@@ -149,6 +150,8 @@ def drill(d, csv_path, build, started):
     if "skipped" in meta:
         row.update(result="skipped", note=meta["skipped"])
         return append(csv_path, row)
+    if drill_name == "lite-delete-restore":
+        return lite(d, meta, row, csv_path)
 
     v = {}
     try:
@@ -174,6 +177,8 @@ def drill(d, csv_path, build, started):
     row["archive_timelines"] = meta.get("archive_timelines", "")
     row["two_primaries_s"] = two_primaries(os.path.join(d, "primaries.log"))
     row["roles_stale_s"] = roles_stale(os.path.join(d, "primaries.log"), t_fault)
+    for k in ("backup_standby_s", "backup_primary_s", "rebuild_s"):
+        row[k] = meta.get(k, "")
     t_end = float(meta.get("t_end", "0") or 0)
     row["observer_errors"], row["observer_first_s"], row["observer_pre"] = observer(
         os.path.join(d, "observer.json"), t_fault, t_end)
@@ -182,8 +187,20 @@ def drill(d, csv_path, build, started):
     if meta.get("from_build"):
         changed = meta.get("images_before") != meta.get("images_after")
         row["note"] = f"from {meta['from_build']}; data-plane images {'changed' if changed else 'unchanged'}"
+        if meta.get("pod_rolls"):
+            row["note"] += f"; each pool pod replaced {meta['pod_rolls'].replace('-', ' to ')} times"
+            # A changed image set should roll every pod exactly once; more is a second roll.
+            if changed and meta["pod_rolls"] != "1-1":
+                problems.append(f"pool pods replaced {meta['pod_rolls']} times, not once each")
+        # Candidate mode records where each side should end: the target's images and sidecar.
+        if meta.get("images_expected") and meta.get("images_after") != meta["images_expected"]:
+            problems.append(f"pool pods run {meta.get('images_after') or 'nothing'}, not {meta['images_expected']}")
+        if meta.get("sidecar_expected") and meta.get("sidecar_after") != meta["sidecar_expected"]:
+            problems.append(f"pgBackRest sidecar {'present' if meta.get('sidecar_after') == 'yes' else 'absent'} after the {row['drill']}")
     if not v:
         problems.append("no verify")
+    elif meta.get("candidate_mode") and not v.get("acked"):
+        problems.append("no acknowledged writes: the writer never reached the cluster")
     elif v.get("lost_acked", 0):
         problems.append(f"{v['lost_acked']} acknowledged writes lost")
     if v and v.get("unexpected_rows", 0):
@@ -196,11 +213,104 @@ def drill(d, csv_path, build, started):
         problems.append("WAL not archived on the new primary within 60 s")
     if meta.get("archive_contiguous") == "no":
         problems.append("WAL archive not contiguous (gap, missing .history or timeline jump)")
+    elif meta.get("candidate_mode") and meta.get("archive_contiguous") == "unknown":
+        problems.append("WAL archive could not be read")
     if meta.get("archive_failed", "0") not in ("", "0"):
         problems.append(f"{meta['archive_failed']} failed archive attempts")
+    if row["drill"] == "backup-restore":
+        for kind, role in (("standby", "REPLICA"), ("primary", "PRIMARY")):
+            if meta.get(f"backup_{kind}_ok") != "yes":
+                problems.append(f"{kind} backup failed ({meta.get(f'backup_{kind}_role', '?')})")
+            elif meta.get(f"backup_{kind}_role") != role:
+                problems.append(f"{kind} backup recorded as {meta.get(f'backup_{kind}_role')}")
+    if row["drill"] in ("upgrade", "rollback"):
+        # Restoring across the change (candidate mode): a backup before it, a standby rebuilt after.
+        if "backup_pre_ok" in meta and meta.get("backup_pre_ok") != "yes":
+            problems.append(f"backup before the {row['drill']} failed ({meta.get('backup_pre_role', '?')})")
+        # With the sidecar, postgres archives through the WAL executable, not pgBackRest itself.
+        if meta.get("sidecar_after") == "yes" and not meta.get("archive_program", "").startswith("pgbackrest-archive-wal"):
+            problems.append(f"archive_command runs {meta.get('archive_program') or 'nothing'} with the sidecar")
+        # Release N with the WAL executables enabled: only a test of that if release N had switched.
+        if meta.get("wal_wrappers") == "yes" and row["drill"] == "upgrade" \
+                and not meta.get("archive_program_before", "").startswith("pgbackrest-archive-wal"):
+            problems.append(f"release N archived with {meta.get('archive_program_before') or 'nothing'}, so the WAL "
+                            "executables were never in use: not a test of that case")
+        if meta.get("archive_programs") and "," in meta["archive_programs"]:
+            row["note"] += f"; archive_command differs across pods ({meta['archive_programs']})"
+        if meta.get("sidecar_before") != meta.get("sidecar_after"):
+            row["note"] += f"; pgBackRest sidecar {'added' if meta.get('sidecar_after') == 'yes' else 'removed'}"
+    if "rebuild_ok" in meta:
+        if meta.get("rebuild_ok") != "yes":
+            problems.append("replica not rebuilt from the repository within 30 min")
+        elif meta.get("pvc_replaced") != "yes":
+            problems.append("rebuilt replica kept its old volume, so nothing was restored")
+        elif meta.get("restore_logged") != "yes":
+            problems.append("rebuilt replica's log shows no restore from the repository")
+        elif meta.get("rows_primary", "") in ("", None) or meta.get("rows_primary") != meta.get("rows_rebuilt"):
+            problems.append(f"rebuilt replica has {meta.get('rows_rebuilt', '?')} rows of this run, the primary {meta.get('rows_primary', '?')}")
+    if row["drill"] == "backup-sidecar-kill":
+        if meta.get("sidecar") == "no":
+            row.update(result="skipped", note="no pgBackRest sidecar in this build")
+            return append(csv_path, row)
+        row["sidecar_restart_s"] = meta.get("sidecar_restart_s", "")
+        row["sidecar_archive_s"] = meta.get("sidecar_archive_s", "")
+        if meta.get("sidecar_killed") == "no":
+            problems.append("could not kill the sidecar's process (kubectl exec failed)")
+        elif not row["sidecar_restart_s"]:
+            problems.append("pgBackRest sidecar not Ready again within 5 min")
+        if meta.get("sidecar_archive_ok") != "yes":
+            problems.append("WAL not archived within 60 s of the sidecar's restart")
+        # Recorded, not judged: archive attempts fail while the restarted daemon waits for
+        # multipooler to configure it (#876 saw 3 to 4).
+        if meta.get("sidecar_archive_failed", "0") not in ("", "0"):
+            row["note"] = f"{meta['sidecar_archive_failed']} archive attempts failed while the sidecar restarted"
     row["result"] = "fail" if problems else "pass"
     if problems:
         row["note"] = "; ".join(([row["note"]] if row.get("note") else []) + problems)
+    append(csv_path, row)
+
+
+def lite(d, meta, row, csv_path):
+    """A Lite cluster written to, backed up, deleted with its volumes and recreated from the
+    same manifest: every acknowledged write must come back from the backup repository."""
+    v = {}
+    try:
+        v = json.load(open(os.path.join(d, "verify.json")))
+    except (OSError, ValueError):
+        pass
+    # rebuild_s: from recreating the cluster to Healthy, all of it restored from the repository.
+    row.update(acked=v.get("acked", ""), lost_acked=v.get("lost_acked", ""), ambiguous=v.get("ambiguous", ""),
+               rebuild_s=meta.get("restored_healthy_s", ""))
+    row["backup_primary_s" if meta.get("backup_role") == "PRIMARY" else "backup_standby_s"] = meta.get("backup_s", "")
+    problems = []
+    if not meta.get("created_healthy_s"):
+        problems.append("Lite cluster never Healthy")
+    elif meta.get("gateway") == "none":
+        problems.append("no multigateway Service found in the Lite cluster")
+    elif meta.get("backup_ok") != "yes":
+        problems.append(f"backup failed ({meta.get('backup_role', '?')})")
+    elif meta.get("last_wal_archived") != "yes":
+        problems.append("last WAL segment not archived before the delete")
+    elif meta.get("restore_ok") != "yes":
+        problems.append("recreated cluster not Healthy within 25 min")
+    elif not v:
+        problems.append("no verify after the restore")
+    elif not v.get("acked"):
+        problems.append("no acknowledged writes: the writer never reached the cluster")
+    else:
+        if v.get("lost_acked", 0):
+            problems.append(f"{v['lost_acked']} acknowledged writes lost")
+        if v.get("unexpected_rows", 0):
+            problems.append(f"{v['unexpected_rows']} unexpected rows")
+        if meta.get("pvcs_new") != "yes":
+            problems.append("recreated cluster did not get new volumes")
+    if meta.get("pvcs_left_after_delete", "0") != "0":
+        problems.append(f"{meta['pvcs_left_after_delete']} volumes left after the delete")
+    row["result"] = "fail" if problems else "pass"
+    notes = [f"created Healthy in {meta['created_healthy_s']} s"] if meta.get("created_healthy_s") else []
+    if meta.get("restore_ok") == "yes" and meta.get("restore_logged") != "yes":
+        notes.append("restored pooler's log has no 'restoring from backup' line")
+    row["note"] = "; ".join(notes + problems)
     append(csv_path, row)
 
 

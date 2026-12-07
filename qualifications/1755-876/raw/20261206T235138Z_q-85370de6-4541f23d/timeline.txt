@@ -1,0 +1,16 @@
+2026-12-06T23:51:38.150Z scoring build q-85370de6-4541f23d (4541f23d2636bc5162aa603d0aab55f665b88c99)
+2026-12-06T23:55:20.232Z operator ready: local/multigres-operator:q-85370de6-4541f23d
+2026-12-06T23:56:51.667Z cluster Healthy, primary: z1 demo-postgres-default-0-inf-pool-default-az1-4b646709-0 scorecard-worker
+2026-12-06T23:57:00.507Z observer running (10 s cycle)
+2026-12-06T23:57:08.473Z upgrade drill: b8a92c4f -> q-85370de6-4541f23d -> b8a92c4f
+2026-12-07T00:01:41.563Z operator ready: ghcr.io/multigres/multigres-operator:b8a92c4fc17736fdf1fcbfb380bf1d37feefd96a@sha256:4a35d5f86ac1e7206164d40662d4db6daa8d045ec0bb8cc6ccd6b0ddea09ba2a
+2026-12-07T00:05:43.384Z cluster Healthy, primary: z2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 scorecard-worker2
+2026-12-07T00:05:44.145Z WAL wrappers on 20261206T235138Z-prev:  3 true/pgbackrest-archive-wal
+2026-12-07T00:05:57.500Z observer running (10 s cycle)
+2026-12-07T00:06:13.148Z upgrade-1: writer started, primary z2 (demo-postgres-default-0-inf-pool-default-az2-7166e172-0 on scorecard-worker2)
+2026-12-07T00:07:45.088Z upgrade-1: fault done
+2026-12-07T00:15:21.773Z upgrade-1: 20261206,q-85370de6-4541f23d,20261206T235138Z,upgrade,1,pass,z2,z3,yes,11.1,37141,0,83,318,371,yes,1.2,yes,3,0,5,,,47,,,35,11,6,from b8a92c4f; data-plane images changed; each pool pod replaced 1 to 1 times; pgBackRest sidecar added
+2026-12-07T00:15:23.757Z rollback-1: writer started, primary z3 (demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 on scorecard-worker3)
+2026-12-07T00:16:39.863Z rollback-1: fault done
+2026-12-07T00:24:21.352Z rollback-1: 20261206,q-85370de6-4541f23d,20261206T235138Z,rollback,1,fail,z3,z2,yes,4.1,45850,0,8,191,209,yes,1.6,yes,4,0,3,,,41,,,9,17,2,"from q-85370de6-4541f23d; data-plane images changed; each pool pod replaced 1 to 2 times; pgBackRest sidecar removed; pool pods replaced 1-2 times, not once each"
+2026-12-07T00:24:21.354Z done: build q-85370de6-4541f23d

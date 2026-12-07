@@ -1,0 +1,37 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T235138Z-rollback-1",
+  "attempts": 45859,
+  "acked": 45850,
+  "failed": 1,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 3,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "00:15:23.846",
+  "last_event": "00:23:23.766",
+  "outages": [
+    {
+      "from": "00:18:36.925",
+      "to": "00:18:41.021",
+      "seconds": 4.096088,
+      "errors_in_window": 5,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 1,
+    "read tcp 10.244.0.4:33522-\u003e10.96.157.64:5432: read: connection reset by peer": 1,
+    "timeout: context deadline exceeded": 4,
+    "unexpected EOF": 3
+  },
+  "ok_latency_ms": {
+    "p100": 2259,
+    "p50": 6,
+    "p95": 41,
+    "p99": 83
+  }
+}

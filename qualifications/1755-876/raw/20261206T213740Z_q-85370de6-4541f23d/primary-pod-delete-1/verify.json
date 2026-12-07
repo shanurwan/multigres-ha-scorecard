@@ -1,0 +1,63 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-primary-pod-delete-1",
+  "attempts": 11517,
+  "acked": 11469,
+  "failed": 4,
+  "ambiguous": 44,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 44,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:42:50.688",
+  "last_event": "21:45:20.624",
+  "outages": [
+    {
+      "from": "21:42:56.026",
+      "to": "21:43:02.350",
+      "seconds": 6.324036,
+      "errors_in_window": 12,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "21:43:10.729",
+      "to": "21:43:15.542",
+      "seconds": 4.813783,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "21:44:29.666",
+      "to": "21:44:37.155",
+      "seconds": 7.488716,
+      "errors_in_window": 12,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "21:44:40.354",
+      "to": "21:44:44.935",
+      "seconds": 4.580351,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "21:44:45.883",
+      "to": "21:44:50.813",
+      "seconds": 4.930306,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 4,
+    "timeout: context deadline exceeded": 44
+  },
+  "ok_latency_ms": {
+    "p100": 1438,
+    "p50": 11,
+    "p95": 57,
+    "p99": 109
+  }
+}

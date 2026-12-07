@@ -1,0 +1,50 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T230616Z-upgrade-1",
+  "attempts": 44375,
+  "acked": 44347,
+  "failed": 4,
+  "ambiguous": 24,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 23,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "23:31:42.735",
+  "last_event": "23:39:42.671",
+  "outages": [
+    {
+      "from": "23:31:46.136",
+      "to": "23:31:50.340",
+      "seconds": 4.203666,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "23:32:51.680",
+      "to": "23:32:56.967",
+      "seconds": 5.286999,
+      "errors_in_window": 10,
+      "first_error": "unexpected EOF"
+    },
+    {
+      "from": "23:34:50.083",
+      "to": "23:34:54.926",
+      "seconds": 4.843097,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 4,
+    "timeout: context deadline exceeded": 20,
+    "unexpected EOF": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1631,
+    "p50": 6,
+    "p95": 39,
+    "p99": 78
+  }
+}

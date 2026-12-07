@@ -1,0 +1,25 @@
+## Kind qualification
+
+multigres `85370de6` (#1755) with operator `4541f23d` (#876), against release N = operator `current` build `b8a92c4f` (the newest scored release). Kind v0.29.0, three workers as three cells, one pooler each, `MULTI_CELL_AT_LEAST_2`, filesystem backups on a volume shared by the workers, amd64, Postgres 17.7 from `Dockerfile.pgctld`. Each fault was injected under acknowledged writes (4 workers, 25 inserts/s each, through the gateway); the steps that run after the writes end say so.
+
+- **Upgrade, b8a92c4f to the candidate:** each pool pod replaced once; pgBackRest sidecar added; `archive_command` runs `pgbackrest-archive-wal` afterwards; a backup taken on b8a92c4f beforehand (yes); after the writes, a standby rebuilt on the candidate from the repository (new volume, 'restoring from backup' in its log) in 61 s, holding 36059 of the primary's 36059 rows; WAL archived 0.9 s after a switch; write gap 7.2 s, 0 of 36001 acknowledged writes lost: pass.
+- **On the candidate:**
+  - primary's pod deleted: failover z1 to z3, write gap 7.5 s, Healthy again after 87 s, 0 of 11469 acknowledged writes lost: pass.
+  - primary's pod deleted: failover z3 to z2, write gap 3.5 s, Healthy again after 43 s, 0 of 13513 acknowledged writes lost: pass.
+  - primary's postmaster killed (SIGKILL): failover z2 to z3, write gap 3.6 s, the Shard never reported itself not Healthy, 0 of 13803 acknowledged writes lost: pass.
+  - primary's postmaster killed (SIGKILL): failover z3 to z1, write gap 2.5 s, the Shard never reported itself not Healthy, 0 of 14695 acknowledged writes lost: pass.
+  - primary's postgres container stopped: failover z1 to z3, write gap 3.7 s, Healthy again after 14 s, 0 of 14383 acknowledged writes lost: pass.
+  - primary's postgres container stopped: failover z3 to z1, write gap 16.0 s, Healthy again after 23 s, 0 of 12172 acknowledged writes lost: pass.
+  - primary's node killed for 90 s: failover z1 to z2, write gap 15.4 s, Healthy again after 127 s, 0 of 13311 acknowledged writes lost: pass.
+  - primary's node killed for 90 s: failover z2 to z1, write gap 28.9 s, Healthy again after 115 s, 0 of 11870 acknowledged writes lost: pass.
+  - full backup on a standby (6 s, recorded as REPLICA) and on the primary (6 s, PRIMARY); a standby deleted with its volume and rebuilt from the repository (new volume, 'restoring from backup' in its log) in 43 s, holding 58932 of the primary's 58932 rows of the run (all under writes); 0 of 58928 acknowledged writes lost: pass.
+  - full backup on a standby (6 s, recorded as REPLICA) and on the primary (6 s, PRIMARY); a standby deleted with its volume and rebuilt from the repository (new volume, 'restoring from backup' in its log) in 48 s, holding 57927 of the primary's 57927 rows of the run (all under writes); 0 of 57923 acknowledged writes lost: pass.
+  - pgBackRest sidecar's process killed on the primary (`kill 1`): container restarted in 2 s (kubelet timestamps), Ready again after 8.8 s; then a WAL switch, the segment archived 0.8 s later, 0 failed archive attempts (the switch waits for Ready, so attempts inside the restart window are not exercised); 0 of 14487 acknowledged writes lost: pass.
+  - pgBackRest sidecar's process killed on the primary (`kill 1`): container restarted in 18 s (kubelet timestamps, delayed by the kubelet's restart back-off after the previous kill), Ready again after 24.4 s; then a WAL switch, the segment archived 2.0 s later, 0 failed archive attempts (the switch waits for Ready, so attempts inside the restart window are not exercised); 0 of 13833 acknowledged writes lost: pass.
+  - Lite cluster: Healthy after 69 s, a full backup (yes) partway through the writes, the last WAL segment archived (yes), the cluster deleted with its volumes and recreated from the same manifest on new volumes (yes), Healthy after 51 s, restore logged (yes); 0 of 29913 acknowledged writes lost: pass.
+- **Rollback to b8a92c4f:** each pool pod replaced once; pgBackRest sidecar removed; `archive_command` runs `pgbackrest-archive-wal` afterwards; a backup taken on the candidate beforehand (yes); after the writes, a standby rebuilt on b8a92c4f from the repository (new volume, 'restoring from backup' in its log) in 56 s, holding 41897 of the primary's 41897 rows; WAL archived 2.2 s after a switch; write gap 6.1 s, 0 of 41881 acknowledged writes lost: pass.
+- **Across the run:** 0 of 358182 acknowledged writes lost; WAL archive contiguous, with every timeline's history file, after 14 of 14 steps; more than one Postgres out of recovery for 0 s at most (each pod sampled every 1.8 s on average).
+
+Not covered here: S3 and IRSA, arm64, Postgres images other than `Dockerfile.pgctld`'s, the catalog fence, slot-based replication, and release N with the WAL executables enabled. Kind has no real network or disk, so timings are not comparable with EKS.
+
+Raw evidence for every line: [`raw/20261206T213740Z_q-85370de6-4541f23d/`](raw/20261206T213740Z_q-85370de6-4541f23d/) (per drill: meta.txt, the writer's verify output, shard and primary samples; the run's timeline.txt and build.txt).

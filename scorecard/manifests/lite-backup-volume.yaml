@@ -1,0 +1,32 @@
+# The Lite cluster's backup repository: the shared directory's lite/ subdirectory,
+# apart from the distributed cluster's. Deleting the cluster deletes its backup
+# claim, and a released volume can't be bound again, so there are two volumes on
+# the same directory: the recreated cluster binds the second and finds the backups.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: lite-backup
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: Immediate
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lite-backup-1
+spec:
+  capacity: {storage: 5Gi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: lite-backup
+  persistentVolumeReclaimPolicy: Retain
+  hostPath: {path: /shared/lite, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lite-backup-2
+spec:
+  capacity: {storage: 5Gi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: lite-backup
+  persistentVolumeReclaimPolicy: Retain
+  hostPath: {path: /shared/lite, type: Directory}

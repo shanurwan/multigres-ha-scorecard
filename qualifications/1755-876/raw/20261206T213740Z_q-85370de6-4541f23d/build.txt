@@ -1,0 +1,17 @@
+build=q-85370de6-4541f23d
+commit=4541f23d2636bc5162aa603d0aab55f665b88c99
+image=local/multigres:q-85370de6-4541f23d
+started=20261206T213740Z
+kind=v0.29.0
+drills=primary-pod-delete primary-postgres-crash primary-sidecar-kill primary-node-kill backup-restore backup-sidecar-kill lite-delete-restore
+repeat=2
+core_ref=1755
+core_sha=85370de6ea72789b73290408528933bbae0402c5
+operator_ref=876
+write_for=150
+node_down=90
+observer=yes
+pg_version=17.7
+arch=amd64
+sidecar=yes
+observer=yes

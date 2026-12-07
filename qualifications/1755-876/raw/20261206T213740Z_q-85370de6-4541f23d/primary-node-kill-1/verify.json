@@ -1,0 +1,37 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-primary-node-kill-1",
+  "attempts": 13345,
+  "acked": 13311,
+  "failed": 33,
+  "ambiguous": 1,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "21:59:18.105",
+  "last_event": "22:01:48.031",
+  "outages": [
+    {
+      "from": "21:59:38.076",
+      "to": "21:59:53.437",
+      "seconds": 15.360568,
+      "errors_in_window": 32,
+      "first_error": "read tcp 10.244.0.5:54964-\u003e10.96.108.174:5432: read: connection reset by peer"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 3,
+    "context deadline exceeded": 28,
+    "i/o timeout": 2,
+    "read tcp 10.244.0.5:54964-\u003e10.96.108.174:5432: read: connection reset by peer": 1
+  },
+  "ok_latency_ms": {
+    "p100": 1294,
+    "p50": 4,
+    "p95": 33,
+    "p99": 49
+  }
+}

@@ -4,3 +4,4 @@ __pycache__/
 .backups/
 .nightly.log
 .observer/
+results/candidates/

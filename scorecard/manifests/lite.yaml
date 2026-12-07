@@ -1,0 +1,49 @@
+# A Lite cluster (one pod: gateway and a static-leader pooler) with filesystem
+# backups in its own directory of the shared volume (lite-backup-volume.yaml).
+# run.sh deletes it with its volumes and recreates it from this same manifest,
+# so the new, empty pooler restores from that repository.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: multigres-lite
+---
+apiVersion: multigres.com/v1alpha1
+kind: MultigresCluster
+metadata:
+  name: lite
+  namespace: multigres-lite
+spec:
+  mode: lite
+  postgresPasswordSecretRef:
+    name: multigres-admin-password
+    key: password
+  pvcDeletionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+  cells:
+    - name: z1
+      zoneId: z1
+  databases:
+    - name: postgres
+      default: true
+      backup:
+        type: filesystem
+        filesystem:
+          storage:
+            class: lite-backup
+            size: 5Gi
+            accessModes: [ReadWriteOnce]
+      tablegroups:
+        - name: default
+          default: true
+          shards:
+            - name: "0-inf"
+              spec:
+                pools:
+                  main:
+                    type: readWrite
+                    cells: [z1]
+                    replicasPerCell: 1
+                    storage:
+                      size: 2Gi
+                      class: standard

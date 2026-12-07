@@ -1,0 +1,3 @@
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0 true pgbackrest-archive-wal
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0 true pgbackrest-archive-wal
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 true pgbackrest-archive-wal

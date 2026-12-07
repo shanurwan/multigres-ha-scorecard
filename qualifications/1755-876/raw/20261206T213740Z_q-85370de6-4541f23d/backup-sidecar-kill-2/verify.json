@@ -1,0 +1,24 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-backup-sidecar-kill-2",
+  "attempts": 13833,
+  "acked": 13833,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "22:28:01.319",
+  "last_event": "22:30:31.254",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 1771,
+    "p50": 9,
+    "p95": 53,
+    "p99": 107
+  }
+}

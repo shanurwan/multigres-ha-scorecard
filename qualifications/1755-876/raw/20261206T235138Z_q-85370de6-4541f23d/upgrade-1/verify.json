@@ -1,0 +1,134 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T235138Z-upgrade-1",
+  "attempts": 37231,
+  "acked": 37141,
+  "failed": 7,
+  "ambiguous": 83,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 78,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "00:06:16.145",
+  "last_event": "00:14:16.097",
+  "outages": [
+    {
+      "from": "00:06:18.164",
+      "to": "00:06:23.885",
+      "seconds": 5.720118,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:06:33.862",
+      "to": "00:06:41.254",
+      "seconds": 7.392108,
+      "errors_in_window": 12,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:06:47.380",
+      "to": "00:06:50.238",
+      "seconds": 2.857776,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:06:54.501",
+      "to": "00:06:55.986",
+      "seconds": 1.485304,
+      "errors_in_window": 2,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:07:02.127",
+      "to": "00:07:04.451",
+      "seconds": 2.324565,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:07:34.345",
+      "to": "00:07:35.842",
+      "seconds": 1.49719,
+      "errors_in_window": 1,
+      "first_error": "unexpected EOF"
+    },
+    {
+      "from": "00:07:35.842",
+      "to": "00:07:46.925",
+      "seconds": 11.082577,
+      "errors_in_window": 11,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:07:55.463",
+      "to": "00:07:59.710",
+      "seconds": 4.247424,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:11:44.192",
+      "to": "00:11:48.954",
+      "seconds": 4.761794,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:12:13.340",
+      "to": "00:12:15.124",
+      "seconds": 1.784182,
+      "errors_in_window": 1,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:12:52.387",
+      "to": "00:12:55.767",
+      "seconds": 3.379713,
+      "errors_in_window": 7,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:12:57.843",
+      "to": "00:13:00.218",
+      "seconds": 2.374943,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:13:11.771",
+      "to": "00:13:16.329",
+      "seconds": 4.558185,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:13:23.578",
+      "to": "00:13:27.105",
+      "seconds": 3.526839,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "00:13:31.263",
+      "to": "00:13:34.432",
+      "seconds": 3.169334,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 7,
+    "timeout: context deadline exceeded": 82,
+    "unexpected EOF": 1
+  },
+  "ok_latency_ms": {
+    "p100": 2246,
+    "p50": 6,
+    "p95": 49,
+    "p99": 147
+  }
+}

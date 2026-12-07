@@ -1,0 +1,24 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T213740Z-lite",
+  "attempts": 29913,
+  "acked": 29913,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "22:31:56.782",
+  "last_event": "22:36:56.768",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 464,
+    "p50": 2,
+    "p95": 7,
+    "p99": 32
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "run": "q-85370de6-4541f23d-20261206T230616Z-rollback-1",
+  "attempts": 38873,
+  "acked": 38790,
+  "failed": 32,
+  "ambiguous": 51,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 48,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "23:40:47.557",
+  "last_event": "23:48:47.497",
+  "outages": [
+    {
+      "from": "23:43:58.727",
+      "to": "23:44:01.696",
+      "seconds": 2.969005,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "23:44:06.321",
+      "to": "23:44:22.028",
+      "seconds": 15.706585,
+      "errors_in_window": 28,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "23:44:22.029",
+      "to": "23:44:45.136",
+      "seconds": 23.107796,
+      "errors_in_window": 44,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "23:44:54.815",
+      "to": "23:44:56.359",
+      "seconds": 1.543883,
+      "errors_in_window": 3,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 32,
+    "read tcp 10.244.0.5:51234-\u003e10.96.180.60:5432: read: connection reset by peer": 1,
+    "read tcp 10.244.0.5:51250-\u003e10.96.180.60:5432: read: connection reset by peer": 1,
+    "timeout: context deadline exceeded": 47,
+    "unexpected EOF": 2
+  },
+  "ok_latency_ms": {
+    "p100": 1684,
+    "p50": 8,
+    "p95": 57,
+    "p99": 163
+  }
+}
