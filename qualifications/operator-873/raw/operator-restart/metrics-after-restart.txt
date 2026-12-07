@@ -1,0 +1,3 @@
+2026-12-07T02:16:37Z multigres_operator_drain_operations_total{cluster="demo",result="success",shard="demo-postgres-default-0-inf-bedd096a"} 2
+2026-12-07T02:16:37Z multigres_operator_drain_operations_total{cluster="demo",result="timeout",shard="demo-postgres-default-0-inf-bedd096a"} 1
+2026-12-07T02:16:37Z process_start_time_seconds 1.7966095862e+09

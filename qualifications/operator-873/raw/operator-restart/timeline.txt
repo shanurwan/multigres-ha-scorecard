@@ -1,0 +1,17 @@
+2026-12-07T02:05:46Z operator restart mid-drain: sampler 3515203
+2026-12-07T02:05:46Z replicasPerCell=2
+2026-12-07T02:06:01Z pool pods ready: 6
+2026-12-07T02:06:32Z operator pod multigres-operator-controller-manager-98cc74d44-56xrl on scorecard-worker3, manager pid 2303
+2026-12-07T02:06:34Z replicasPerCell=1
+2026-12-07T02:06:35Z operator frozen while demo-postgres-default-0-inf-pool-default-az1-4b646709-1 was requested
+2026-12-07T02:06:35Z operator Deployment scaled to 0
+2026-12-07T02:06:36Z drains with the operator down: demo-postgres-default-0-inf-pool-default-az1-4b646709-1 requested 2026-12-07T02:06:35Z;
+2026-12-07T02:13:06Z drains after 6.5 min down: demo-postgres-default-0-inf-pool-default-az1-4b646709-1 requested 2026-12-07T02:06:35Z;
+2026-12-07T02:13:06Z operator Deployment scaled to 1
+2026-12-07T02:13:18Z operator available
+2026-12-07T02:15:18Z drains 2 min after: 
+2026-12-07T02:15:18Z runbook: DrainTimeout events:
+LAST SEEN   TYPE      REASON         OBJECT                                       MESSAGE
+115s        Warning   DrainTimeout   shard/demo-postgres-default-0-inf-bedd096a   Pod demo-postgres-default-0-inf-pool-default-az1-4b646709-1 did not finish draining within 5m0s (state requested, requested 2026-12-07T02:06:35Z); forced ready-for-deletion
+2026-12-07T02:16:18Z pool pods: 3
+2026-12-07T02:16:18Z done

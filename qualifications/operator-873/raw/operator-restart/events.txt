@@ -1,0 +1,453 @@
+T                      TYPE      REASON                  OBJ                                                               MSG
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied Global TopoServer demo-global-topo
+2026-12-07T01:24:29Z   Normal    Scheduled               demo-multiadmin-cbc9d5499-tf2jw                                   Successfully assigned multigres-demo/demo-multiadmin-cbc9d5499-tf2jw to scorecard-worker2
+2026-12-07T01:24:29Z   Normal    Provisioning            data-demo-global-topo-0                                           External provisioner is provisioning volume for claim "multigres-demo/data-demo-global-topo-0"
+2026-12-07T01:24:29Z   Normal    ExternalProvisioning    data-demo-global-topo-0                                           Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:24:29Z   Normal    ExternalProvisioning    data-demo-global-topo-1                                           Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:24:29Z   Normal    Provisioning            data-demo-global-topo-1                                           External provisioner is provisioning volume for claim "multigres-demo/data-demo-global-topo-1"
+2026-12-07T01:24:29Z   Normal    WaitForFirstConsumer    data-demo-global-topo-2                                           waiting for first consumer to be created before binding
+2026-12-07T01:24:29Z   Normal    WaitForPodScheduled     data-demo-global-topo-2                                           waiting for pod demo-global-topo-2 to be scheduled
+2026-12-07T01:24:29Z   Normal    ScalingReplicaSet       demo-multiadmin                                                   Scaled up replica set demo-multiadmin-cbc9d5499 from 0 to 1
+2026-12-07T01:24:29Z   Normal    ScalingReplicaSet       demo-multiadmin-web                                               Scaled up replica set demo-multiadmin-web-74c46b957b from 0 to 1
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-multiadmin-web-74c46b957b                                    Created pod: demo-multiadmin-web-74c46b957b-q9xdr
+2026-12-07T01:24:29Z   Normal    Pulling                 demo-multiadmin-web-74c46b957b-q9xdr                              Pulling image "ghcr.io/multigres/multiadmin-web@sha256:d88ea48cc7c1a1309fca7a8b5e862ce09cb75f93e9d27047bdc17f22fb9d47fa"
+2026-12-07T01:24:29Z   Normal    Scheduled               demo-multiadmin-web-74c46b957b-q9xdr                              Successfully assigned multigres-demo/demo-multiadmin-web-74c46b957b-q9xdr to scorecard-worker3
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-multiadmin-cbc9d5499                                         Created pod: demo-multiadmin-cbc9d5499-tf2jw
+2026-12-07T01:24:29Z   Normal    Pulling                 demo-multiadmin-cbc9d5499-tf2jw                                   Pulling image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20"
+2026-12-07T01:24:29Z   Normal    WaitForFirstConsumer    data-demo-global-topo-1                                           waiting for first consumer to be created before binding
+2026-12-07T01:24:29Z   Warning   FailedApply             demo-global-topo                                                  Failed to reconcile StatefulSet: recording backup allocation on PVC data-demo-global-topo-1: Operation cannot be fulfilled on persistentvolumeclaims "data-demo-global-topo-1": the object has been modified; please apply your changes to the latest version and try again
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Pod demo-global-topo-2 in StatefulSet demo-global-topo successful
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Pod demo-global-topo-1 in StatefulSet demo-global-topo successful
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Claim data-demo-global-topo-1 Pod demo-global-topo-1 in StatefulSet demo-global-topo success
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Claim data-demo-global-topo-2 Pod demo-global-topo-2 in StatefulSet demo-global-topo success
+2026-12-07T01:24:29Z   Normal    ImplicitDefault         demo                                                              Implicitly injected default 'readWrite' pool configuration using the 'default' ShardTemplate
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied Multiadmin Deployment demo-multiadmin
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied MultiadminWeb Deployment demo-multiadmin-web
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied Cell demo-az1-551ac1e8
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied Cell demo-az2-c7223123
+2026-12-07T01:24:29Z   Normal    Applied                 demo                                                              Applied Cell demo-az3-a11fb6ba
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Pod demo-global-topo-0 in StatefulSet demo-global-topo successful
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-global-topo                                                  create Claim data-demo-global-topo-0 Pod demo-global-topo-0 in StatefulSet demo-global-topo success
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-global-topo                                                  Transitioned from '' to 'Progressing'
+2026-12-07T01:24:29Z   Normal    Applied                 demo-global-topo                                                  Applied PodDisruptionBudget demo-global-topo
+2026-12-07T01:24:29Z   Normal    NoPods                  demo-global-topo                                                  No matching pods found
+2026-12-07T01:24:29Z   Normal    Applied                 demo-global-topo                                                  Applied StatefulSet demo-global-topo
+2026-12-07T01:24:29Z   Normal    Applied                 demo-global-topo                                                  Applied Service demo-global-topo
+2026-12-07T01:24:29Z   Normal    Applied                 demo-global-topo                                                  Applied Service demo-global-topo-headless
+2026-12-07T01:24:29Z   Warning   FailedScheduling        demo-global-topo-2                                                running PreBind plugin "VolumeBinding": Operation cannot be fulfilled on persistentvolumeclaims "data-demo-global-topo-2": the object has been modified; please apply your changes to the latest version and try again
+2026-12-07T01:24:29Z   Normal    WaitForFirstConsumer    data-demo-global-topo-0                                           waiting for first consumer to be created before binding
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az1-551ac1e8                                                 Transitioned from '' to 'Progressing'
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az1-551ac1e8                                                 Transitioned from 'Progressing' to 'Initializing'
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az1-551ac1e8                                                 Transitioned from 'Initializing' to 'Progressing'
+2026-12-07T01:24:29Z   Normal    ScalingReplicaSet       demo-az3-multigateway-9d51cd81                                    Scaled up replica set demo-az3-multigateway-9d51cd81-5f8b86b69 from 0 to 1
+2026-12-07T01:24:29Z   Normal    Scheduled               demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Successfully assigned multigres-demo/demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627 to scorecard-worker
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-az3-multigateway-9d51cd81-5f8b86b69                          Created pod: demo-az3-multigateway-9d51cd81-5f8b86b69-26jns
+2026-12-07T01:24:29Z   Normal    Scheduled               demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Successfully assigned multigres-demo/demo-az3-multigateway-9d51cd81-5f8b86b69-26jns to scorecard-worker3
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az3-a11fb6ba                                                 Transitioned from 'Initializing' to 'Progressing'
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az3-a11fb6ba                                                 Transitioned from '' to 'Initializing'
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az3-a11fb6ba                                                 Transitioned from '' to 'Progressing'
+2026-12-07T01:24:29Z   Normal    ScalingReplicaSet       demo-az2-multigateway-225ffbee                                    Scaled up replica set demo-az2-multigateway-225ffbee-54c6df8977 from 0 to 1
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-az2-multigateway-225ffbee-54c6df8977                         Created pod: demo-az2-multigateway-225ffbee-54c6df8977-q4x9r
+2026-12-07T01:24:29Z   Normal    Scheduled               demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Successfully assigned multigres-demo/demo-az2-multigateway-225ffbee-54c6df8977-q4x9r to scorecard-worker2
+2026-12-07T01:24:29Z   Normal    SuccessfulCreate        demo-az1-multigateway-8d59bb63-6b8cd6f9c7                         Created pod: demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627
+2026-12-07T01:24:29Z   Normal    ScalingReplicaSet       demo-az1-multigateway-8d59bb63                                    Scaled up replica set demo-az1-multigateway-8d59bb63-6b8cd6f9c7 from 0 to 1
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az2-c7223123                                                 Transitioned from '' to 'Initializing'
+2026-12-07T01:24:29Z   Normal    PhaseChange             demo-az2-c7223123                                                 Transitioned from '' to 'Progressing'
+2026-12-07T01:24:30Z   Normal    Pulling                 demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Pulling image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20"
+2026-12-07T01:24:30Z   Normal    Pulling                 demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Pulling image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20"
+2026-12-07T01:24:30Z   Normal    Pulling                 demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Pulling image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20"
+2026-12-07T01:24:31Z   Normal    ExternalProvisioning    data-demo-global-topo-2                                           Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:24:31Z   Normal    Provisioning            data-demo-global-topo-2                                           External provisioner is provisioning volume for claim "multigres-demo/data-demo-global-topo-2"
+2026-12-07T01:24:33Z   Normal    ProvisioningSucceeded   data-demo-global-topo-1                                           Successfully provisioned volume pvc-75985e14-6304-4b9e-95f6-197138ddfd00
+2026-12-07T01:24:35Z   Normal    Scheduled               demo-global-topo-1                                                Successfully assigned multigres-demo/demo-global-topo-1 to scorecard-worker3
+2026-12-07T01:24:36Z   Normal    ProvisioningSucceeded   data-demo-global-topo-2                                           Successfully provisioned volume pvc-46f079a1-8d6d-4154-9590-c8e5e1ef2ec1
+2026-12-07T01:24:36Z   Normal    Scheduled               demo-global-topo-0                                                Successfully assigned multigres-demo/demo-global-topo-0 to scorecard-worker2
+2026-12-07T01:24:36Z   Normal    Pulling                 demo-global-topo-1                                                Pulling image "gcr.io/etcd-development/etcd:v3.6.7"
+2026-12-07T01:24:36Z   Normal    ProvisioningSucceeded   data-demo-global-topo-0                                           Successfully provisioned volume pvc-11e7b70d-5cd7-4a3b-874f-c30644354cdf
+2026-12-07T01:24:37Z   Normal    Scheduled               demo-global-topo-2                                                Successfully assigned multigres-demo/demo-global-topo-2 to scorecard-worker
+2026-12-07T01:24:37Z   Normal    Pulling                 demo-global-topo-0                                                Pulling image "gcr.io/etcd-development/etcd:v3.6.7"
+2026-12-07T01:24:38Z   Normal    Pulling                 demo-global-topo-2                                                Pulling image "gcr.io/etcd-development/etcd:v3.6.7"
+2026-12-07T01:24:49Z   Warning   FailedApply             demo                                                              Failed to reconcile topology: failed to register cell 'az1' in topology: failed to create cell in topology: topo error [3]: deadline exceeded: /multigres/multigres-demo/demo/global/cells/az1/Cell
+2026-12-07T01:24:58Z   Normal    Created                 demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Created container: multigateway
+2026-12-07T01:24:58Z   Normal    Pulled                  demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Successfully pulled image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" in 28.52s (28.52s including waiting). Image size: 143127164 bytes.
+2026-12-07T01:24:58Z   Normal    Started                 demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Started container multigateway
+2026-12-07T01:24:59Z   Warning   Unhealthy               demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Startup probe failed: Get "http://10.244.1.5:15100/ready": dial tcp 10.244.1.5:15100: connect: connection refused
+2026-12-07T01:25:19Z   Normal    Created                 demo-multiadmin-web-74c46b957b-q9xdr                              Created container: multiadmin-web
+2026-12-07T01:25:19Z   Normal    Pulled                  demo-multiadmin-web-74c46b957b-q9xdr                              Successfully pulled image "ghcr.io/multigres/multiadmin-web@sha256:d88ea48cc7c1a1309fca7a8b5e862ce09cb75f93e9d27047bdc17f22fb9d47fa" in 49.144s (49.144s including waiting). Image size: 83434656 bytes.
+2026-12-07T01:25:19Z   Normal    Started                 demo-multiadmin-cbc9d5499-tf2jw                                   Started container multiadmin
+2026-12-07T01:25:19Z   Normal    Pulled                  demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:25:19Z   Normal    Started                 demo-multiadmin-web-74c46b957b-q9xdr                              Started container multiadmin-web
+2026-12-07T01:25:19Z   Normal    Created                 demo-multiadmin-cbc9d5499-tf2jw                                   Created container: multiadmin
+2026-12-07T01:25:19Z   Normal    Pulled                  demo-multiadmin-cbc9d5499-tf2jw                                   Successfully pulled image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" in 49.53s (49.53s including waiting). Image size: 143127164 bytes.
+2026-12-07T01:25:20Z   Normal    Pulled                  demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Successfully pulled image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" in 867ms (50.002s including waiting). Image size: 143127164 bytes.
+2026-12-07T01:25:20Z   Normal    Started                 demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Started container multigateway
+2026-12-07T01:25:20Z   Normal    Created                 demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Created container: multigateway
+2026-12-07T01:25:24Z   Warning   Unhealthy               demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Startup probe failed: Get "http://10.244.2.3:15100/ready": dial tcp 10.244.2.3:15100: connect: connection refused
+2026-12-07T01:25:28Z   Normal    Pulled                  demo-global-topo-2                                                Successfully pulled image "gcr.io/etcd-development/etcd:v3.6.7" in 29.864s (50.253s including waiting). Image size: 22878798 bytes.
+2026-12-07T01:25:28Z   Normal    Started                 demo-global-topo-2                                                Started container etcd
+2026-12-07T01:25:28Z   Normal    Created                 demo-global-topo-2                                                Created container: etcd
+2026-12-07T01:25:30Z   Normal    Pulled                  demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Successfully pulled image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" in 11.401s (1m0.125s including waiting). Image size: 143127164 bytes.
+2026-12-07T01:25:34Z   Warning   Unhealthy               demo-global-topo-2                                                Startup probe failed: Get "http://10.244.1.7:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:25:45Z   Normal    ImplicitDefault         demo                                                              Implicitly injected default 'readWrite' pool configuration using the 'default' ShardTemplate
+2026-12-07T01:25:45Z   Normal    Created                 demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Created container: multigateway
+2026-12-07T01:25:45Z   Normal    Started                 demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Started container multigateway
+2026-12-07T01:25:45Z   Normal    Pulled                  demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:25:46Z   Normal    Pulled                  demo-global-topo-0                                                Successfully pulled image "gcr.io/etcd-development/etcd:v3.6.7" in 25.824s (1m8.803s including waiting). Image size: 22878798 bytes.
+2026-12-07T01:25:46Z   Normal    Started                 demo-global-topo-0                                                Started container etcd
+2026-12-07T01:25:46Z   Normal    Created                 demo-global-topo-0                                                Created container: etcd
+2026-12-07T01:25:50Z   Warning   Unhealthy               demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Startup probe failed: Get "http://10.244.3.5:15100/ready": dial tcp 10.244.3.5:15100: connect: connection refused
+2026-12-07T01:25:53Z   Normal    Started                 demo-global-topo-1                                                Started container etcd
+2026-12-07T01:25:53Z   Normal    Created                 demo-global-topo-1                                                Created container: etcd
+2026-12-07T01:25:53Z   Normal    Pulled                  demo-global-topo-1                                                Successfully pulled image "gcr.io/etcd-development/etcd:v3.6.7" in 23.044s (1m17.185s including waiting). Image size: 22878798 bytes.
+2026-12-07T01:25:54Z   Normal    Generated               demo-postgres-default-0-inf-bedd096a-pgbackrest-tls               Generated new pgbackrest server certificate
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Deployment demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-c91a52d0                                    Applied Shard demo-postgres-default-0-inf-bedd096a
+2026-12-07T01:25:54Z   Normal    Synced                  demo                                                              Successfully reconciled MultigresCluster
+2026-12-07T01:25:54Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0      waiting for first consumer to be created before binding
+2026-12-07T01:25:54Z   Normal    TopoRegistered          demo                                                              Registered cell 'az2' in topology
+2026-12-07T01:25:54Z   Normal    TopoRegistered          demo                                                              Registered cell 'az3' in topology
+2026-12-07T01:25:54Z   Normal    Synced                  demo-postgres-default-c91a52d0                                    Successfully reconciled TableGroup
+2026-12-07T01:25:54Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from '' to 'Progressing'
+2026-12-07T01:25:54Z   Normal    PhaseChange             demo                                                              Transitioned from '' to 'Progressing'
+2026-12-07T01:25:54Z   Normal    Applied                 demo                                                              Applied TableGroup demo-postgres-default-c91a52d0
+2026-12-07T01:25:54Z   Normal    SuccessfulCreate        demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dfc6      Created pod: demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5
+2026-12-07T01:25:54Z   Normal    PodCreated              demo-postgres-default-0-inf-bedd096a                              Created pod demo-postgres-default-0-inf-pool-default-az2-7166e172-0 for pool default
+2026-12-07T01:25:54Z   Normal    PodCreated              demo-postgres-default-0-inf-bedd096a                              Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-0 for pool default
+2026-12-07T01:25:54Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0      waiting for first consumer to be created before binding
+2026-12-07T01:25:54Z   Normal    ScalingReplicaSet       demo-postgres-default-0-inf-multiorch-az1-5175f405                Scaled up replica set demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dfc6 from 0 to 1
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied PersistentVolumeClaim backup-data-demo-postgres-default-0-inf-8c57684d
+2026-12-07T01:25:54Z   Warning   Unhealthy               demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Startup probe failed: HTTP probe failed with statuscode: 503
+2026-12-07T01:25:54Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0      waiting for first consumer to be created before binding
+2026-12-07T01:25:54Z   Normal    TopoRegistered          demo                                                              Registered database 'postgres' in topology
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Service demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7
+2026-12-07T01:25:54Z   Normal    SuccessfulCreate        demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c9f      Created pod: demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq
+2026-12-07T01:25:54Z   Normal    TopoRegistered          demo                                                              Registered cell 'az1' in topology
+2026-12-07T01:25:54Z   Normal    SuccessfulCreate        demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cd      Created pod: demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x
+2026-12-07T01:25:54Z   Normal    ScalingReplicaSet       demo-postgres-default-0-inf-multiorch-az2-77786e6e                Scaled up replica set demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c9f from 0 to 1
+2026-12-07T01:25:54Z   Normal    NoPods                  demo-postgres-default-0-inf-pdb-a48f4fbc                          No matching pods found
+2026-12-07T01:25:54Z   Normal    ScalingReplicaSet       demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7                Scaled up replica set demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cd from 0 to 1
+2026-12-07T01:25:54Z   Normal    Generated               demo-postgres-default-0-inf-bedd096a-pgbackrest-ca                Generated new pgbackrest CA certificate
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Service demo-postgres-default-0-inf-multiorch-az2-77786e6e
+2026-12-07T01:25:54Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az1 has 0 ready replicas
+2026-12-07T01:25:54Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az2 has 0 ready replicas
+2026-12-07T01:25:54Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az3 has 0 ready replicas
+2026-12-07T01:25:54Z   Normal    PhaseChange             demo-postgres-default-0-inf-bedd096a                              Transitioned from '' to 'Progressing'
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Deployment demo-postgres-default-0-inf-multiorch-az1-5175f405
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Service demo-postgres-default-0-inf-multiorch-az1-5175f405
+2026-12-07T01:25:54Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied Deployment demo-postgres-default-0-inf-multiorch-az2-77786e6e
+2026-12-07T01:25:55Z   Warning   Unhealthy               demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    Startup probe failed: HTTP probe failed with statuscode: 503
+2026-12-07T01:25:55Z   Normal    PodCreated              demo-postgres-default-0-inf-bedd096a                              Created pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 for pool default
+2026-12-07T01:25:56Z   Normal    PhaseChange             demo-global-topo                                                  Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:25:59Z   Warning   Unhealthy               demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   Startup probe failed: HTTP probe failed with statuscode: 503
+2026-12-07T01:26:02Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:26:02Z   Normal    Scheduled               demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq to scorecard-worker2
+2026-12-07T01:26:02Z   Normal    Scheduled               demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x to scorecard-worker3
+2026-12-07T01:26:02Z   Normal    Scheduled               demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   Successfully assigned multigres-demo/demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5 to scorecard-worker
+2026-12-07T01:26:02Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0"
+2026-12-07T01:26:02Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:26:02Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0"
+2026-12-07T01:26:02Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:26:02Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0"
+2026-12-07T01:26:03Z   Normal    Pulled                  demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:26:03Z   Normal    Pulled                  demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:26:03Z   Normal    Started                 demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   Started container multiorch
+2026-12-07T01:26:03Z   Normal    Created                 demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   Created container: multiorch
+2026-12-07T01:26:03Z   Normal    Started                 demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   Started container multiorch
+2026-12-07T01:26:03Z   Normal    Created                 demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   Created container: multiorch
+2026-12-07T01:26:03Z   Normal    Pulled                  demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:26:03Z   Normal    Started                 demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   Started container multiorch
+2026-12-07T01:26:03Z   Normal    Created                 demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   Created container: multiorch
+2026-12-07T01:26:08Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az1-4b646709-0      Successfully provisioned volume pvc-13ccae59-93a8-49f5-927a-08df0efff4a6
+2026-12-07T01:26:08Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az2-7166e172-0      Successfully provisioned volume pvc-7d676589-e83a-434f-8aed-a38b6fc1e151
+2026-12-07T01:26:09Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-0 to scorecard-worker
+2026-12-07T01:26:09Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-0 to scorecard-worker2
+2026-12-07T01:26:09Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-0      Successfully provisioned volume pvc-ed22ad35-31b4-45b6-872c-e0db3913e67e
+2026-12-07T01:26:10Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Pulling image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7"
+2026-12-07T01:26:10Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Pulling image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7"
+2026-12-07T01:26:10Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 to scorecard-worker3
+2026-12-07T01:26:11Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Pulling image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7"
+2026-12-07T01:27:28Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Created container: postgres
+2026-12-07T01:27:28Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Created container: postgres
+2026-12-07T01:27:28Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Successfully pulled image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" in 1m18.004s (1m18.004s including waiting). Image size: 188215423 bytes.
+2026-12-07T01:27:28Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Started container postgres
+2026-12-07T01:27:28Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Successfully pulled image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" in 1m17.318s (1m17.318s including waiting). Image size: 188215423 bytes.
+2026-12-07T01:27:28Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Successfully pulled image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" in 1m17.858s (1m17.858s including waiting). Image size: 188215423 bytes.
+2026-12-07T01:27:28Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Created container: postgres
+2026-12-07T01:27:28Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Started container postgres
+2026-12-07T01:27:29Z   Normal    Killing                 demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   Container multigateway failed startup probe, will be restarted
+2026-12-07T01:27:30Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:27:30Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:27:37Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: command timed out: "pg_isready -h /var/lib/pooler/pg_sockets -p 5432" timed out after 1s
+2026-12-07T01:27:37Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Started container postgres
+2026-12-07T01:27:37Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:27:37Z   Warning   Unhealthy               demo-global-topo-1                                                Readiness probe failed: Get "http://10.244.3.6:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:37Z   Warning   Unhealthy               demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   Readiness probe failed: Get "http://10.244.2.6:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:38Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Pulling image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1"
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Startup probe failed: Get "http://10.244.3.9:15400/live": dial tcp 10.244.3.9:15400: connect: connection refused
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   Readiness probe failed: Get "http://10.244.3.7:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   Readiness probe failed: Get "http://10.244.1.8:15300/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:27:38Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Created container: multipooler
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-global-topo-1                                                Liveness probe failed: Get "http://10.244.3.6:2381/livez": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:38Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Created container: multipooler
+2026-12-07T01:27:38Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Started container multipooler
+2026-12-07T01:27:38Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Pulling image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1"
+2026-12-07T01:27:38Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Started container multipooler
+2026-12-07T01:27:38Z   Warning   Unhealthy               demo-global-topo-2                                                Readiness probe failed: Get "http://10.244.1.7:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:27:41Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:27:41Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Created container: multipooler
+2026-12-07T01:27:41Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Started container multipooler
+2026-12-07T01:27:41Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:27:41Z   Normal    Pulling                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Pulling image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1"
+2026-12-07T01:27:42Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Successfully pulled image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" in 3.803s (3.803s including waiting). Image size: 11784792 bytes.
+2026-12-07T01:27:42Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Created container: postgres-exporter
+2026-12-07T01:27:42Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Successfully pulled image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" in 3.959s (3.959s including waiting). Image size: 11784792 bytes.
+2026-12-07T01:27:42Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Created container: postgres-exporter
+2026-12-07T01:27:44Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Started container postgres-exporter
+2026-12-07T01:27:44Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Started container postgres-exporter
+2026-12-07T01:27:45Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az1 has 0 ready replicas
+2026-12-07T01:27:46Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az2 has 0 ready replicas
+2026-12-07T01:27:47Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied PersistentVolumeClaim backup-data-demo-postgres-default-0-inf-8c57684d
+2026-12-07T01:27:47Z   Warning   PoolEmpty               demo-postgres-default-0-inf-bedd096a                              Pool default in cell az3 has 0 ready replicas
+2026-12-07T01:27:53Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Successfully pulled image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" in 12.404s (12.404s including waiting). Image size: 11784792 bytes.
+2026-12-07T01:27:53Z   Normal    PhaseChange             demo-az1-551ac1e8                                                 Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:27:53Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Created container: postgres-exporter
+2026-12-07T01:27:53Z   Normal    PhaseChange             demo-az3-a11fb6ba                                                 Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:27:53Z   Normal    PhaseChange             demo-az2-c7223123                                                 Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:27:54Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           Started container postgres-exporter
+2026-12-07T01:28:07Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from 'Progressing' to 'Degraded'
+2026-12-07T01:28:07Z   Normal    PhaseChange             demo                                                              Transitioned from 'Progressing' to 'Degraded'
+2026-12-07T01:28:07Z   Normal    PhaseChange             demo-postgres-default-0-inf-bedd096a                              Transitioned from 'Progressing' to 'Degraded'
+2026-12-07T01:28:22Z   Warning   Unhealthy               demo-global-topo-0                                                Readiness probe failed: Get "http://10.244.2.5:2381/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-07T01:28:43Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+
+2026-12-07T01:28:43Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-0           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+
+2026-12-07T01:28:46Z   Normal    PhaseChange             demo-postgres-default-0-inf-bedd096a                              Transitioned from 'Degraded' to 'Progressing'
+2026-12-07T01:28:46Z   Normal    BackupHealthy           demo-postgres-default-0-inf-bedd096a                              Last full backup completed at 2026-12-07T01:28:20Z
+2026-12-07T01:28:46Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from 'Degraded' to 'Progressing'
+2026-12-07T01:28:47Z   Normal    PhaseChange             demo                                                              Transitioned from 'Degraded' to 'Progressing'
+2026-12-07T01:28:48Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:28:49Z   Normal    PhaseChange             demo                                                              Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T01:30:37Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az2-7166e172-1      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az2-7166e172-1"
+2026-12-07T01:30:37Z   Normal    Synced                  demo                                                              Successfully reconciled MultigresCluster
+2026-12-07T01:30:37Z   Normal    Synced                  demo-postgres-default-c91a52d0                                    Successfully reconciled TableGroup
+2026-12-07T01:30:37Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from 'Healthy' to 'Progressing'
+2026-12-07T01:30:37Z   Normal    Applied                 demo-postgres-default-c91a52d0                                    Applied Shard demo-postgres-default-0-inf-bedd096a
+2026-12-07T01:30:37Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az2-7166e172-1      waiting for first consumer to be created before binding
+2026-12-07T01:30:37Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az2-7166e172-1      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:30:37Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-1      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:30:37Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az1-4b646709-1      waiting for first consumer to be created before binding
+2026-12-07T01:30:37Z   Normal    WaitForFirstConsumer    data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-1      waiting for first consumer to be created before binding
+2026-12-07T01:30:37Z   Normal    ImplicitDefault         demo                                                              Implicitly injected default 'readWrite' pool configuration using the 'default' ShardTemplate
+2026-12-07T01:30:37Z   Normal    PhaseChange             demo                                                              Transitioned from 'Healthy' to 'Progressing'
+2026-12-07T01:30:37Z   Normal    ExternalProvisioning    data-demo-postgres-default-0-inf-pool-default-az1-4b646709-1      Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+2026-12-07T01:30:37Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az1-4b646709-1      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az1-4b646709-1"
+2026-12-07T01:30:37Z   Normal    Applied                 demo                                                              Applied TableGroup demo-postgres-default-c91a52d0
+2026-12-07T01:30:38Z   Normal    Provisioning            data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-1      External provisioner is provisioning volume for claim "multigres-demo/data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-1"
+2026-12-07T01:30:40Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az1-4b646709-1      Successfully provisioned volume pvc-c2c0f741-2eb6-4cde-b636-eee5c7cbeae6
+2026-12-07T01:30:41Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-1 to scorecard-worker2
+2026-12-07T01:30:41Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az3-97695bdb-1      Successfully provisioned volume pvc-dd1f35e6-7b91-43f6-b32c-c3068f19ab41
+2026-12-07T01:30:41Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-1 to scorecard-worker
+2026-12-07T01:30:41Z   Normal    ProvisioningSucceeded   data-demo-postgres-default-0-inf-pool-default-az2-7166e172-1      Successfully provisioned volume pvc-87323f93-2dd7-4f57-9e53-2e448464a171
+2026-12-07T01:30:41Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 to scorecard-worker3
+2026-12-07T01:30:42Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres
+2026-12-07T01:30:42Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:30:42Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres
+2026-12-07T01:30:42Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:30:42Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres
+2026-12-07T01:30:42Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:30:42Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres
+2026-12-07T01:30:42Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres
+2026-12-07T01:30:42Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres
+2026-12-07T01:30:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres-exporter
+2026-12-07T01:30:47Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:30:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: multipooler
+2026-12-07T01:30:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: multipooler
+2026-12-07T01:30:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:30:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:30:47Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container multipooler
+2026-12-07T01:30:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:30:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:30:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: multipooler
+2026-12-07T01:30:48Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres-exporter
+2026-12-07T01:30:48Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres-exporter
+2026-12-07T01:30:48Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres-exporter
+2026-12-07T01:30:48Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres-exporter
+2026-12-07T01:30:48Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:30:48Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:30:48Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:30:48Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container multipooler
+2026-12-07T01:30:48Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:30:48Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container multipooler
+2026-12-07T01:30:48Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres-exporter
+2026-12-07T01:30:59Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+
+2026-12-07T01:30:59Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+
+2026-12-07T01:30:59Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - rejecting connections
+
+2026-12-07T01:31:19Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres
+2026-12-07T01:31:19Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container multipooler
+2026-12-07T01:31:19Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres-exporter
+2026-12-07T01:31:25Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres
+2026-12-07T01:31:25Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container multipooler
+2026-12-07T01:31:25Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres-exporter
+2026-12-07T01:31:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container multipooler
+2026-12-07T01:31:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres
+2026-12-07T01:31:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres-exporter
+2026-12-07T01:35:14Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-1 to scorecard-worker2
+2026-12-07T01:35:14Z   Normal    PhaseChange             demo-postgres-default-0-inf-bedd096a                              Transitioned from 'Healthy' to 'Progressing'
+2026-12-07T01:35:14Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 to scorecard-worker3
+2026-12-07T01:35:14Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-1 to scorecard-worker
+2026-12-07T01:35:15Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres
+2026-12-07T01:35:15Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:35:15Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres
+2026-12-07T01:35:15Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:35:15Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres
+2026-12-07T01:35:15Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres
+2026-12-07T01:35:15Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres
+2026-12-07T01:35:15Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres
+2026-12-07T01:35:15Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:35:20Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:35:20Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:35:20Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres-exporter
+2026-12-07T01:35:20Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: multipooler
+2026-12-07T01:35:20Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres-exporter
+2026-12-07T01:35:20Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:35:20Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container multipooler
+2026-12-07T01:35:20Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:35:20Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: multipooler
+2026-12-07T01:35:20Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:35:20Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: multipooler
+2026-12-07T01:35:20Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:35:20Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres-exporter
+2026-12-07T01:35:20Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres-exporter
+2026-12-07T01:35:20Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:35:20Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container multipooler
+2026-12-07T01:35:21Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres-exporter
+2026-12-07T01:35:21Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres-exporter
+2026-12-07T01:35:21Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:35:21Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container multipooler
+2026-12-07T01:35:21Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:38:22Z   Warning   FailedApply             demo                                                              Failed to reconcile topology: failed to register cell 'az1' in topology: failed to create cell in topology: topo error [3]: deadline exceeded: /multigres/multigres-demo/demo/global/cells/az1/Cell
+2026-12-07T01:41:31Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container multipooler
+2026-12-07T01:41:31Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres-exporter
+2026-12-07T01:41:31Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres
+2026-12-07T01:41:37Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres-exporter
+2026-12-07T01:41:37Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres
+2026-12-07T01:41:37Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container multipooler
+2026-12-07T01:41:42Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres-exporter
+2026-12-07T01:41:42Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres
+2026-12-07T01:41:42Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container multipooler
+2026-12-07T01:42:05Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-1 to scorecard-worker2
+2026-12-07T01:42:05Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:42:05Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres
+2026-12-07T01:42:05Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres
+2026-12-07T01:42:05Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:42:05Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-1 to scorecard-worker
+2026-12-07T01:42:05Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 to scorecard-worker3
+2026-12-07T01:42:06Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres
+2026-12-07T01:42:06Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres
+2026-12-07T01:42:06Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres
+2026-12-07T01:42:06Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T01:42:06Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres
+2026-12-07T01:42:11Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:42:11Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:42:11Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T01:42:12Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:42:12Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: multipooler
+2026-12-07T01:42:12Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:42:12Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: multipooler
+2026-12-07T01:42:12Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: multipooler
+2026-12-07T01:42:12Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres-exporter
+2026-12-07T01:42:13Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres-exporter
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container multipooler
+2026-12-07T01:42:13Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres-exporter
+2026-12-07T01:42:13Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres-exporter
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres-exporter
+2026-12-07T01:42:13Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres-exporter
+2026-12-07T01:42:13Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container multipooler
+2026-12-07T01:42:13Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container multipooler
+2026-12-07T01:42:13Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T01:43:02Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container multipooler
+2026-12-07T01:43:02Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres-exporter
+2026-12-07T01:43:02Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres
+2026-12-07T01:43:32Z   Warning   PostureCheckFailed      demo-postgres-default-0-inf-bedd096a                              Failed to check postgres posture consistency: listing poolers in cell "az1" for posture check: context deadline exceeded
+2026-12-07T01:50:17Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container multipooler
+2026-12-07T01:50:17Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres-exporter
+2026-12-07T01:50:17Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres
+2026-12-07T01:50:22Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres-exporter
+2026-12-07T01:50:22Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres
+2026-12-07T01:50:22Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container multipooler
+2026-12-07T02:05:46Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az3-97695bdb-1 to scorecard-worker3
+2026-12-07T02:05:46Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az2-7166e172-1 to scorecard-worker2
+2026-12-07T02:05:46Z   Normal    PodCreated              demo-postgres-default-0-inf-bedd096a                              Created pod demo-postgres-default-0-inf-pool-default-az1-4b646709-1 for pool default
+2026-12-07T02:05:46Z   Normal    Scheduled               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Successfully assigned multigres-demo/demo-postgres-default-0-inf-pool-default-az1-4b646709-1 to scorecard-worker
+2026-12-07T02:05:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T02:05:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T02:05:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres
+2026-12-07T02:05:47Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres
+2026-12-07T02:05:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres
+2026-12-07T02:05:47Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres
+2026-12-07T02:05:47Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres
+2026-12-07T02:05:47Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres
+2026-12-07T02:05:47Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/pgctld@sha256:0bac66137f3dd9ac0c94f8d4c6d54d747c903ed922f57666ea9e0b81796829f7" already present on machine
+2026-12-07T02:05:52Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container multipooler
+2026-12-07T02:05:52Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T02:05:52Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container postgres-exporter
+2026-12-07T02:05:52Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T02:05:52Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: multipooler
+2026-12-07T02:05:52Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: postgres-exporter
+2026-12-07T02:05:52Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T02:05:52Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Started container multipooler
+2026-12-07T02:05:52Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Created container: postgres-exporter
+2026-12-07T02:05:52Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T02:05:52Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: multipooler
+2026-12-07T02:05:52Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T02:05:52Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Container image "ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20" already present on machine
+2026-12-07T02:05:52Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Created container: multipooler
+2026-12-07T02:05:52Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T02:05:53Z   Normal    Pulled                  demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine
+2026-12-07T02:05:53Z   Warning   Unhealthy               demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Readiness probe failed: /var/lib/pooler/pg_sockets:5432 - no response
+
+2026-12-07T02:05:53Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container postgres-exporter
+2026-12-07T02:05:53Z   Normal    Created                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Created container: postgres-exporter
+2026-12-07T02:05:53Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Started container postgres-exporter
+2026-12-07T02:05:53Z   Normal    Started                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Started container multipooler
+2026-12-07T02:13:22Z   Normal    Applied                 demo-postgres-default-0-inf-bedd096a                              Applied PersistentVolumeClaim backup-data-demo-postgres-default-0-inf-8c57684d
+2026-12-07T02:13:23Z   Normal    DrainCompleted          demo-postgres-default-0-inf-bedd096a                              Completed drain for pod demo-postgres-default-0-inf-pool-default-az1-4b646709-1
+2026-12-07T02:13:23Z   Warning   DrainTimeout            demo-postgres-default-0-inf-bedd096a                              Pod demo-postgres-default-0-inf-pool-default-az1-4b646709-1 did not finish draining within 5m0s (state requested, requested 2026-12-07T02:06:35Z); forced ready-for-deletion
+2026-12-07T02:13:23Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres
+2026-12-07T02:13:23Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container multipooler
+2026-12-07T02:13:23Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az1-4b646709-1           Stopping container postgres-exporter
+2026-12-07T02:13:26Z   Normal    DrainStarted            demo-postgres-default-0-inf-bedd096a                              Initiated drain for extra pod demo-postgres-default-0-inf-pool-default-az2-7166e172-1
+2026-12-07T02:13:28Z   Normal    DrainCompleted          demo-postgres-default-0-inf-bedd096a                              Pod demo-postgres-default-0-inf-pool-default-az2-7166e172-1 is ready for deletion
+2026-12-07T02:13:29Z   Normal    DrainCompleted          demo-postgres-default-0-inf-bedd096a                              Completed drain for pod demo-postgres-default-0-inf-pool-default-az2-7166e172-1
+2026-12-07T02:13:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container multipooler
+2026-12-07T02:13:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres
+2026-12-07T02:13:30Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az2-7166e172-1           Stopping container postgres-exporter
+2026-12-07T02:13:32Z   Normal    DrainStarted            demo-postgres-default-0-inf-bedd096a                              Initiated drain for extra pod demo-postgres-default-0-inf-pool-default-az3-97695bdb-1
+2026-12-07T02:13:32Z   Normal    PhaseChange             demo-postgres-default-0-inf-bedd096a                              Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T02:13:32Z   Normal    PhaseChange             demo-postgres-default-c91a52d0                                    Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T02:13:33Z   Normal    PhaseChange             demo                                                              Transitioned from 'Progressing' to 'Healthy'
+2026-12-07T02:13:35Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres-exporter
+2026-12-07T02:13:35Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container postgres
+2026-12-07T02:13:35Z   Normal    Killing                 demo-postgres-default-0-inf-pool-default-az3-97695bdb-1           Stopping container multipooler
