@@ -1,0 +1,50 @@
+# MultigresDrainTimeout: rate(multigres_operator_drain_operations_total{result="timeout"}[5m]) > 0, for 10m.
+#
+# The operator increments the counter once per Pod whose drain times out, and the series
+# does not exist before the first timeout (no Pod drain had timed out yet, so no
+# result="timeout" child of the counter). These tests record when the alert fires.
+rule_files: [rules.yaml]
+evaluation_interval: 30s
+tests:
+  - name: the first timeout on a shard does not fire (the series appears at 1; rate counts no increase)
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "_x20 1x100"
+    alert_rule_test:
+      - {eval_time: 12m, alertname: MultigresDrainTimeout, exp_alerts: []}
+      - {eval_time: 20m, alertname: MultigresDrainTimeout, exp_alerts: []}
+      - {eval_time: 50m, alertname: MultigresDrainTimeout, exp_alerts: []}
+
+  - name: a later isolated timeout does not fire (rate stays above 0 for at most 5 minutes, less than for 10m)
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "1x40 2x80"
+    promql_expr_test:
+      - expr: rate(multigres_operator_drain_operations_total{result="timeout"}[5m]) > 0
+        eval_time: 22m
+        exp_samples:
+          - labels: '{cluster="demo",shard="s1",result="timeout"}'
+            value: 3.703703703703704E-03
+      - expr: rate(multigres_operator_drain_operations_total{result="timeout"}[5m]) > 0
+        eval_time: 26m
+        exp_samples: []
+    alert_rule_test:
+      - {eval_time: 22m, alertname: MultigresDrainTimeout, exp_alerts: []}
+      - {eval_time: 30m, alertname: MultigresDrainTimeout, exp_alerts: []}
+
+  - name: timeouts at least every 4 minutes for 20 minutes fire
+    interval: 1m
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "1 1 1 1 2 2 2 2 3 3 3 3 4 4 4 4 5 5 5 5 6 6 6 6 7 7 7 7"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: MultigresDrainTimeout
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout}
+            exp_annotations:
+              summary: "Drain operations are timing out for s1"
+              description: "Shard s1 in cluster demo has had drain timeouts for the last 10 minutes. Pods may be stuck in a drain state. Check pod logs and topology server connectivity."
+              runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDrainTimeout.md"

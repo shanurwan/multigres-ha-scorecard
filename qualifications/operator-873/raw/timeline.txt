@@ -1,0 +1,36 @@
+2026-12-07T01:24:28Z operator ready: local/multigres-operator:o11y-daf2ffc3
+2026-12-07T01:28:51Z cluster Healthy, primary: z2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 scorecard-worker2
+2026-12-07T01:28:51Z sampler started
+2026-12-07T01:30:37Z shard resource demo-postgres-default-0-inf-bedd096a
+2026-12-07T01:30:37Z phase A: clean scale-down drain
+2026-12-07T01:30:37Z replicasPerCell=2
+2026-12-07T01:31:14Z Healthy with 2 per cell
+2026-12-07T01:31:14Z replicasPerCell=1
+2026-12-07T01:35:14Z pods: 3
+2026-12-07T01:35:14Z phase B: scale-down during a topology outage
+2026-12-07T01:35:14Z replicasPerCell=2
+2026-12-07T01:38:02Z Healthy with 2 per cell
+2026-12-07T01:38:02Z topology outage on
+2026-12-07T01:38:02Z replicasPerCell=1
+2026-12-07T01:40:45Z phase B stopped: cluster controller fails at topology registration during the outage, so the scale-down never reached the Shard
+2026-12-07T01:41:26Z topology outage off
+2026-12-07T01:41:46Z pods: 3
+2026-12-07T01:42:05Z phase B (retry): outage starts as soon as the first scale-down drain completes
+2026-12-07T01:42:05Z replicasPerCell=2
+2026-12-07T01:42:28Z pool pods ready: 6
+2026-12-07T01:42:58Z replicasPerCell=1
+2026-12-07T01:43:02Z topology outage on, drains: demo-postgres-default-0-inf-pool-default-az1-4b646709-1 ready-for-deletion;
+2026-12-07T01:43:17Z drains 15 s later: 
+2026-12-07T01:50:02Z drains after 7 min: 
+2026-12-07T01:50:02Z runbook: DrainTimeout events during outage:
+No resources found in multigres-demo namespace.
+2026-12-07T01:50:02Z topology outage off
+2026-12-07T01:52:02Z drains 2 min after: 
+2026-12-07T01:52:02Z runbook: DrainTimeout events after outage:
+No resources found in multigres-demo namespace.
+2026-12-07T01:52:02Z runbook: toposerver pods:
+NAME                 READY   STATUS    RESTARTS   AGE
+demo-global-topo-0   1/1     Running   0          27m
+demo-global-topo-1   1/1     Running   0          27m
+demo-global-topo-2   1/1     Running   0          27m
+2026-12-07T01:52:03Z phase B done

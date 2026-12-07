@@ -1,0 +1,15 @@
+NAME                                                              READY   STATUS    RESTARTS        AGE     IP            NODE                NOMINATED NODE   READINESS GATES
+demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627                   1/1     Running   3 (81s ago)     4m22s   10.244.1.5    scorecard-worker    <none>           <none>
+demo-az2-multigateway-225ffbee-54c6df8977-q4x9r                   1/1     Running   1 (3m20s ago)   4m22s   10.244.2.3    scorecard-worker2   <none>           <none>
+demo-az3-multigateway-9d51cd81-5f8b86b69-26jns                    1/1     Running   0               4m22s   10.244.3.5    scorecard-worker3   <none>           <none>
+demo-global-topo-0                                                1/1     Running   0               4m22s   10.244.2.5    scorecard-worker2   <none>           <none>
+demo-global-topo-1                                                1/1     Running   0               4m22s   10.244.3.6    scorecard-worker3   <none>           <none>
+demo-global-topo-2                                                1/1     Running   0               4m22s   10.244.1.7    scorecard-worker    <none>           <none>
+demo-multiadmin-cbc9d5499-tf2jw                                   1/1     Running   0               4m22s   10.244.2.2    scorecard-worker2   <none>           <none>
+demo-multiadmin-web-74c46b957b-q9xdr                              1/1     Running   0               4m22s   10.244.3.3    scorecard-worker3   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5   1/1     Running   0               2m57s   10.244.1.8    scorecard-worker    <none>           <none>
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq   1/1     Running   0               2m57s   10.244.2.6    scorecard-worker2   <none>           <none>
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x   1/1     Running   0               2m57s   10.244.3.7    scorecard-worker3   <none>           <none>
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0           3/3     Running   0               2m57s   10.244.1.10   scorecard-worker    <none>           1/1
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0           3/3     Running   0               2m57s   10.244.2.8    scorecard-worker2   <none>           1/1
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0           3/3     Running   0               2m57s   10.244.3.9    scorecard-worker3   <none>           1/1

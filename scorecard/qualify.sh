@@ -57,8 +57,16 @@ echo "multigres $core_sha, operator $op_sha" >&2
 mg="local/multigres:$tag"; pg="local/pgctld:$tag"; op="local/multigres-operator:$tag"
 docker image inspect "$mg" >/dev/null 2>&1 || docker build -q -t "$mg" "$work/multigres" >/dev/null
 docker image inspect "$pg" >/dev/null 2>&1 || docker build -q -f "$work/multigres/Dockerfile.pgctld" -t "$pg" "$work/multigres" >/dev/null
-docker image inspect "$op" >/dev/null 2>&1 || docker build -q \
-  --build-arg VERSION="${op_sha:0:8}" --build-arg GIT_COMMIT="$op_sha" -t "$op" "$work/multigres-operator" >/dev/null
+# The operator's Dockerfile cross-compiles with FROM --platform=$BUILDPLATFORM, which only
+# BuildKit fills in: build a copy without it, for this machine's architecture.
+if ! docker image inspect "$op" >/dev/null 2>&1; then
+  ctx="$(mktemp -d)"; cp -r "$work/multigres-operator/." "$ctx/"
+  sed -i 's/^FROM --platform=[$]BUILDPLATFORM /FROM /' "$ctx/Dockerfile"
+  arch="$(uname -m)"; case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
+  docker build -q --build-arg TARGETOS=linux --build-arg TARGETARCH="$arch" \
+    --build-arg VERSION="${op_sha:0:8}" --build-arg GIT_COMMIT="$op_sha" -t "$op" "$ctx" >/dev/null
+  rm -rf "$ctx"
+fi
 
 # The operator's install.yaml with its controller image set to the local build, rendered from a
 # copy so the checkout stays clean; then its default data-plane images set to the candidate's.

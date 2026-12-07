@@ -1,0 +1,14 @@
+demo-az1-multigateway-8d59bb63-6b8cd6f9c7-rv627	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-az2-multigateway-225ffbee-54c6df8977-q4x9r	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-az3-multigateway-9d51cd81-5f8b86b69-26jns	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-global-topo-0	gcr.io/etcd-development/etcd:v3.6.7 
+demo-global-topo-1	gcr.io/etcd-development/etcd:v3.6.7 
+demo-global-topo-2	gcr.io/etcd-development/etcd:v3.6.7 
+demo-multiadmin-cbc9d5499-tf2jw	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-multiadmin-web-74c46b957b-q9xdr	ghcr.io/multigres/multiadmin-web@sha256:d88ea48cc7c1a1309fca7a8b5e862ce09cb75f93e9d27047bdc17f22fb9d47fa 
+demo-postgres-default-0-inf-multiorch-az1-5175f405-88c47dftdkb5	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-postgres-default-0-inf-multiorch-az2-77786e6e-dfd498c57ftq	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-postgres-default-0-inf-multiorch-az3-9d7ae8d7-f6bbd98cs25x	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 
+demo-postgres-default-0-inf-pool-default-az1-4b646709-0	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 quay.io/prometheuscommunity/postgres-exporter:v0.20.1 
+demo-postgres-default-0-inf-pool-default-az2-7166e172-0	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 quay.io/prometheuscommunity/postgres-exporter:v0.20.1 
+demo-postgres-default-0-inf-pool-default-az3-97695bdb-0	ghcr.io/multigres/multigres@sha256:19b2211b67c81f39da84b474461aa55eff94cb829bc65ee348a9c8d418078c20 quay.io/prometheuscommunity/postgres-exporter:v0.20.1 

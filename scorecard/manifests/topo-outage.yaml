@@ -1,0 +1,17 @@
+# A topology outage for drills: pods outside the toposerver can no longer reach it,
+# while the etcd members keep their quorum and the kubelet probes (from the node
+# network) still pass, so nothing restarts it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: scorecard-topo-outage
+  namespace: multigres-demo
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/component: toposerver}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/component: toposerver}
+        - ipBlock: {cidr: 172.16.0.0/12}
