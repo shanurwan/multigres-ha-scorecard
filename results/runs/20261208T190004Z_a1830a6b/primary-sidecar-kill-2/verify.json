@@ -1,0 +1,108 @@
+{
+  "run": "a1830a6b-20261208T190004Z-primary-sidecar-kill-2",
+  "attempts": 4271,
+  "acked": 3978,
+  "failed": 179,
+  "ambiguous": 114,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 114,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:29:12.169",
+  "last_event": "19:31:43.043",
+  "outages": [
+    {
+      "from": "19:29:21.719",
+      "to": "19:29:24.900",
+      "seconds": 3.180721,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:29:32.364",
+      "to": "19:29:37.497",
+      "seconds": 5.132608,
+      "errors_in_window": 179,
+      "first_error": "08006 connection to server lost"
+    },
+    {
+      "from": "19:29:37.939",
+      "to": "19:29:47.064",
+      "seconds": 9.124795,
+      "errors_in_window": 16,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:29:50.159",
+      "to": "19:29:52.153",
+      "seconds": 1.993906,
+      "errors_in_window": 3,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:29:55.454",
+      "to": "19:30:00.264",
+      "seconds": 4.810392,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:30:12.845",
+      "to": "19:30:17.350",
+      "seconds": 4.504594,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:30:28.755",
+      "to": "19:30:32.463",
+      "seconds": 3.707375,
+      "errors_in_window": 7,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:30:38.345",
+      "to": "19:30:43.030",
+      "seconds": 4.684502,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:31:02.200",
+      "to": "19:31:05.498",
+      "seconds": 3.297729,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:31:08.242",
+      "to": "19:31:12.915",
+      "seconds": 4.673182,
+      "errors_in_window": 11,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:31:22.546",
+      "to": "19:31:40.454",
+      "seconds": 17.907837,
+      "errors_in_window": 32,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 5,
+    "57P03 database is temporarily unavailable; please retry": 166,
+    "context deadline exceeded": 4,
+    "timeout: context deadline exceeded": 114
+  },
+  "ok_latency_ms": {
+    "p100": 1993,
+    "p50": 32,
+    "p95": 378,
+    "p99": 1185
+  }
+}

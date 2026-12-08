@@ -1,0 +1,110 @@
+{
+  "run": "a1830a6b-20261208T190004Z-primary-node-kill-1",
+  "attempts": 2157,
+  "acked": 1870,
+  "failed": 198,
+  "ambiguous": 89,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 85,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:33:34.768",
+  "last_event": "19:36:04.723",
+  "outages": [
+    {
+      "from": "19:33:39.667",
+      "to": "19:33:40.995",
+      "seconds": 1.327517,
+      "errors_in_window": 3,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:33:40.995",
+      "to": "19:33:45.736",
+      "seconds": 4.740482,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:33:48.859",
+      "to": "19:33:54.266",
+      "seconds": 5.407003,
+      "errors_in_window": 8,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:33:54.268",
+      "to": "19:33:56.483",
+      "seconds": 2.214723,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:33:56.486",
+      "to": "19:34:45.967",
+      "seconds": 49.480527,
+      "errors_in_window": 187,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:34:48.516",
+      "to": "19:34:58.544",
+      "seconds": 10.027962,
+      "errors_in_window": 20,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:35:05.238",
+      "to": "19:35:08.469",
+      "seconds": 3.231046,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:35:10.525",
+      "to": "19:35:12.388",
+      "seconds": 1.862907,
+      "errors_in_window": 2,
+      "first_error": "context deadline exceeded"
+    },
+    {
+      "from": "19:35:32.011",
+      "to": "19:35:42.188",
+      "seconds": 10.176237,
+      "errors_in_window": 20,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:35:47.404",
+      "to": "19:35:55.626",
+      "seconds": 8.222409,
+      "errors_in_window": 14,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:35:55.626",
+      "to": "19:36:01.841",
+      "seconds": 6.214851,
+      "errors_in_window": 11,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 no writable primary is currently available": 97,
+    "connection refused": 1,
+    "connection reset by peer": 2,
+    "context deadline exceeded": 86,
+    "i/o timeout": 9,
+    "no route to host": 3,
+    "timeout: context deadline exceeded": 89
+  },
+  "ok_latency_ms": {
+    "p100": 2339,
+    "p50": 38,
+    "p95": 440,
+    "p99": 1377
+  }
+}
