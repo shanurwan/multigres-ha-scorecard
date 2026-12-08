@@ -1,0 +1,208 @@
+run: base-1
+max_connections: 60
+superuser_reserved: 3
+ssn: ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")
+baseline client backends (min-max): 6-8
+baseline active heartbeat (max): 0
+first sample with >=2 active heartbeat backends (s after fault): 4.4
+@1min: active heartbeat / client backends / SyncRep: 30 / 43 / 6
+@3min: active heartbeat / client backends / SyncRep: 52 / 60 / 6
+@5min: active heartbeat / client backends / SyncRep: -
+@10min: active heartbeat / client backends / SyncRep: -
+@15min: active heartbeat / client backends / SyncRep: -
+peak active heartbeat during fault: 52
+peak client backends during fault: 60
+client backends >= 57 (non-superuser slots gone), s after fault: 88.4
+client backends >= 60 (all slots), s after fault: 94.4
+fault phase length s: 220.8
+backends at end of fault (state/wait/user/query: count, oldest s): active/SyncRep/postgres/INSERT INTO multigres.heartbeat (shard_i: 1, 220s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('probe'): 3, 139s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w63'): 1, 140s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w64'): 1, 124s; active/transactionid/postgres/INSERT INTO multigres.heartbeat (shard_i: 51, 218s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 2, 20s
+probe login: fault ok/total: 11/22
+probe login: first failure s after fault, rc, text: 111.8, rc=2, 'psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired'
+probe login: fault error kinds: 9x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 2x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe write: fault ok/total: 0/22
+probe write: first failure s after fault, rc, text: 0.3, rc=124 (timeout 10s), ''
+probe write: fault error kinds: 11x ''; 8x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 3x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe read: fault ok/total: 11/22
+probe read: first failure s after fault, rc, text: 111.8, rc=2, 'psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired'
+probe read: fault error kinds: 8x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 3x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe direct: fault ok/total: 10/22
+probe direct: first failure s after fault, rc, text: 101.6, rc=2, 'psql: error: connection to server at "<ip>", port 5432 failed: FATAL:  sorry, too many clients already'
+probe direct: fault error kinds: 12x 'psql: error: connection to server at "N.N.N.N", port N failed: FATAL:  sorry, too many clients alrea'
+writer during fault: ok/total: 0/80
+writer during fault: errors: 71x psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database ; 7x timeout15s; 2x psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired
+writer: first failed write starts at (s after fault): 0.7
+writer: first ok write started after heal (s): 4.9
+shard phase during fault: Healthy
+podRoles during fault: default-az1-4b646709-0=PRIMARY,default-az2-7166e172-0=REPLICA,default-az3-97695bdb-0=REPLICA
+shard phase during recover: Healthy
+podRoles during recover: default-az1-4b646709-0=PRIMARY,default-az2-7166e172-0=REPLICA,default-az3-97695bdb-0=REPLICA
+pods whose restart count changed during run: none
+recovery: replication conns >= 2 (s after heal): 5.6
+recovery: active heartbeat <= 1 (s after heal): 5.6
+recovery: client backends <= baseline max 8 (s after heal): 5.6
+recovery: first ok write probe started (s after heal): 10.4
+recovery: first ok direct probe started (s after heal): 10.4
+recovery phase length s: 69.3
+
+run: base-2
+max_connections: 60
+superuser_reserved: 3
+ssn: ANY 1 ("az1_p-3c7ba9d3", "az3_p-08de2cdd", "az2_p-69f9c303")
+baseline client backends (min-max): 6-9
+baseline active heartbeat (max): 1
+first sample with >=2 active heartbeat backends (s after fault): 3.1
+@1min: active heartbeat / client backends / SyncRep: 30 / 41 / 6
+@3min: active heartbeat / client backends / SyncRep: 53 / 60 / 6
+@5min: active heartbeat / client backends / SyncRep: -
+@10min: active heartbeat / client backends / SyncRep: -
+@15min: active heartbeat / client backends / SyncRep: -
+peak active heartbeat during fault: 53
+peak client backends during fault: 60
+client backends >= 57 (non-superuser slots gone), s after fault: 91.1
+client backends >= 60 (all slots), s after fault: 97.1
+fault phase length s: 220.9
+backends at end of fault (state/wait/user/query: count, oldest s): active/SyncRep/postgres/INSERT INTO multigres.heartbeat (shard_i: 1, 219s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('probe'): 3, 138s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w62'): 1, 139s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w63'): 1, 123s; active/transactionid/postgres/INSERT INTO multigres.heartbeat (shard_i: 52, 217s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 1, 8s
+probe login: fault ok/total: 11/22
+probe login: first failure s after fault, rc, text: 111.8, rc=2, 'psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired'
+probe login: fault error kinds: 8x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 3x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe write: fault ok/total: 0/22
+probe write: first failure s after fault, rc, text: 0.3, rc=124 (timeout 10s), ''
+probe write: fault error kinds: 11x ''; 8x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 3x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe read: fault ok/total: 11/22
+probe read: first failure s after fault, rc, text: 111.8, rc=2, 'psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired'
+probe read: fault error kinds: 8x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database '; 3x 'psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired'
+probe direct: fault ok/total: 10/22
+probe direct: first failure s after fault, rc, text: 101.7, rc=2, 'psql: error: connection to server at "<ip>", port 5432 failed: FATAL:  sorry, too many clients already'
+probe direct: fault error kinds: 12x 'psql: error: connection to server at "N.N.N.N", port N failed: FATAL:  sorry, too many clients alrea'
+writer during fault: ok/total: 0/88
+writer during fault: errors: 79x psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: FATAL:  database ; 7x timeout15s; 2x psql: error: connection to server at "demo-multigateway" (N.N.N.N), port N failed: timeout expired
+writer: first failed write starts at (s after fault): 0.3
+writer: first ok write started after heal (s): 4.0
+shard phase during fault: Healthy
+podRoles during fault: default-az1-4b646709-0=REPLICA,default-az2-7166e172-0=PRIMARY,default-az3-97695bdb-0=REPLICA
+shard phase during recover: Healthy
+podRoles during recover: default-az1-4b646709-0=REPLICA,default-az2-7166e172-0=PRIMARY,default-az3-97695bdb-0=REPLICA
+pods whose restart count changed during run: none
+recovery: replication conns >= 2 (s after heal): 6.2
+recovery: active heartbeat <= 1 (s after heal): 4.2
+recovery: client backends <= baseline max 9 (s after heal): 4.2
+recovery: first ok write probe started (s after heal): 10.3
+recovery: first ok direct probe started (s after heal): 10.3
+recovery phase length s: 69.4
+
+run: pr-1
+max_connections: 60
+superuser_reserved: 3
+ssn: ANY 1 ("az3_p-08de2cdd", "az1_p-3c7ba9d3", "az2_p-69f9c303")
+baseline client backends (min-max): 6-9
+baseline active heartbeat (max): 0
+first sample with >=2 active heartbeat backends (s after fault): never
+@1min: active heartbeat / client backends / SyncRep: 0 / 12 / 5
+@3min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+@5min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+@10min: active heartbeat / client backends / SyncRep: 0 / 13 / 5
+@15min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+peak active heartbeat during fault: 1
+peak client backends during fault: 13
+client backends >= 57 (non-superuser slots gone), s after fault: never
+client backends >= 60 (all slots), s after fault: never
+fault phase length s: no heal recorded (run aborted)
+backends at end of fault (state/wait/user/query: count, oldest s): active/SyncRep/postgres/INSERT INTO multigres.heartbeat (shard_i: 1, 0s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('probe'): 3, 29s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w113'): 1, 19s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w114'): 1, 3s; idle/ClientRead/postgres/ROLLBACK: 2, 0s; idle/ClientRead/postgres/SELECT pg_is_in_recovery(): 2, 0s; idle/ClientRead/postgres/SELECT COUNT(*) FROM m13w: 1, 9s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 1, 30s
+probe login: fault ok/total: 89/89
+probe write: fault ok/total: 0/89
+probe write: first failure s after fault, rc, text: 0.4, rc=124 (timeout 10s), ''
+probe write: fault error kinds: 89x ''
+probe read: fault ok/total: 89/89
+probe direct: fault ok/total: 89/89
+shard phase during fault: Healthy
+podRoles during fault: default-az1-4b646709-0=PRIMARY,default-az2-7166e172-0=REPLICA,default-az3-97695bdb-0=REPLICA
+shard phase during recover: 
+podRoles during recover: 
+pods whose restart count changed during run: none
+recovery: replication conns >= 2 (s after heal): never
+recovery: active heartbeat <= 1 (s after heal): never
+recovery: client backends <= baseline max 9 (s after heal): never
+recovery: first ok write probe started (s after heal): never
+recovery: first ok direct probe started (s after heal): never
+recovery phase length s: ?
+
+run: pr-2
+max_connections: 60
+superuser_reserved: 3
+ssn: ANY 1 ("az3_p-08de2cdd", "az1_p-3c7ba9d3", "az2_p-69f9c303")
+baseline client backends (min-max): 6-8
+baseline active heartbeat (max): 0
+first sample with >=2 active heartbeat backends (s after fault): never
+@1min: active heartbeat / client backends / SyncRep: 0 / 12 / 5
+@3min: active heartbeat / client backends / SyncRep: 0 / 12 / 5
+@5min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+@10min: active heartbeat / client backends / SyncRep: 0 / 13 / 5
+@15min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+peak active heartbeat during fault: 1
+peak client backends during fault: 13
+client backends >= 57 (non-superuser slots gone), s after fault: never
+client backends >= 60 (all slots), s after fault: never
+fault phase length s: 902.0
+backends at end of fault (state/wait/user/query: count, oldest s): active/SyncRep/postgres/INSERT INTO multigres.heartbeat (shard_i: 1, 1s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('probe'): 3, 29s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w113'): 1, 19s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w114'): 1, 3s; idle/ClientRead/postgres/ROLLBACK: 1, 972s; idle/ClientRead/postgres/SELECT current_setting('synchronous_stan: 1, 335s; idle/ClientRead/postgres/SELECT pg_is_in_recovery(): 1, 8s; idle/ClientRead/postgres/SELECT routing_version, plan_epoch FROM : 1, 0s; idle/ClientRead/postgres/SELECT COUNT(*) FROM m13w: 1, 8s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 1, 10s
+probe login: fault ok/total: 89/89
+probe write: fault ok/total: 0/89
+probe write: first failure s after fault, rc, text: 0.3, rc=124 (timeout 10s), ''
+probe write: fault error kinds: 89x ''
+probe read: fault ok/total: 89/89
+probe direct: fault ok/total: 89/89
+writer during fault: ok/total: 1/57
+writer during fault: errors: 56x timeout15s
+writer: first failed write starts at (s after fault): 0.8
+writer: first ok write started after heal (s): 4.7
+shard phase during fault: Healthy
+podRoles during fault: default-az1-4b646709-0=REPLICA,default-az2-7166e172-0=PRIMARY,default-az3-97695bdb-0=REPLICA
+shard phase during recover: Healthy
+podRoles during recover: default-az1-4b646709-0=REPLICA,default-az2-7166e172-0=PRIMARY,default-az3-97695bdb-0=REPLICA
+pods whose restart count changed during run: none
+recovery: replication conns >= 2 (s after heal): 4.3
+recovery: active heartbeat <= 1 (s after heal): 0.3
+recovery: client backends <= baseline max 8 (s after heal): never
+recovery: first ok write probe started (s after heal): 0.3
+recovery: first ok direct probe started (s after heal): 0.3
+recovery phase length s: 9.2
+
+run: pr-3
+max_connections: 60
+superuser_reserved: 3
+ssn: ANY 1 ("az1_p-3c7ba9d3", "az3_p-08de2cdd", "az2_p-69f9c303")
+baseline client backends (min-max): 6-8
+baseline active heartbeat (max): 1
+first sample with >=2 active heartbeat backends (s after fault): never
+@1min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+@3min: active heartbeat / client backends / SyncRep: 0 / 13 / 5
+@5min: active heartbeat / client backends / SyncRep: 0 / 13 / 5
+@10min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+@15min: active heartbeat / client backends / SyncRep: 1 / 13 / 6
+peak active heartbeat during fault: 1
+peak client backends during fault: 13
+client backends >= 57 (non-superuser slots gone), s after fault: never
+client backends >= 60 (all slots), s after fault: never
+fault phase length s: 901.2
+backends at end of fault (state/wait/user/query: count, oldest s): active/SyncRep/postgres/INSERT INTO multigres.heartbeat (shard_i: 1, 1s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('probe'): 3, 28s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w114'): 1, 18s; active/SyncRep/postgres/INSERT INTO m13w (note) VALUES ('w115'): 1, 2s; idle/ClientRead/postgres/SELECT pg_current_wal_lsn()::text: 1, 756s; idle/ClientRead/postgres/SELECT pg_is_in_recovery(): 2, 971s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 1, 30s; idle/ClientRead/postgres/SELECT routing_version, plan_epoch FROM : 1, 1s; idle/ClientRead/postgres/SELECT relkind::text FROM pg_catalog.pg_: 1, 10s
+probe login: fault ok/total: 89/89
+probe write: fault ok/total: 0/89
+probe write: first failure s after fault, rc, text: 0.3, rc=124 (timeout 10s), ''
+probe write: fault error kinds: 89x ''
+probe read: fault ok/total: 89/89
+probe direct: fault ok/total: 89/89
+writer during fault: ok/total: 1/57
+writer during fault: errors: 56x timeout15s
+writer: first failed write starts at (s after fault): 0.6
+writer: first ok write started after heal (s): 5.8
+shard phase during fault: Healthy
+podRoles during fault: default-az1-4b646709-0=PRIMARY,default-az2-7166e172-0=REPLICA,default-az3-97695bdb-0=REPLICA
+shard phase during recover: Healthy
+podRoles during recover: default-az1-4b646709-0=PRIMARY,default-az2-7166e172-0=REPLICA,default-az3-97695bdb-0=REPLICA
+pods whose restart count changed during run: none
+recovery: replication conns >= 2 (s after heal): 6.2
+recovery: active heartbeat <= 1 (s after heal): 0.2
+recovery: client backends <= baseline max 8 (s after heal): never
+recovery: first ok write probe started (s after heal): 0.3
+recovery: first ok direct probe started (s after heal): 0.3
+recovery phase length s: 59.3
+

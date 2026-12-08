@@ -1,0 +1,11 @@
+max_connections=60
+reserved_connections=0
+server_version=17.7 (Debian 17.7-3.pgdg13+1)
+statement_timeout=0
+superuser_reserved_connections=3
+synchronous_commit=on
+synchronous_standby_names=ANY 1 ("az1_p-3c7ba9d3", "az3_p-08de2cdd", "az2_p-69f9c303")
+tcp_keepalives_idle=0
+wal_receiver_timeout=60000
+wal_sender_timeout=60000
+postgres|t|-1

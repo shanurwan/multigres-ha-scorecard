@@ -1,0 +1,9 @@
+2026-12-08T21:23:42.159Z operator ready: ghcr.io/multigres/multigres-operator:a1830a6beaacc9d6924c9e38135a8458d1bd2b52@sha256:58cdd6795081eb51e35ab70cff0b05c6d368a0bc8c4b9ce656e9a65d43429512
+2026-12-08T21:24:56.979Z Healthy; primary demo-postgres-default-0-inf-pool-default-az2-7166e172-0 (<ip>) on m13-worker2 (z2); images: local/multigres:m13-8aea4eec,local/pgctld:m13-8aea4eec
+2026-12-08T21:24:57.923Z baseline 60 s
+2026-12-08T21:25:56.802Z FAULT at 1796765156.563567850: standbys partitioned: demo-postgres-default-0-inf-pool-default-az1-4b646709-0(<ip>) demo-postgres-default-0-inf-pool-default-az3-97695bdb-0(<ip>)
+2026-12-08T21:27:28.064Z slots exhausted (client backends=57, max=60, su_reserved=3)
+2026-12-08T21:29:37.413Z fault phase over (exhausted_at=1796765248)
+2026-12-08T21:29:37.687Z HEAL at 1796765377.477777252
+2026-12-08T21:30:46.829Z recover phase over (good=6)
+2026-12-08T21:30:51.501Z done: <drill-dir>/results/base-2_20261208T212202Z

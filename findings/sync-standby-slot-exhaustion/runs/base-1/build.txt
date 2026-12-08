@@ -1,0 +1,7 @@
+arm=base run=1 core=8aea4eec multigres_image=local/multigres:m13-8aea4eec pgctld_image=local/pgctld:m13-8aea4eec operator=a1830a6beaacc9d6924c9e38135a8458d1bd2b52 started=20261208T205335Z fault_max=900
+sha256:98f36637fc7fe5b05e8feb125ac93bf06559f16f3a3cceaf4481ccc4df3cb18e
+sha256:1dfd38ae52346bda62593c9bdae537b9029322fd0870e69dae32fcefeb689768
+t_fault=1796763473.003751025
+exhausted_at=1796763564
+t_heal=1796763693.833549454
+t_end=1796763763.165835952

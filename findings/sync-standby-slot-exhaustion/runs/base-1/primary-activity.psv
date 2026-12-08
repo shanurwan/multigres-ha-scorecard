@@ -1,0 +1,1341 @@
+S|1796763413.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763413.4|idle|Client|ClientRead||postgres|ROLLBACK|1|10|
+B|1796763413.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|8|
+B|1796763413.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|10|
+S|1796763415.4|7|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763415.4|idle|Client|ClientRead||postgres|ROLLBACK|1|12|
+B|1796763415.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|10|
+B|1796763415.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|12|
+B|1796763415.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763415.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w2')|1|1|
+S|1796763417.4|7|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763417.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763417.4|idle|Client|ClientRead||postgres|ROLLBACK|1|14|
+B|1796763417.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|12|
+B|1796763417.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|14|
+B|1796763417.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w4')|1|1|
+S|1796763419.4|7|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763419.4|idle|Client|ClientRead||postgres|ROLLBACK|1|16|
+B|1796763419.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|14|
+B|1796763419.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|16|
+B|1796763419.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w6')|1|0|
+S|1796763421.4|7|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763421.4|idle|Client|ClientRead||postgres|ROLLBACK|1|18|
+B|1796763421.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|16|
+B|1796763421.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|18|
+B|1796763421.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763421.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w8')|1|0|
+S|1796763423.4|7|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763423.4|idle|Client|ClientRead||postgres|ROLLBACK|1|20|
+B|1796763423.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|18|
+B|1796763423.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|20|
+B|1796763423.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w10')|1|0|
+S|1796763425.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763425.4|idle|Client|ClientRead||postgres|ROLLBACK|1|22|
+B|1796763425.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|20|
+B|1796763425.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|22|
+B|1796763425.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763425.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|2|
+B|1796763425.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w12')|1|0|
+S|1796763427.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763427.4|idle|Client|ClientRead||postgres|ROLLBACK|1|24|
+B|1796763427.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|22|
+B|1796763427.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|24|
+B|1796763427.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763427.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|4|
+B|1796763427.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w14')|1|0|
+S|1796763429.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763429.4|idle|Client|ClientRead||postgres|ROLLBACK|1|26|
+B|1796763429.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|24|
+B|1796763429.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|26|
+B|1796763429.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|6|
+B|1796763429.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w15')|1|1|
+S|1796763431.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763431.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763431.4|idle|Client|ClientRead||postgres|ROLLBACK|1|28|
+B|1796763431.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|26|
+B|1796763431.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|28|
+B|1796763431.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|8|
+B|1796763431.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w17')|1|1|
+S|1796763433.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763433.4|idle|Client|ClientRead||postgres|ROLLBACK|1|0|
+B|1796763433.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|30|
+B|1796763433.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763433.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|10|
+B|1796763433.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w19')|1|1|
+S|1796763435.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763435.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763435.4|idle|Client|ClientRead||postgres|ROLLBACK|1|2|
+B|1796763435.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763435.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|32|
+B|1796763435.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|12|
+B|1796763435.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w21')|1|1|
+S|1796763437.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763437.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763437.4|idle|Client|ClientRead||postgres|ROLLBACK|1|4|
+B|1796763437.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|3|
+B|1796763437.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|34|
+B|1796763437.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|14|
+B|1796763437.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w23')|1|1|
+S|1796763439.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763439.4|idle|Client|ClientRead||postgres|ROLLBACK|1|6|
+B|1796763439.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|5|
+B|1796763439.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763439.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|36|
+B|1796763439.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|16|
+B|1796763439.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w25')|1|0|
+S|1796763441.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763441.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763441.4|idle|Client|ClientRead||postgres|ROLLBACK|1|8|
+B|1796763441.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|7|
+B|1796763441.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|38|
+B|1796763441.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|18|
+B|1796763441.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w27')|1|0|
+S|1796763443.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763443.4|idle|Client|ClientRead||postgres|ROLLBACK|1|10|
+B|1796763443.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|4|40|
+B|1796763443.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|20|
+B|1796763443.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w29')|1|0|
+S|1796763445.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763445.4|idle|Client|ClientRead||postgres|ROLLBACK|1|12|
+B|1796763445.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|42|
+B|1796763445.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|2|
+B|1796763445.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763445.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|22|
+B|1796763445.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w31')|1|0|
+S|1796763447.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763447.4|idle|Client|ClientRead||postgres|ROLLBACK|1|14|
+B|1796763447.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|44|
+B|1796763447.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|4|
+B|1796763447.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|24|
+B|1796763447.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w33')|1|0|
+S|1796763449.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763449.4|idle|Client|ClientRead||postgres|ROLLBACK|1|16|
+B|1796763449.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763449.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|46|
+B|1796763449.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|6|
+B|1796763449.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|26|
+B|1796763449.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w34')|1|1|
+S|1796763451.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763451.4|idle|Client|ClientRead||postgres|ROLLBACK|1|18|
+B|1796763451.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|48|
+B|1796763451.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|8|
+B|1796763451.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763451.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|28|
+B|1796763451.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w36')|1|1|
+S|1796763453.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763453.4|idle|Client|ClientRead||postgres|ROLLBACK|1|20|
+B|1796763453.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|4|50|
+B|1796763453.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|30|
+B|1796763453.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w38')|1|1|
+S|1796763455.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763455.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763455.4|idle|Client|ClientRead||postgres|ROLLBACK|1|22|
+B|1796763455.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|52|
+B|1796763455.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w40')|1|1|
+B|1796763455.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|2|
+S|1796763457.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763457.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763457.4|idle|Client|ClientRead||postgres|ROLLBACK|1|24|
+B|1796763457.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|54|
+B|1796763457.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w42')|1|1|
+B|1796763457.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|4|
+S|1796763459.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763459.4|idle|Client|ClientRead||postgres|ROLLBACK|1|26|
+B|1796763459.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763459.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|56|
+B|1796763459.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w44')|1|0|
+B|1796763459.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|6|
+S|1796763461.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763461.4|idle|Client|ClientRead||postgres|ROLLBACK|1|28|
+B|1796763461.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|58|
+B|1796763461.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763461.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w46')|1|0|
+B|1796763461.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|8|
+S|1796763463.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763463.4|idle|Client|ClientRead||postgres|ROLLBACK|1|30|
+B|1796763463.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763463.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|60|
+B|1796763463.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763463.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w48')|1|0|
+B|1796763463.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|10|
+S|1796763465.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763465.4|idle|Client|ClientRead||postgres|ROLLBACK|1|32|
+B|1796763465.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|2|
+B|1796763465.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|62|
+B|1796763465.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763465.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w50')|1|0|
+B|1796763465.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|2|
+S|1796763467.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763467.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|1|
+B|1796763467.4|idle|Client|ClientRead||postgres|ROLLBACK|1|34|
+B|1796763467.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|4|
+B|1796763467.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|64|
+B|1796763467.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w51')|1|1|
+B|1796763467.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|4|
+S|1796763469.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763469.4|idle|Client|ClientRead||postgres|ROLLBACK|1|36|
+B|1796763469.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|6|
+B|1796763469.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|66|
+B|1796763469.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w53')|1|1|
+B|1796763469.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|6|
+S|1796763471.4|8|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763471.4|idle|Client|ClientRead||postgres|ROLLBACK|1|38|
+B|1796763471.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|8|
+B|1796763471.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|68|
+B|1796763471.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|1|
+B|1796763471.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w55')|1|1|
+B|1796763471.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|8|
+S|1796763473.4|8|0|1|2|az3_p-08de2cdd:streaming:quorum:216 az2_p-69f9c303:streaming:quorum:216|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763473.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|0|
+B|1796763473.4|idle|Client|ClientRead||postgres|ROLLBACK|1|40|
+B|1796763473.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|70|
+B|1796763473.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763473.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|0|
+S|1796763475.4|9|1|3|2|az3_p-08de2cdd:streaming:quorum:624 az2_p-69f9c303:streaming:quorum:624|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763475.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|2|
+B|1796763475.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|2|
+B|1796763475.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|2|
+B|1796763475.4|idle|Client|ClientRead||postgres|ROLLBACK|1|42|
+B|1796763475.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763475.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|72|
+B|1796763475.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+S|1796763477.4|10|2|3|2|az3_p-08de2cdd:streaming:quorum:624 az2_p-69f9c303:streaming:quorum:624|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763477.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|4|
+B|1796763477.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|4|
+B|1796763477.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|4|
+B|1796763477.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|2|
+B|1796763477.4|idle|Client|ClientRead||postgres||1||
+B|1796763477.4|idle|Client|ClientRead||postgres|ROLLBACK|1|44|
+B|1796763477.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|3|
+B|1796763477.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|74|
+S|1796763479.4|11|3|3|2|az3_p-08de2cdd:streaming:quorum:624 az2_p-69f9c303:streaming:quorum:624|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763479.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|6|
+B|1796763479.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|6|
+B|1796763479.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|6|
+B|1796763479.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|2|4|
+B|1796763479.4|idle|Client|ClientRead||postgres|ROLLBACK|1|46|
+B|1796763479.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763479.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|76|
+S|1796763481.4|12|4|3|2|az3_p-08de2cdd:streaming:quorum:624 az2_p-69f9c303:streaming:quorum:624|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763481.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|8|
+B|1796763481.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|8|
+B|1796763481.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|8|
+B|1796763481.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|3|6|
+B|1796763481.4|idle|Client|ClientRead||postgres|ROLLBACK|1|48|
+B|1796763481.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|3|
+B|1796763481.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|78|
+B|1796763481.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+S|1796763483.4|13|5|3|2|az3_p-08de2cdd:streaming:quorum:624 az2_p-69f9c303:streaming:quorum:624|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763483.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|10|
+B|1796763483.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|10|
+B|1796763483.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|10|
+B|1796763483.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|4|8|
+B|1796763483.4|idle|Client|ClientRead||postgres|ROLLBACK|1|50|
+B|1796763483.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|4|80|
+S|1796763485.4|16|6|4|2|az3_p-08de2cdd:streaming:quorum:816 az2_p-69f9c303:streaming:quorum:816|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763485.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|12|
+B|1796763485.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|12|
+B|1796763485.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|12|
+B|1796763485.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|5|10|
+B|1796763485.4|idle|Client|ClientRead||postgres||1||
+B|1796763485.4|idle|Client|ClientRead||postgres|ROLLBACK|1|52|
+B|1796763485.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763485.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|82|
+B|1796763485.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|2|
+S|1796763487.4|17|7|4|2|az3_p-08de2cdd:streaming:quorum:888 az2_p-69f9c303:streaming:quorum:888|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763487.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|14|
+B|1796763487.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|14|
+B|1796763487.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|14|
+B|1796763487.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|6|12|
+B|1796763487.4|idle|Client|ClientRead||postgres|ROLLBACK|1|54|
+B|1796763487.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|3|
+B|1796763487.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|84|
+B|1796763487.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763487.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|4|
+S|1796763489.4|18|8|4|2|az3_p-08de2cdd:streaming:quorum:888 az2_p-69f9c303:streaming:quorum:888|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763489.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|16|
+B|1796763489.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|16|
+B|1796763489.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|16|
+B|1796763489.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|7|14|
+B|1796763489.4|idle|Client|ClientRead||postgres|ROLLBACK|1|56|
+B|1796763489.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763489.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|86|
+B|1796763489.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|6|
+S|1796763491.4|19|9|5|2|az3_p-08de2cdd:streaming:quorum:1184 az2_p-69f9c303:streaming:quorum:1184|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763491.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|18|
+B|1796763491.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|18|
+B|1796763491.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|18|
+B|1796763491.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|2|
+B|1796763491.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|8|16|
+B|1796763491.4|idle|Client|ClientRead||postgres||1||
+B|1796763491.4|idle|Client|ClientRead||postgres|ROLLBACK|1|58|
+B|1796763491.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|88|
+B|1796763491.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+S|1796763493.4|20|10|5|2|az3_p-08de2cdd:streaming:quorum:1184 az2_p-69f9c303:streaming:quorum:1184|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763493.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|20|
+B|1796763493.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|20|
+B|1796763493.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|20|
+B|1796763493.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|4|
+B|1796763493.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|9|18|
+B|1796763493.4|idle|Client|ClientRead||postgres|ROLLBACK|1|60|
+B|1796763493.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|90|
+B|1796763493.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+S|1796763495.4|22|11|6|2|az3_p-08de2cdd:streaming:quorum:1376 az2_p-69f9c303:streaming:quorum:1376|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763495.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|22|
+B|1796763495.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|22|
+B|1796763495.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|22|
+B|1796763495.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|6|
+B|1796763495.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|10|20|
+B|1796763495.4|idle|Client|ClientRead||postgres||1||
+B|1796763495.4|idle|Client|ClientRead||postgres|ROLLBACK|1|62|
+B|1796763495.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763495.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|92|
+S|1796763497.4|23|12|6|2|az3_p-08de2cdd:streaming:quorum:1376 az2_p-69f9c303:streaming:quorum:1376|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763497.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|24|
+B|1796763497.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|24|
+B|1796763497.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|24|
+B|1796763497.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|8|
+B|1796763497.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|11|22|
+B|1796763497.4|idle|Client|ClientRead||postgres||1||
+B|1796763497.4|idle|Client|ClientRead||postgres|ROLLBACK|1|64|
+B|1796763497.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|94|
+B|1796763497.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+S|1796763499.4|24|13|6|2|az3_p-08de2cdd:streaming:quorum:1376 az2_p-69f9c303:streaming:quorum:1376|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763499.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|26|
+B|1796763499.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|26|
+B|1796763499.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|26|
+B|1796763499.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|10|
+B|1796763499.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|12|24|
+B|1796763499.4|idle|Client|ClientRead||postgres|ROLLBACK|1|66|
+B|1796763499.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763499.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|96|
+S|1796763501.4|25|14|6|2|az3_p-08de2cdd:streaming:quorum:1456 az2_p-69f9c303:streaming:quorum:1456|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763501.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|28|
+B|1796763501.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|28|
+B|1796763501.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|28|
+B|1796763501.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|12|
+B|1796763501.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|13|26|
+B|1796763501.4|idle|Client|ClientRead||postgres||1||
+B|1796763501.4|idle|Client|ClientRead||postgres|ROLLBACK|1|68|
+B|1796763501.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|2|
+B|1796763501.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|98|
+S|1796763503.4|26|15|5|2|az3_p-08de2cdd:streaming:quorum:1456 az2_p-69f9c303:streaming:quorum:1456|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763503.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|30|
+B|1796763503.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|2|20|
+B|1796763503.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w58')|1|30|
+B|1796763503.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|14|
+B|1796763503.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|14|28|
+B|1796763503.4|idle|Client|ClientRead||postgres|ROLLBACK|1|70|
+B|1796763503.4|idle|Client|ClientRead||postgres|SELECT pg_cancel_backend(788)|1|0|
+B|1796763503.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|100|
+B|1796763503.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|30|
+S|1796763505.4|27|16|5|2|az3_p-08de2cdd:streaming:quorum:1648 az2_p-69f9c303:streaming:quorum:1648|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763505.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|32|
+B|1796763505.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|22|
+B|1796763505.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|16|
+B|1796763505.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|15|30|
+B|1796763505.4|idle|Client|ClientRead||postgres|ROLLBACK|1|72|
+B|1796763505.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763505.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|102|
+B|1796763505.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763505.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|2|
+S|1796763507.4|28|17|6|2|az3_p-08de2cdd:streaming:quorum:1840 az2_p-69f9c303:streaming:quorum:1840|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763507.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|34|
+B|1796763507.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|24|
+B|1796763507.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|18|
+B|1796763507.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|2|
+B|1796763507.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|16|32|
+B|1796763507.4|idle|Client|ClientRead||postgres||1||
+B|1796763507.4|idle|Client|ClientRead||postgres|ROLLBACK|1|74|
+B|1796763507.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|104|
+B|1796763507.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|2|
+S|1796763509.4|29|18|6|2|az3_p-08de2cdd:streaming:quorum:1840 az2_p-69f9c303:streaming:quorum:1840|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763509.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|36|
+B|1796763509.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|26|
+B|1796763509.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|20|
+B|1796763509.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|4|
+B|1796763509.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|17|34|
+B|1796763509.4|idle|Client|ClientRead||postgres|ROLLBACK|1|76|
+B|1796763509.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763509.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|106|
+S|1796763511.4|30|19|6|2|az3_p-08de2cdd:streaming:quorum:1840 az2_p-69f9c303:streaming:quorum:1840|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763511.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|38|
+B|1796763511.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|28|
+B|1796763511.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|22|
+B|1796763511.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|6|
+B|1796763511.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|18|36|
+B|1796763511.4|idle|Client|ClientRead||postgres|ROLLBACK|1|78|
+B|1796763511.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|2|
+B|1796763511.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|108|
+B|1796763511.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+S|1796763513.4|31|20|6|2|az3_p-08de2cdd:streaming:quorum:1840 az2_p-69f9c303:streaming:quorum:1840|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763513.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|40|
+B|1796763513.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|30|
+B|1796763513.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|24|
+B|1796763513.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|8|
+B|1796763513.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|19|38|
+B|1796763513.4|idle|Client|ClientRead||postgres|ROLLBACK|1|80|
+B|1796763513.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|4|110|
+S|1796763515.4|34|21|6|2|az3_p-08de2cdd:streaming:quorum:2032 az2_p-69f9c303:streaming:quorum:2032|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763515.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|42|
+B|1796763515.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|22|
+B|1796763515.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|26|
+B|1796763515.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|10|
+B|1796763515.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|20|40|
+B|1796763515.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763515.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763515.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|112|
+B|1796763515.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|2|
+B|1796763515.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|2|
+B|1796763515.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|2|
+S|1796763517.4|35|22|6|2|az3_p-08de2cdd:streaming:quorum:2032 az2_p-69f9c303:streaming:quorum:2032|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763517.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|44|
+B|1796763517.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|24|
+B|1796763517.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|28|
+B|1796763517.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|12|
+B|1796763517.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|21|42|
+B|1796763517.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|3|
+B|1796763517.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|114|
+B|1796763517.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|4|
+B|1796763517.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763517.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|4|
+B|1796763517.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|4|
+S|1796763519.4|36|23|6|2|az3_p-08de2cdd:streaming:quorum:2032 az2_p-69f9c303:streaming:quorum:2032|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763519.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|46|
+B|1796763519.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|26|
+B|1796763519.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|30|
+B|1796763519.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|14|
+B|1796763519.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|22|44|
+B|1796763519.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763519.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|116|
+B|1796763519.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|6|
+B|1796763519.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|6|
+B|1796763519.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|6|
+S|1796763521.4|37|24|5|2|az3_p-08de2cdd:streaming:quorum:2032 az2_p-69f9c303:streaming:quorum:2032|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763521.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|48|
+B|1796763521.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|28|
+B|1796763521.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|16|
+B|1796763521.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|23|46|
+B|1796763521.4|idle|Client|ClientRead||postgres||1||
+B|1796763521.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|118|
+B|1796763521.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|8|
+B|1796763521.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+B|1796763521.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w59')|1|32|
+B|1796763521.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|8|
+B|1796763521.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|8|
+S|1796763523.4|38|25|6|2|az3_p-08de2cdd:streaming:quorum:2224 az2_p-69f9c303:streaming:quorum:2224|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763523.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|50|
+B|1796763523.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|30|
+B|1796763523.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|18|
+B|1796763523.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|2|
+B|1796763523.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|24|48|
+B|1796763523.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763523.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|120|
+B|1796763523.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|10|
+B|1796763523.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763523.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|10|
+B|1796763523.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|10|
+S|1796763525.4|39|26|6|2|az3_p-08de2cdd:streaming:quorum:2488 az2_p-69f9c303:streaming:quorum:2488|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763525.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|52|
+B|1796763525.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|22|
+B|1796763525.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|20|
+B|1796763525.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|4|
+B|1796763525.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|25|50|
+B|1796763525.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763525.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763525.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|122|
+B|1796763525.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|12|
+B|1796763525.4|idle|Client|ClientRead|psql|postgres|SELECT 1|2|12|
+S|1796763527.4|40|27|6|2|az3_p-08de2cdd:streaming:quorum:2488 az2_p-69f9c303:streaming:quorum:2488|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763527.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|54|
+B|1796763527.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|24|
+B|1796763527.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|22|
+B|1796763527.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|6|
+B|1796763527.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|26|52|
+B|1796763527.4|idle|Client|ClientRead||postgres||1||
+B|1796763527.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|124|
+B|1796763527.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|14|
+B|1796763527.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+B|1796763527.4|idle|Client|ClientRead|psql|postgres|SELECT 1|2|14|
+S|1796763529.4|41|28|6|2|az3_p-08de2cdd:streaming:quorum:2488 az2_p-69f9c303:streaming:quorum:2488|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763529.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|56|
+B|1796763529.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|26|
+B|1796763529.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|24|
+B|1796763529.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|8|
+B|1796763529.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|27|54|
+B|1796763529.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763529.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|126|
+B|1796763529.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|16|
+B|1796763529.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763529.4|idle|Client|ClientRead|psql|postgres|SELECT 1|2|16|
+S|1796763531.4|42|29|6|2|az3_p-08de2cdd:streaming:quorum:2488 az2_p-69f9c303:streaming:quorum:2488|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763531.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|58|
+B|1796763531.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|28|
+B|1796763531.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|26|
+B|1796763531.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|10|
+B|1796763531.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|28|56|
+B|1796763531.4|idle|Client|ClientRead||postgres||1||
+B|1796763531.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|2|
+B|1796763531.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|128|
+B|1796763531.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|18|
+B|1796763531.4|idle|Client|ClientRead|psql|postgres|SELECT 1|2|18|
+S|1796763533.4|43|30|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763533.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|60|
+B|1796763533.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|30|
+B|1796763533.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|28|
+B|1796763533.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|12|
+B|1796763533.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|29|58|
+B|1796763533.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|130|
+B|1796763533.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|20|
+B|1796763533.4|idle|Client|ClientRead|psql|postgres|SELECT 1|2|20|
+S|1796763535.4|44|31|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763535.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|62|
+B|1796763535.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|22|
+B|1796763535.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|30|
+B|1796763535.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|14|
+B|1796763535.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|30|60|
+B|1796763535.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763535.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|132|
+B|1796763535.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|22|
+B|1796763535.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763535.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|1|
+B|1796763535.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|2|
+S|1796763537.4|45|32|5|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763537.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|64|
+B|1796763537.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|24|
+B|1796763537.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|16|
+B|1796763537.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|31|62|
+B|1796763537.4|idle|Client|ClientRead||postgres||1||
+B|1796763537.4|idle|Client|ClientRead||postgres|SELECT pg_cancel_backend(788)|1|2|
+B|1796763537.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|134|
+B|1796763537.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|24|
+B|1796763537.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w60')|1|32|
+B|1796763537.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|3|
+B|1796763537.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|4|
+S|1796763539.4|46|33|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763539.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|66|
+B|1796763539.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|26|
+B|1796763539.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|18|
+B|1796763539.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|2|
+B|1796763539.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|32|64|
+B|1796763539.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763539.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|136|
+B|1796763539.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|26|
+B|1796763539.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|5|
+B|1796763539.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|6|
+S|1796763541.4|47|34|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763541.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|68|
+B|1796763541.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|28|
+B|1796763541.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|20|
+B|1796763541.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|4|
+B|1796763541.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|33|66|
+B|1796763541.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|2|
+B|1796763541.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|138|
+B|1796763541.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|28|
+B|1796763541.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763541.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|7|
+B|1796763541.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|8|
+S|1796763543.4|48|35|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763543.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|70|
+B|1796763543.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|30|
+B|1796763543.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|22|
+B|1796763543.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|6|
+B|1796763543.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|34|68|
+B|1796763543.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|140|
+B|1796763543.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|30|
+B|1796763543.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|9|
+B|1796763543.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|10|
+S|1796763545.4|49|36|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763545.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|72|
+B|1796763545.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|21|
+B|1796763545.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|24|
+B|1796763545.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|8|
+B|1796763545.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|35|70|
+B|1796763545.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763545.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|142|
+B|1796763545.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|32|
+B|1796763545.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+B|1796763545.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|1|
+B|1796763545.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|12|
+S|1796763547.4|50|37|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763547.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|74|
+B|1796763547.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|23|
+B|1796763547.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|26|
+B|1796763547.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|10|
+B|1796763547.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|36|72|
+B|1796763547.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|144|
+B|1796763547.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|34|
+B|1796763547.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|2|3|
+B|1796763547.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|3|
+B|1796763547.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|14|
+S|1796763549.4|51|38|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763549.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|76|
+B|1796763549.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|25|
+B|1796763549.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|28|
+B|1796763549.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|12|
+B|1796763549.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|37|74|
+B|1796763549.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|1|
+B|1796763549.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|146|
+B|1796763549.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|36|
+B|1796763549.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|5|
+B|1796763549.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|16|
+S|1796763551.4|52|39|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763551.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|78|
+B|1796763551.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|27|
+B|1796763551.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|30|
+B|1796763551.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|14|
+B|1796763551.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|38|76|
+B|1796763551.4|idle|Client|ClientRead||postgres||1||
+B|1796763551.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|148|
+B|1796763551.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|38|
+B|1796763551.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+B|1796763551.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|7|
+B|1796763551.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|18|
+S|1796763553.4|53|40|5|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763553.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|80|
+B|1796763553.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|29|
+B|1796763553.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|16|
+B|1796763553.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|39|78|
+B|1796763553.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|150|
+B|1796763553.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|40|
+B|1796763553.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763553.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w61')|1|32|
+B|1796763553.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|9|
+B|1796763553.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|20|
+S|1796763555.4|54|41|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763555.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|82|
+B|1796763555.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|21|
+B|1796763555.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|18|
+B|1796763555.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|2|
+B|1796763555.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|40|80|
+B|1796763555.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763555.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|152|
+B|1796763555.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|3|42|
+B|1796763555.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|1|
+B|1796763555.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|22|
+S|1796763557.4|55|42|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763557.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|84|
+B|1796763557.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|23|
+B|1796763557.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|20|
+B|1796763557.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|4|
+B|1796763557.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|41|82|
+B|1796763557.4|idle|Client|ClientRead||postgres||1||
+B|1796763557.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|154|
+B|1796763557.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|44|
+B|1796763557.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|1|
+B|1796763557.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|3|
+B|1796763557.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|24|
+S|1796763559.4|56|43|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763559.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|86|
+B|1796763559.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|25|
+B|1796763559.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|22|
+B|1796763559.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|6|
+B|1796763559.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|42|84|
+B|1796763559.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|1|
+B|1796763559.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|156|
+B|1796763559.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|46|
+B|1796763559.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763559.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|5|
+B|1796763559.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|26|
+S|1796763561.4|57|44|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763561.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|88|
+B|1796763561.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|27|
+B|1796763561.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|24|
+B|1796763561.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|8|
+B|1796763561.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|43|86|
+B|1796763561.4|idle|Client|ClientRead||postgres||1||
+B|1796763561.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|1|
+B|1796763561.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|158|
+B|1796763561.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|48|
+B|1796763561.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|7|
+B|1796763561.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|28|
+S|1796763563.4|58|45|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763563.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|90|
+B|1796763563.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|29|
+B|1796763563.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|26|
+B|1796763563.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|10|
+B|1796763563.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|44|88|
+B|1796763563.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|160|
+B|1796763563.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|50|
+B|1796763563.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|9|
+B|1796763563.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|30|
+S|1796763565.4|59|46|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763565.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|92|
+B|1796763565.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|21|
+B|1796763565.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|28|
+B|1796763565.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|12|
+B|1796763565.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|45|90|
+B|1796763565.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|162|
+B|1796763565.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|3|52|
+B|1796763565.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763565.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|1|
+B|1796763565.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|2|
+S|1796763567.4|60|47|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763567.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|94|
+B|1796763567.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|23|
+B|1796763567.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|30|
+B|1796763567.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|14|
+B|1796763567.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|46|92|
+B|1796763567.4|idle|Client|ClientRead||postgres||1||
+B|1796763567.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|164|
+B|1796763567.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|3|54|
+B|1796763567.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|3|
+B|1796763567.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|4|
+S|1796763569.4|60|48|5|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763569.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|96|
+B|1796763569.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|25|
+B|1796763569.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|16|
+B|1796763569.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|47|94|
+B|1796763569.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763569.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|166|
+B|1796763569.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|2|56|
+B|1796763569.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w62')|1|32|
+B|1796763569.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|5|
+B|1796763569.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|6|
+S|1796763571.4|60|49|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763571.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|98|
+B|1796763571.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|27|
+B|1796763571.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|18|
+B|1796763571.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|2|
+B|1796763571.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|48|96|
+B|1796763571.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|168|
+B|1796763571.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|58|
+B|1796763571.4|idle|Client|ClientRead||postgres|SELECT t.tablegroup_id, t.name, coalesce(o.operation_id::tex|1|0|
+B|1796763571.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|7|
+B|1796763571.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|8|
+S|1796763573.4|60|50|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763573.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|100|
+B|1796763573.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|29|
+B|1796763573.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|20|
+B|1796763573.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|4|
+B|1796763573.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|49|98|
+B|1796763573.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|0|
+B|1796763573.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|9|
+B|1796763573.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|10|
+S|1796763575.4|60|51|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763575.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|102|
+B|1796763575.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|21|
+B|1796763575.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|22|
+B|1796763575.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|6|
+B|1796763575.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|50|100|
+B|1796763575.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763575.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|1|
+B|1796763575.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|12|
+S|1796763577.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763577.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|104|
+B|1796763577.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|23|
+B|1796763577.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|24|
+B|1796763577.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|8|
+B|1796763577.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|102|
+B|1796763577.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|3|
+B|1796763577.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|14|
+S|1796763579.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763579.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|106|
+B|1796763579.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|25|
+B|1796763579.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|26|
+B|1796763579.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|10|
+B|1796763579.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|104|
+B|1796763579.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|5|
+B|1796763579.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|16|
+S|1796763581.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763581.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|108|
+B|1796763581.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|27|
+B|1796763581.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|28|
+B|1796763581.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|12|
+B|1796763581.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|106|
+B|1796763581.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|7|
+B|1796763581.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|18|
+S|1796763583.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763583.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|110|
+B|1796763583.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|29|
+B|1796763583.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|30|
+B|1796763583.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|14|
+B|1796763583.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|108|
+B|1796763583.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|9|
+B|1796763583.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|20|
+S|1796763585.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763585.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|112|
+B|1796763585.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|31|
+B|1796763585.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|32|
+B|1796763585.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|16|
+B|1796763585.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|110|
+B|1796763585.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|11|
+B|1796763585.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|2|
+S|1796763587.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763587.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|114|
+B|1796763587.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|33|
+B|1796763587.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|34|
+B|1796763587.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|18|
+B|1796763587.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|112|
+B|1796763587.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|13|
+B|1796763587.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|4|
+S|1796763589.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763589.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|116|
+B|1796763589.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|35|
+B|1796763589.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|36|
+B|1796763589.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|20|
+B|1796763589.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|114|
+B|1796763589.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|15|
+B|1796763589.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|6|
+S|1796763591.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763591.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|118|
+B|1796763591.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|37|
+B|1796763591.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|38|
+B|1796763591.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|22|
+B|1796763591.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|116|
+B|1796763591.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|17|
+B|1796763591.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|8|
+S|1796763593.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763593.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|120|
+B|1796763593.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|39|
+B|1796763593.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|40|
+B|1796763593.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|24|
+B|1796763593.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|118|
+B|1796763593.4|idle|Client|ClientRead|psql|postgres|SELECT COUNT(*) FROM m13w|1|19|
+B|1796763593.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|10|
+S|1796763595.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763595.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|122|
+B|1796763595.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|41|
+B|1796763595.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|42|
+B|1796763595.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|26|
+B|1796763595.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|120|
+B|1796763595.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763597.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763597.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|124|
+B|1796763597.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|43|
+B|1796763597.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|44|
+B|1796763597.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|28|
+B|1796763597.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|122|
+B|1796763597.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763599.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763599.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|126|
+B|1796763599.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|45|
+B|1796763599.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|46|
+B|1796763599.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|30|
+B|1796763599.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|124|
+B|1796763599.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763601.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763601.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|128|
+B|1796763601.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|47|
+B|1796763601.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|48|
+B|1796763601.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|32|
+B|1796763601.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|126|
+B|1796763601.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763603.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763603.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|130|
+B|1796763603.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|49|
+B|1796763603.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|50|
+B|1796763603.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|34|
+B|1796763603.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|128|
+B|1796763603.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763605.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763605.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|132|
+B|1796763605.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|51|
+B|1796763605.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|52|
+B|1796763605.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|36|
+B|1796763605.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|130|
+B|1796763605.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763607.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763607.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|134|
+B|1796763607.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|53|
+B|1796763607.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|54|
+B|1796763607.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|38|
+B|1796763607.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|132|
+B|1796763607.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763609.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763609.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|136|
+B|1796763609.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|55|
+B|1796763609.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|56|
+B|1796763609.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|40|
+B|1796763609.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|134|
+B|1796763609.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763611.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763611.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|138|
+B|1796763611.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|57|
+B|1796763611.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|58|
+B|1796763611.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|42|
+B|1796763611.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|136|
+B|1796763611.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763613.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763613.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|140|
+B|1796763613.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|59|
+B|1796763613.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|60|
+B|1796763613.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|44|
+B|1796763613.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|138|
+B|1796763613.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763615.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763615.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|142|
+B|1796763615.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|61|
+B|1796763615.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|62|
+B|1796763615.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|46|
+B|1796763615.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|140|
+B|1796763615.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763617.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763617.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|144|
+B|1796763617.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|63|
+B|1796763617.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|64|
+B|1796763617.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|48|
+B|1796763617.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|142|
+B|1796763617.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763619.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763619.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|146|
+B|1796763619.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|65|
+B|1796763619.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|66|
+B|1796763619.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|50|
+B|1796763619.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|144|
+B|1796763619.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763621.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763621.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|148|
+B|1796763621.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|67|
+B|1796763621.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|68|
+B|1796763621.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|52|
+B|1796763621.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|146|
+B|1796763621.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763623.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763623.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|150|
+B|1796763623.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|69|
+B|1796763623.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|70|
+B|1796763623.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|54|
+B|1796763623.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|148|
+B|1796763623.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763625.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763625.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|152|
+B|1796763625.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|71|
+B|1796763625.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|72|
+B|1796763625.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|56|
+B|1796763625.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|150|
+B|1796763625.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763627.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763627.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|154|
+B|1796763627.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|73|
+B|1796763627.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|74|
+B|1796763627.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|58|
+B|1796763627.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|152|
+B|1796763627.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763629.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763629.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|156|
+B|1796763629.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|75|
+B|1796763629.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|76|
+B|1796763629.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|60|
+B|1796763629.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|154|
+B|1796763629.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763631.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763631.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|158|
+B|1796763631.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|77|
+B|1796763631.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|78|
+B|1796763631.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|62|
+B|1796763631.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|156|
+B|1796763631.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763633.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763633.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|160|
+B|1796763633.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|79|
+B|1796763633.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|80|
+B|1796763633.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|64|
+B|1796763633.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|158|
+B|1796763633.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763635.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763635.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|162|
+B|1796763635.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|81|
+B|1796763635.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|82|
+B|1796763635.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|66|
+B|1796763635.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|160|
+B|1796763635.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763637.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763637.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|164|
+B|1796763637.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|83|
+B|1796763637.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|84|
+B|1796763637.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|68|
+B|1796763637.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|162|
+B|1796763637.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763639.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763639.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|166|
+B|1796763639.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|85|
+B|1796763639.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|86|
+B|1796763639.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|70|
+B|1796763639.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|164|
+B|1796763639.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763641.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763641.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|168|
+B|1796763641.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|87|
+B|1796763641.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|88|
+B|1796763641.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|72|
+B|1796763641.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|166|
+B|1796763641.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763643.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763643.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|170|
+B|1796763643.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|89|
+B|1796763643.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|90|
+B|1796763643.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|74|
+B|1796763643.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|168|
+B|1796763643.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763645.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763645.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|172|
+B|1796763645.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|91|
+B|1796763645.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|92|
+B|1796763645.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|76|
+B|1796763645.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|170|
+B|1796763645.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763647.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763647.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|174|
+B|1796763647.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|93|
+B|1796763647.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|94|
+B|1796763647.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|78|
+B|1796763647.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|172|
+B|1796763647.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763649.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763649.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|176|
+B|1796763649.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|95|
+B|1796763649.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|96|
+B|1796763649.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|80|
+B|1796763649.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|174|
+B|1796763649.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763651.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763651.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|178|
+B|1796763651.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|97|
+B|1796763651.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|98|
+B|1796763651.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|82|
+B|1796763651.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|176|
+B|1796763651.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763653.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763653.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|180|
+B|1796763653.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|99|
+B|1796763653.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|100|
+B|1796763653.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|84|
+B|1796763653.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|178|
+B|1796763653.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763655.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763655.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|182|
+B|1796763655.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|101|
+B|1796763655.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|102|
+B|1796763655.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|86|
+B|1796763655.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|180|
+B|1796763655.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763657.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763657.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|184|
+B|1796763657.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|103|
+B|1796763657.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|104|
+B|1796763657.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|88|
+B|1796763657.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|182|
+B|1796763657.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763659.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763659.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|186|
+B|1796763659.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|105|
+B|1796763659.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|106|
+B|1796763659.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|90|
+B|1796763659.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|184|
+B|1796763659.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763661.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763661.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|188|
+B|1796763661.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|107|
+B|1796763661.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|108|
+B|1796763661.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|92|
+B|1796763661.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|186|
+B|1796763661.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763663.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763663.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|190|
+B|1796763663.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|109|
+B|1796763663.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|110|
+B|1796763663.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|94|
+B|1796763663.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|188|
+B|1796763663.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763665.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763665.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|192|
+B|1796763665.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|111|
+B|1796763665.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|112|
+B|1796763665.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|96|
+B|1796763665.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|190|
+B|1796763665.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763667.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763667.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|194|
+B|1796763667.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|113|
+B|1796763667.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|114|
+B|1796763667.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|98|
+B|1796763667.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|192|
+B|1796763667.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763669.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763669.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|196|
+B|1796763669.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|115|
+B|1796763669.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|116|
+B|1796763669.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|100|
+B|1796763669.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|194|
+B|1796763669.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763671.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763671.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|198|
+B|1796763671.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|117|
+B|1796763671.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|118|
+B|1796763671.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|102|
+B|1796763671.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|196|
+B|1796763671.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763673.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763673.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|200|
+B|1796763673.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|119|
+B|1796763673.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|120|
+B|1796763673.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|104|
+B|1796763673.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|198|
+B|1796763673.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763675.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763675.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|202|
+B|1796763675.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|121|
+B|1796763675.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|122|
+B|1796763675.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|106|
+B|1796763675.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|200|
+B|1796763675.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763677.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763677.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|204|
+B|1796763677.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|123|
+B|1796763677.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|124|
+B|1796763677.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|108|
+B|1796763677.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|202|
+B|1796763677.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763679.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763679.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|206|
+B|1796763679.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|125|
+B|1796763679.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|126|
+B|1796763679.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|110|
+B|1796763679.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|204|
+B|1796763679.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763681.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763681.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|208|
+B|1796763681.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|127|
+B|1796763681.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|128|
+B|1796763681.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|112|
+B|1796763681.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|206|
+B|1796763681.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763683.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763683.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|210|
+B|1796763683.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|129|
+B|1796763683.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|130|
+B|1796763683.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|114|
+B|1796763683.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|208|
+B|1796763683.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763685.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763685.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|212|
+B|1796763685.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|131|
+B|1796763685.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|132|
+B|1796763685.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|116|
+B|1796763685.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|210|
+B|1796763685.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763687.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763687.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|214|
+B|1796763687.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|133|
+B|1796763687.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|134|
+B|1796763687.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|118|
+B|1796763687.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|212|
+B|1796763687.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763689.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763689.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|216|
+B|1796763689.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|135|
+B|1796763689.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|136|
+B|1796763689.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|120|
+B|1796763689.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|214|
+B|1796763689.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|16|
+S|1796763691.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763691.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|218|
+B|1796763691.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|137|
+B|1796763691.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|138|
+B|1796763691.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|122|
+B|1796763691.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|216|
+B|1796763691.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|18|
+S|1796763693.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763693.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|220|
+B|1796763693.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|139|
+B|1796763693.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|140|
+B|1796763693.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|124|
+B|1796763693.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|218|
+B|1796763693.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|20|
+S|1796763695.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763695.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|222|
+B|1796763695.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|141|
+B|1796763695.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|142|
+B|1796763695.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|126|
+B|1796763695.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|220|
+B|1796763695.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|12|
+S|1796763697.4|60|52|6|0||ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763697.4|active|IPC|SyncRep||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|224|
+B|1796763697.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|3|143|
+B|1796763697.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w63')|1|144|
+B|1796763697.4|active|IPC|SyncRep|psql|postgres|INSERT INTO m13w (note) VALUES ('w64')|1|128|
+B|1796763697.4|active|Lock|transactionid||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|51|222|
+B|1796763697.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|2|14|
+S|1796763699.4|4|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763699.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763699.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w142')|1|1|
+B|1796763699.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|16|
+S|1796763701.4|4|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763701.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763701.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w144')|1|1|
+B|1796763701.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|18|
+S|1796763703.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763703.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|0|
+B|1796763703.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|0|
+B|1796763703.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w146')|1|1|
+B|1796763703.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|20|
+S|1796763705.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763705.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763705.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|2|
+B|1796763705.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|2|
+B|1796763705.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w148')|1|0|
+B|1796763705.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|1|
+S|1796763707.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763707.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763707.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|4|
+B|1796763707.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|4|
+B|1796763707.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w150')|1|0|
+B|1796763707.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|3|
+S|1796763709.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763709.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|2|6|
+B|1796763709.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|6|
+B|1796763709.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w152')|1|0|
+B|1796763709.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|5|
+S|1796763711.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763711.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763711.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|8|
+B|1796763711.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|8|
+B|1796763711.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w154')|1|0|
+B|1796763711.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|7|
+S|1796763713.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763713.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|10|
+B|1796763713.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763713.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w156')|1|0|
+B|1796763713.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|9|
+S|1796763715.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763715.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763715.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|12|
+B|1796763715.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w157')|1|1|
+B|1796763715.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|11|
+S|1796763717.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763717.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763717.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|14|
+B|1796763717.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w159')|1|1|
+B|1796763717.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|13|
+S|1796763719.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763719.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763719.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763719.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|16|
+B|1796763719.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w161')|1|1|
+B|1796763719.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|15|
+S|1796763721.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763721.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763721.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|2|
+B|1796763721.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|18|
+B|1796763721.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w163')|1|1|
+B|1796763721.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|17|
+S|1796763723.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763723.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|0|
+B|1796763723.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|20|
+B|1796763723.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w165')|1|1|
+B|1796763723.4|idle|Client|ClientRead|psql|postgres|SELECT 1|1|19|
+S|1796763725.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763725.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|22|
+B|1796763725.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763725.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w167')|1|0|
+B|1796763725.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|2|
+S|1796763727.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763727.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|24|
+B|1796763727.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763727.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w169')|1|0|
+B|1796763727.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|4|
+S|1796763729.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763729.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763729.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|26|
+B|1796763729.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w171')|1|0|
+B|1796763729.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|6|
+S|1796763731.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763731.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|28|
+B|1796763731.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763731.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w173')|1|0|
+B|1796763731.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|8|
+S|1796763733.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763733.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|30|
+B|1796763733.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763733.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w175')|1|0|
+B|1796763733.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|10|
+S|1796763735.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763735.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|1|
+B|1796763735.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|2|
+B|1796763735.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|32|
+B|1796763735.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w176')|1|1|
+B|1796763735.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|12|
+S|1796763737.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763737.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|1|
+B|1796763737.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|4|
+B|1796763737.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|34|
+B|1796763737.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w178')|1|1|
+B|1796763737.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|14|
+S|1796763739.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763739.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763739.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|36|
+B|1796763739.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|2|
+B|1796763739.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w180')|1|1|
+B|1796763739.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|16|
+S|1796763741.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763741.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763741.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|1|38|
+B|1796763741.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|4|
+B|1796763741.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w182')|1|1|
+B|1796763741.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|18|
+S|1796763743.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763743.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|3|40|
+B|1796763743.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w184')|1|1|
+B|1796763743.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|20|
+S|1796763745.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763745.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|42|
+B|1796763745.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|1|
+B|1796763745.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|1|
+B|1796763745.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w186')|1|0|
+S|1796763747.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763747.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|44|
+B|1796763747.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763747.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|3|
+B|1796763747.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w188')|1|0|
+S|1796763749.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763749.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763749.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|46|
+B|1796763749.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|5|
+B|1796763749.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w190')|1|0|
+S|1796763751.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763751.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763751.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|48|
+B|1796763751.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|7|
+B|1796763751.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w192')|1|0|
+S|1796763753.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763753.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|50|
+B|1796763753.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763753.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|9|
+B|1796763753.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w194')|1|0|
+S|1796763755.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763755.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|52|
+B|1796763755.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763755.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|11|
+B|1796763755.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w195')|1|1|
+S|1796763757.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763757.4|idle|Client|ClientRead||postgres| 		INSERT INTO multigres.heartbeat (shard_id, leader_id, ts,|1|1|
+B|1796763757.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|54|
+B|1796763757.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|13|
+B|1796763757.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w197')|1|1|
+S|1796763759.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763759.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763759.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|56|
+B|1796763759.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|15|
+B|1796763759.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w199')|1|1|
+S|1796763761.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763761.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_commit'), current_settin|1|0|
+B|1796763761.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|58|
+B|1796763761.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|17|
+B|1796763761.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w201')|1|1|
+S|1796763763.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763763.4|idle|Client|ClientRead||postgres|SELECT current_setting('synchronous_standby_names'), current|1|0|
+B|1796763763.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|60|
+B|1796763763.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('probe')|1|19|
+B|1796763763.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w203')|1|1|
+S|1796763765.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763765.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|62|
+B|1796763765.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|1|
+B|1796763765.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w205')|1|1|
+B|1796763765.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|2|
+S|1796763767.4|6|0|0|2|az3_p-08de2cdd:streaming:quorum:0 az2_p-69f9c303:streaming:quorum:0|ANY 1 ("az1_p-3c7ba9d3", "az2_p-69f9c303", "az3_p-08de2cdd")|||
+B|1796763767.4|idle|Client|ClientRead||postgres|SELECT pg_is_in_recovery()|2|64|
+B|1796763767.4|idle|Client|ClientRead||postgres|SELECT rolpassword, rolcanlogin, (rolvaliduntil IS NULL OR r|1|0|
+B|1796763767.4|idle|Client|ClientRead|psql|postgres|INSERT INTO m13w (note) VALUES ('w207')|1|0|
+B|1796763767.4|idle|Client|ClientRead|psql|postgres|SELECT relkind::text FROM pg_catalog.pg_class WHERE relnames|1|4|

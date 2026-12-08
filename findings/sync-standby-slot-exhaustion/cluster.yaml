@@ -1,0 +1,51 @@
+# The cluster under test: one shard, three cells (one per Kind worker), one
+# pooler per cell, cross-cell durability, filesystem backups on the shared
+# volume from backup-volume.yaml. The password Secret is created by drill.sh.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: multigres-demo
+---
+apiVersion: multigres.com/v1alpha1
+kind: MultigresCluster
+metadata:
+  name: demo
+  namespace: multigres-demo
+spec:
+  postgresPasswordSecretRef:
+    name: multigres-admin-password
+    key: password
+  pvcDeletionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+  cells:
+    - name: az1
+      zoneId: z1
+    - name: az2
+      zoneId: z2
+    - name: az3
+      zoneId: z3
+  databases:
+    - name: postgres
+      default: true
+      backup:
+        type: filesystem
+        filesystem:
+          storage:
+            class: shared-backup
+            size: 5Gi
+            accessModes: [ReadWriteMany]
+      tablegroups:
+        - name: default
+          default: true
+          shards:
+            - name: "0-inf"
+              spec:
+                pools:
+                  default:
+                    type: readWrite
+                    cells: [az1, az2, az3]
+                    replicasPerCell: 1
+                    storage:
+                      size: 2Gi
+                      class: standard

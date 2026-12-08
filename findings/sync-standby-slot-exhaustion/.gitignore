@@ -1,0 +1,4 @@
+results/
+kubeconfig
+backups/
+install-current.yaml

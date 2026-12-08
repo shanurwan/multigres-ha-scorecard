@@ -1,0 +1,210 @@
+1|1796765097.9|0.07|0| 
+2|1796765099.0|0.05|0| 
+3|1796765100.1|0.05|0| 
+4|1796765101.1|0.06|0| 
+5|1796765102.2|0.04|0| 
+6|1796765103.2|0.03|0| 
+7|1796765104.3|0.03|0| 
+8|1796765105.3|0.05|0| 
+9|1796765106.3|0.05|0| 
+10|1796765107.4|0.05|0| 
+11|1796765108.4|0.03|0| 
+12|1796765109.5|0.04|0| 
+13|1796765110.5|0.06|0| 
+14|1796765111.6|0.03|0| 
+15|1796765112.6|0.05|0| 
+16|1796765113.7|0.04|0| 
+17|1796765114.7|0.03|0| 
+18|1796765115.8|0.04|0| 
+19|1796765116.8|0.07|0| 
+20|1796765117.9|0.03|0| 
+21|1796765118.9|0.05|0| 
+22|1796765120.0|0.04|0| 
+23|1796765121.0|0.06|0| 
+24|1796765122.1|0.05|0| 
+25|1796765123.2|0.03|0| 
+26|1796765124.2|0.05|0| 
+27|1796765125.3|0.09|0| 
+28|1796765126.3|0.04|0| 
+29|1796765127.4|0.06|0| 
+30|1796765128.5|0.04|0| 
+31|1796765129.5|0.06|0| 
+32|1796765130.6|0.04|0| 
+33|1796765131.6|0.06|0| 
+34|1796765132.7|0.06|0| 
+35|1796765133.7|0.03|0| 
+36|1796765134.8|0.05|0| 
+37|1796765135.8|0.06|0| 
+38|1796765136.9|0.06|0| 
+39|1796765138.0|0.05|0| 
+40|1796765139.0|0.05|0| 
+41|1796765140.1|0.04|0| 
+42|1796765141.1|0.04|0| 
+43|1796765142.2|0.05|0| 
+44|1796765143.2|0.07|0| 
+45|1796765144.3|0.03|0| 
+46|1796765145.3|0.03|0| 
+47|1796765146.4|0.05|0| 
+48|1796765147.4|0.04|0| 
+49|1796765148.5|0.05|0| 
+50|1796765149.5|0.05|0| 
+51|1796765150.6|0.05|0| 
+52|1796765151.7|0.05|0| 
+53|1796765152.7|0.05|0| 
+54|1796765153.8|0.03|0| 
+55|1796765154.8|0.03|0| 
+56|1796765155.8|0.05|0| 
+57|1796765156.9|15.01|124| 
+58|1796765172.9|15.00|124| 
+59|1796765188.9|15.00|124| 
+60|1796765204.9|15.00|124| 
+61|1796765220.9|15.00|124| 
+62|1796765236.9|15.00|124| 
+63|1796765253.0|15.00|124| 
+64|1796765269.0|8.02|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired 
+65|1796765278.0|8.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: timeout expired 
+66|1796765287.0|1.43|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+67|1796765289.5|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+68|1796765290.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+69|1796765291.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+70|1796765292.6|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+71|1796765293.6|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+72|1796765294.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+73|1796765295.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+74|1796765296.7|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+75|1796765297.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+76|1796765298.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+77|1796765299.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+78|1796765300.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+79|1796765301.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+80|1796765303.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+81|1796765304.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+82|1796765305.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+83|1796765306.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+84|1796765307.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+85|1796765308.2|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+86|1796765309.2|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+87|1796765310.3|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+88|1796765311.3|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+89|1796765312.3|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+90|1796765313.4|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+91|1796765314.4|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+92|1796765315.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+93|1796765316.5|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+94|1796765317.6|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+95|1796765318.6|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+96|1796765319.6|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+97|1796765320.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+98|1796765321.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+99|1796765322.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+100|1796765323.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+101|1796765324.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+102|1796765325.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+103|1796765326.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+104|1796765327.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+105|1796765329.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+106|1796765330.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+107|1796765331.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+108|1796765332.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+109|1796765333.1|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+110|1796765334.2|0.12|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+111|1796765335.3|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+112|1796765336.4|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+113|1796765337.4|0.06|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+114|1796765338.5|0.06|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+115|1796765339.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+116|1796765340.6|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+117|1796765341.6|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+118|1796765342.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+119|1796765343.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+120|1796765344.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+121|1796765345.8|0.06|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+122|1796765346.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+123|1796765347.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+124|1796765348.9|7.70|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+125|1796765357.6|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+126|1796765358.7|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+127|1796765359.7|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+128|1796765360.7|0.06|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+129|1796765361.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+130|1796765362.8|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+131|1796765363.9|0.05|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+132|1796765364.9|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+133|1796765366.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+134|1796765367.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+135|1796765368.0|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+136|1796765369.1|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+137|1796765370.1|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+138|1796765371.1|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+139|1796765372.2|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+140|1796765373.2|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+141|1796765374.3|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+142|1796765375.3|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+143|1796765376.3|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+144|1796765377.4|0.04|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+145|1796765378.4|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+146|1796765379.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+147|1796765380.5|0.03|2|psql: error: connection to server at "demo-multigateway" (<ip>), port 5432 failed: FATAL:  database is temporarily unavailable; please retry 
+148|1796765381.5|0.05|0| 
+149|1796765382.6|0.05|0| 
+150|1796765383.6|0.05|0| 
+151|1796765384.7|0.03|0| 
+152|1796765385.7|0.04|0| 
+153|1796765386.8|0.07|0| 
+154|1796765387.8|0.06|0| 
+155|1796765388.9|0.04|0| 
+156|1796765390.0|0.04|0| 
+157|1796765391.0|0.04|0| 
+158|1796765392.1|0.03|0| 
+159|1796765393.1|0.04|0| 
+160|1796765394.1|0.07|0| 
+161|1796765395.2|0.06|0| 
+162|1796765396.3|0.04|0| 
+163|1796765397.3|0.07|0| 
+164|1796765398.4|0.03|0| 
+165|1796765399.4|0.03|0| 
+166|1796765400.5|0.03|0| 
+167|1796765401.5|0.06|0| 
+168|1796765402.6|0.05|0| 
+169|1796765403.7|0.05|0| 
+170|1796765404.7|0.03|0| 
+171|1796765405.7|0.06|0| 
+172|1796765406.8|0.04|0| 
+173|1796765407.9|0.13|0| 
+174|1796765409.0|0.03|0| 
+175|1796765410.0|0.09|0| 
+176|1796765411.1|0.05|0| 
+177|1796765412.2|0.08|0| 
+178|1796765413.3|0.06|0| 
+179|1796765414.4|0.04|0| 
+180|1796765415.4|0.05|0| 
+181|1796765416.5|0.04|0| 
+182|1796765417.5|0.05|0| 
+183|1796765418.6|0.05|0| 
+184|1796765419.6|0.05|0| 
+185|1796765420.7|0.05|0| 
+186|1796765421.7|0.04|0| 
+187|1796765422.8|0.03|0| 
+188|1796765423.8|0.04|0| 
+189|1796765424.9|0.03|0| 
+190|1796765425.9|0.03|0| 
+191|1796765426.9|0.03|0| 
+192|1796765428.0|0.05|0| 
+193|1796765429.0|0.03|0| 
+194|1796765430.1|0.04|0| 
+195|1796765431.1|0.05|0| 
+196|1796765432.2|0.03|0| 
+197|1796765433.2|0.04|0| 
+198|1796765434.2|0.03|0| 
+199|1796765435.3|0.03|0| 
+200|1796765436.3|0.04|0| 
+201|1796765437.4|0.04|0| 
+202|1796765438.4|0.05|0| 
+203|1796765439.5|0.03|0| 
+204|1796765440.5|0.04|0| 
+205|1796765441.5|0.04|0| 
+206|1796765442.6|0.05|0| 
+207|1796765443.7|0.03|0| 
+208|1796765444.7|0.04|0| 
+209|1796765445.7|0.05|0| 
+210|1796765446.8|0.05|0| 

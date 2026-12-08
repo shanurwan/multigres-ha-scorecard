@@ -1,0 +1,4 @@
+arm=pr run=1 core=246f9874 multigres_image=local/multigres:m13-246f9874 pgctld_image=local/pgctld:m13-246f9874 operator=a1830a6beaacc9d6924c9e38135a8458d1bd2b52 started=20261208T210251Z fault_max=900
+sha256:de68b3c5b20e3aeecf10e2aad22aebf329cd34ff2896bffa78a191a1d2259019
+sha256:a11822ed95839556480a836fe49d452a60a1f9e63b0fd84c014f3a79753b914f
+t_fault=1796764017.942911897

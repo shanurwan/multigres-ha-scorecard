@@ -39,6 +39,7 @@ The pod-delete and postgres-crash drills overlap the end-to-end tests in [multig
 
 - [Where the time goes when the primary's node dies](findings/node-kill-breakdown.md): one node-kill run, second by second.
 - [A postmaster crash and failover that the Shard status does not show](findings/postgres-crash-status.md), and what the observer saw.
+- [Timed-out heartbeat writes and connection slots](findings/sync-standby-slot-exhaustion.md): both synchronous standbys partitioned off, before and after multigres#1691, with the raw samples.
 
 ## Setup
 
