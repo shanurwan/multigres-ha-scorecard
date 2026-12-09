@@ -21,6 +21,8 @@ Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.c
 
 A run fails if an acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or WAL is not archived within 60 s or not contiguous. `two_primaries_s`, `roles_stale_s` and the observer columns are recorded, not judged: they show what was seen, and the raw samples are kept with each run.
 
+A run is `void` when the test environment itself failed (for example the test VM ran out of disk): its rows stay in the CSV, with the reason and the original result in `note`, and it is not used as the previous build when comparing.
+
 ## Drills
 
 | Drill | Fault |

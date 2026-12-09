@@ -5,7 +5,7 @@
 body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
 table{border-collapse:collapse;width:100%;margin:.5rem 0 2rem}th,td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid #e3e3e6}
 th{font-weight:600;font-size:13px;color:#555}small{font-weight:400;color:#666;font-size:14px}
-.pass{color:#1a7f37}.fail{color:#c62828;font-weight:600}.skipped{color:#888}.worse{background:#fff4e5;font-weight:600}
+.pass{color:#1a7f37}.fail{color:#c62828;font-weight:600}.skipped{color:#888}.void{color:#888;font-style:italic}.worse{background:#fff4e5;font-weight:600}
 @media(prefers-color-scheme:dark){body{background:#161618;color:#e8e8ea}th{color:#aaa}td,th{border-color:#333}.worse{background:#4a3410}}
 </style></head><body>
 <h1>Multigres HA scorecard</h1>
@@ -21,13 +21,13 @@ Raw data: <a href="scorecard.csv">scorecard.csv</a>.</p>
 <tr><td>upgrade</td><td>1</td><td class="pass">pass</td><td>2.6</td><td>0</td><td>169.0</td><td>2.6</td><td>0.0</td><td>4.0</td><td>7.0</td><td>yes</td><td>from a1830a6b; data-plane images unchanged</td></tr>
 <tr><td>rollback</td><td>1</td><td class="pass">pass</td><td>2.9</td><td>0</td><td>190.0</td><td>2.5</td><td>0.0</td><td>2.0</td><td>8.0</td><td>yes</td><td>from 3876831d; data-plane images unchanged</td></tr>
 </table></section>
-<section><h2><code>a1830a6b</code> <small>20261208T190004Z · 2 of 9 runs failed</small></h2>
+<section><h2><code>a1830a6b</code> <small>20261208T190004Z · void: the test environment failed during this run, see the notes</small></h2>
 <table><tr><th>Drill</th><th>Runs</th><th>Result</th><th>Write gap (s)</th><th>Acked writes lost</th><th>Time to Healthy (s)</th><th>WAL archived after switch (s)</th><th>Two primaries (s)</th><th>podRoles wrong (s)</th><th>Observer errors</th><th>Failover</th><th>Note</th></tr>
-<tr><td>primary-pod-delete</td><td>2</td><td class="pass">pass</td><td>5.2</td><td>0</td><td>43.0</td><td>4.6</td><td>0.0</td><td>3.0</td><td></td><td>yes</td><td></td></tr>
-<tr><td>primary-postgres-crash</td><td>2</td><td class="pass">pass</td><td>6.8</td><td>0</td><td>0.0</td><td>2.1</td><td>0.0</td><td class="worse">129.0</td><td></td><td>yes</td><td></td></tr>
-<tr><td>primary-sidecar-kill</td><td>2</td><td class="pass">pass</td><td class="worse">13.2</td><td>0</td><td class="worse">31.5</td><td>2.6</td><td>0.0</td><td class="worse">15.0</td><td></td><td>no, yes</td><td></td></tr>
-<tr><td>primary-node-kill</td><td>2</td><td class="fail">fail</td><td>24.8</td><td>0</td><td>180.0</td><td class="worse">6.7</td><td>0.0</td><td class="worse">126.5</td><td></td><td>yes</td><td>never Healthy again</td></tr>
-<tr><td>bootstrap</td><td>1</td><td class="fail">fail</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>cluster never Healthy</td></tr>
+<tr><td>primary-pod-delete</td><td>2</td><td class="void">void</td><td>5.2</td><td>0</td><td>43.0</td><td>4.6</td><td>0.0</td><td>3.0</td><td></td><td>yes</td><td>void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was pass</td></tr>
+<tr><td>primary-postgres-crash</td><td>2</td><td class="void">void</td><td>6.8</td><td>0</td><td>0.0</td><td>2.1</td><td>0.0</td><td class="worse">129.0</td><td></td><td>yes</td><td>void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was pass</td></tr>
+<tr><td>primary-sidecar-kill</td><td>2</td><td class="void">void</td><td class="worse">13.2</td><td>0</td><td class="worse">31.5</td><td>2.6</td><td>0.0</td><td class="worse">15.0</td><td></td><td>no, yes</td><td>void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was pass</td></tr>
+<tr><td>primary-node-kill</td><td>2</td><td class="void">void</td><td>24.8</td><td>0</td><td>180.0</td><td class="worse">6.7</td><td>0.0</td><td class="worse">126.5</td><td></td><td>yes</td><td>void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was fail (never Healthy again); void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was pass</td></tr>
+<tr><td>bootstrap</td><td>1</td><td class="void">void</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>void: the test VM&#x27;s disk was full and the host overloaded by another job during this run (writer throughput fell to about a seventh); a harness failure, not a Multigres one; was fail (cluster never Healthy)</td></tr>
 </table></section>
 <section><h2><code>b8a92c4f</code> <small>20261205T190004Z · all drills passed</small></h2>
 <table><tr><th>Drill</th><th>Runs</th><th>Result</th><th>Write gap (s)</th><th>Acked writes lost</th><th>Time to Healthy (s)</th><th>WAL archived after switch (s)</th><th>Two primaries (s)</th><th>podRoles wrong (s)</th><th>Observer errors</th><th>Failover</th><th>Note</th></tr>
