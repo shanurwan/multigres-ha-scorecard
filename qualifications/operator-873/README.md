@@ -27,7 +27,7 @@ The runbook #873 rewrites belongs to `MultigresDrainTimeout`: `rate(multigres_op
 - **A later isolated timeout does not fire.** `rate(...[5m]) > 0` holds for at most 5 minutes, less than `for: 10m`.
 - **Timeouts at least every 4 minutes for 20 minutes fire.**
 
-A variant that fires on a single timeout, tested the same way, needs both halves: the `result="timeout"` series created at 0 for each shard before any timeout, and `increase(multigres_operator_drain_operations_total{result="timeout"}[15m]) > 0` without the 10-minute `for`. Whether one timeout should page is the maintainers' call; the `DrainTimeout` event records it either way.
+A variant that fires on a single timeout, tested the same way: `increase(multigres_operator_drain_operations_total{result="timeout"}[15m]) > 0` without the 10-minute `for`, plus a term for a series that is new in the last 15 minutes ([`variant-drain-timeout-new-series.yaml`](../../alerts/variant-drain-timeout-new-series.yaml)). `increase` alone misses a shard's first timeout, and the first one after the operator pod is replaced, because each appears as a new series at 1. Creating the series at 0 per shard covers the first case but not the second: in this run the restarted operator counted the timeout about 17 s after its process started, before a default 30 s scrape would have seen a 0. Whether one timeout should page is the maintainers' call; the `DrainTimeout` event records it either way.
 
 ## Method
 

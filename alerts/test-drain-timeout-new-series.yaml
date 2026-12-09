@@ -1,0 +1,81 @@
+# increase(...[15m]) > 0 alone (MultigresDrainTimeoutSingle) against the same rule with a
+# new-series term (MultigresDrainTimeoutNewSeries). Series carry the operator pod label that
+# the ServiceMonitor adds, so a restarted operator writes to a new series.
+rule_files: [variant-drain-timeout.yaml, variant-drain-timeout-new-series.yaml]
+evaluation_interval: 30s
+tests:
+  - name: a shard first timeout (the series appears at 1 at 10m)
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "_x20 1x100"
+    alert_rule_test:
+      - {eval_time: 12m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}
+      - eval_time: 12m
+        alertname: MultigresDrainTimeoutNewSeries
+        exp_alerts: [{exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout, pod: op-a}}]
+      - {eval_time: 27m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+
+  - name: a later timeout (1 to 2 at 30m) fires in both
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "1x60 2x60"
+    alert_rule_test:
+      - {eval_time: 25m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+      - eval_time: 32m
+        alertname: MultigresDrainTimeoutSingle
+        exp_alerts: [{exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout, pod: op-a}}]
+      - eval_time: 32m
+        alertname: MultigresDrainTimeoutNewSeries
+        exp_alerts: [{exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout, pod: op-a}}]
+      - {eval_time: 50m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+
+  - name: the operator restarts and the new pod times out a drain at once (old series ends at 20m, new one at 21m)
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "1x40"
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-b"}
+        values: "_x42 1x60"
+    alert_rule_test:
+      - {eval_time: 23m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}
+      - eval_time: 23m
+        alertname: MultigresDrainTimeoutNewSeries
+        exp_alerts: [{exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout, pod: op-b}}]
+
+  - name: no new timeouts, quiet
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "3x120"
+    alert_rule_test:
+      - {eval_time: 40m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}
+      - {eval_time: 40m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+
+  - name: one failed scrape (stale at 19.5m) does not fire for an old timeout
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "3x38 stale 3x80"
+    alert_rule_test:
+      - {eval_time: 34m30s, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+      - {eval_time: 35m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+
+  - name: a 10 minute scrape gap does not fire for an old timeout
+    interval: 1m
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "3x20 _x10 3x40"
+    alert_rule_test:
+      - {eval_time: 42m, alertname: MultigresDrainTimeoutNewSeries, exp_alerts: []}
+
+  - name: the operator container restarts in the same pod and times out a drain (2, stale, then 1)
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout",pod="op-a"}
+        values: "2x40 stale 1x60"
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: MultigresDrainTimeoutNewSeries
+        exp_alerts: [{exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout, pod: op-a}}]

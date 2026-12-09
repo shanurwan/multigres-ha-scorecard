@@ -1,0 +1,16 @@
+# MultigresDrainTimeoutSingle (variant-drain-timeout.yaml) plus a term for a series that is
+# new in the last 15 minutes. The result="timeout" series does not exist until a shard has
+# its first timeout, and a restarted operator pod starts a new series (its pod and instance
+# labels change), so increase() alone sees no increase in either case.
+# last_over_time over the 15 minutes before that keeps a failed scrape or a short gap from
+# counting as new; the term can still fire if the series had no samples at all for 15 minutes.
+groups:
+  - name: scorecard-variants-new-series
+    rules:
+      - alert: MultigresDrainTimeoutNewSeries
+        expr: |
+          increase(multigres_operator_drain_operations_total{result="timeout"}[15m]) > 0
+          or (multigres_operator_drain_operations_total{result="timeout"}
+              unless last_over_time(multigres_operator_drain_operations_total{result="timeout"}[15m] offset 15m))
+        labels:
+          severity: warning
