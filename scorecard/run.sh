@@ -38,6 +38,18 @@ if [ "$(sysctl -n fs.inotify.max_user_instances)" -lt 512 ]; then
   echo "raise fs.inotify.max_user_instances to 512+ (and max_user_watches to 524288+) first" >&2; exit 1
 fi
 
+# A full disk or a busy machine fails drills that Multigres would pass. Such a run is void:
+# exit 75 and record nothing (nightly.sh then commits nothing).
+MIN_FREE_GB="${MIN_FREE_GB:-10}"   # before the run, on / and Docker's data directory
+RUN_FREE_GB="${RUN_FREE_GB:-2}"    # during it
+MAX_LOAD="${MAX_LOAD:-$(nproc)}"   # 1-min load average before the run
+if [ "$(free_gb)" -lt "$MIN_FREE_GB" ]; then
+  echo "SKIPPED: $(free_gb) GiB free on the test machine, below $MIN_FREE_GB" >&2; exit 75
+fi
+if awk -v l="$(cut -d' ' -f1 /proc/loadavg)" -v m="$MAX_LOAD" 'BEGIN {exit !(l >= m)}'; then
+  echo "SKIPPED: 1-min load $(cut -d' ' -f1 /proc/loadavg) on the test machine, at or above $MAX_LOAD" >&2; exit 75
+fi
+
 # --- which build ----------------------------------------------------------------
 # Candidate mode: CANDIDATE=<label>, CANDIDATE_INSTALL=<install.yaml whose operator defaults to
 # the candidate's images>, CANDIDATE_IMAGES=<those images, comma-separated>, CANDIDATE_COMMIT=
@@ -75,6 +87,25 @@ fi
   fi; } > "$out/build.txt"
 log "scoring build $build ($commit)"
 
+# Everything printed from here on is also kept in .run.log (outside results/: it has local
+# paths), so a "no space left on device" from any step is seen.
+: > "$root/.run.log"
+exec > >(tee -a "$root/.run.log") 2> >(tee -a "$root/.run.log" >&2)
+csv_rows="$(wc -l < "$csv" 2>/dev/null || echo 0)"
+# Void the run if the test environment failed: drop the rows it added and exit 75.
+env_check() {
+  local why=""
+  if grep -qi 'no space left on device' "$root/.run.log"; then why="no space left on device"
+  elif kubectl get events -A 2>/dev/null | grep -qi 'no space left on device'; then why="no space left on device (Kubernetes events)"
+  elif [ "$(free_gb)" -lt "$RUN_FREE_GB" ]; then why="$(free_gb) GiB free, below $RUN_FREE_GB"
+  fi
+  [ -n "$why" ] || return 0
+  log "VOID: the test environment failed ($why); no rows recorded for build $build"
+  echo "void=$why" >> "$out/build.txt"
+  if [ "$csv_rows" -gt 0 ]; then head -n "$csv_rows" "$csv" > "$csv.tmp" && mv "$csv.tmp" "$csv"; else rm -f "$csv"; fi
+  exit 75
+}
+
 cleanup() {
   # Background samplers of a drill that was cut short.
   kill $(jobs -p) 2>/dev/null || true
@@ -90,7 +121,7 @@ trap cleanup EXIT
 # Fresh Kind cluster with operator <install.yaml>, the test cluster, the observer and the writer.
 # <tag> names the backup directory, so a second cluster in one run gets its own.
 bring_up() { # install.yaml tag commit [wal-wrappers]
-  local install="$1" tag="$2" obs_commit="$3" wrappers="${4:-}" img p
+  local install="$1" tag="$2" obs_commit="$3" wrappers="${4:-}" img p sfx
   kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true
   # A fresh backup directory per run; the pods write it as uid 999.
   backup_dir="$root/.backups/$tag"; mkdir -p "$backup_dir"; chmod 0777 "$backup_dir"
@@ -114,12 +145,22 @@ bring_up() { # install.yaml tag commit [wal-wrappers]
   fi
   kubectl create namespace $ns >/dev/null
   kubectl -n $ns create secret generic multigres-admin-password --from-literal=password="$(openssl rand -hex 16)" >/dev/null
-  # Retry: the operator's webhook can refuse the first apply while it starts.
-  for _ in $(seq 1 30); do kubectl apply -f "$here/manifests/cluster.yaml" >/dev/null 2>&1 && break; sleep 10; done
+  # Retry: the operator's webhook can refuse the first apply while it starts. Each attempt's
+  # output is kept (the second cluster of a run gets its own file).
+  sfx="${tag#"$started"}"
+  for _ in $(seq 1 30); do kubectl apply -f "$here/manifests/cluster.yaml" >> "$out/cluster-apply$sfx.txt" 2>&1 && break; sleep 10; done
   if ! wait_ready 1500; then
     log "cluster never became Healthy; recording a failed bootstrap"
     kubectl -n $ns get pods -o wide > "$out/bootstrap-pods.txt" 2>&1 || true
     kubectl -n $ns get shard -o yaml > "$out/bootstrap-shard.yaml" 2>&1 || true
+    { echo "## kubectl get multigrescluster,shard,pods -A -o wide"; kubectl get multigrescluster,shard,pods -A -o wide 2>&1
+      echo "## kubectl get events -A --sort-by=.lastTimestamp | tail -200"; kubectl get events -A --sort-by=.lastTimestamp 2>&1 | tail -200
+      echo "## operator log, last 500 lines"; kubectl -n multigres-operator logs deploy/multigres-operator-controller-manager --tail=500 2>&1
+      echo "## kubectl get nodes -o wide"; kubectl get nodes -o wide 2>&1
+      echo "## kubectl describe nodes | grep -A5 Conditions"; kubectl describe nodes 2>&1 | grep -A5 Conditions
+      echo "## df -h"; df -h 2>&1
+    } > "$out/bootstrap$sfx-dump.txt" || true
+    env_check
     python3 "$root/analysis/score.py" bootstrap-failed "$out" "$csv"
     return 1
   fi
@@ -135,6 +176,7 @@ bring_up() { # install.yaml tag commit [wal-wrappers]
 
   if observer_up "$obs_commit" "${obs_commit:0:8}"; then echo "observer=yes" >> "$out/build.txt"; log "observer running (10 s cycle)"
   else echo "observer=no" >> "$out/build.txt"; log "observer could not be built or started; drills run without it"; fi
+  env_check
 
   kubectl apply -f "$here/manifests/writer.yaml" >/dev/null
   kubectl -n $ns wait pod/ackcheck --for=condition=Ready --timeout=5m >/dev/null
@@ -156,6 +198,7 @@ drill() { # name repeat
   [ "$name" = backup-restore ] && wf="${BACKUP_WRITE_FOR:-600}"
   d="$out/$name-$i"; mkdir -p "$d"
   run="${build}-${started}-${name}-${i}"   # unique: ackcheck keys rows by run
+  env_check
   if ! wait_ready 900; then log "$name-$i: cluster not ready, skipped"; echo "skipped=not-ready" > "$d/meta.txt"; return 0; fi
   read -r pz ppod pnode <<< "$(primary)"
   { echo "drill=$name"; echo "run=$run"; echo "primary_before=$pz"; echo "primary_pod=$ppod"; echo "primary_node=$pnode"; } > "$d/meta.txt"
@@ -221,7 +264,9 @@ drill() { # name repeat
   echo "t_writes_end=$(now)" >> "$d/meta.txt"
   kubectl -n $ns exec ackcheck -- /ackcheck verify -run "$run" -out "/tmp/$run" > "$d/verify.json" 2> "$d/verify.err" || log "$name-$i: verify failed"
 
-  wait_ready 900 || log "$name-$i: not Healthy 15 min after the writes ended"
+  # The verdict on "Healthy again": score.py reads this, not only the last shard sample.
+  if wait_ready 900; then printf 'healthy_after_end=yes\nt_healthy=%s\n' "$(now)" >> "$d/meta.txt"
+  else echo "healthy_after_end=no" >> "$d/meta.txt"; log "$name-$i: not Healthy 15 min after the writes ended"; fi
   sleep 5; kill $obs $prim $uids $crash 2>/dev/null || true
   if [ -n "$qualify" ]; then case "$name" in upgrade|rollback)
     # The operator that drove the change, and what Kubernetes recorded meanwhile.
@@ -259,6 +304,7 @@ drill() { # name repeat
   archive_scan | tr ' ' '\n' >> "$d/meta.txt"
   echo "t_end=$(now)" >> "$d/meta.txt"
   grep -q '^observer=yes' "$out/build.txt" && observer_history > "$d/observer.json" || true
+  env_check
   python3 "$root/analysis/score.py" drill "$d" "$csv" "$build" "$started"
   log "$name-$i: $(tail -1 "$csv")"
 }
@@ -352,6 +398,7 @@ lite_drill() {
     kubectl delete namespace $ns --wait=false >/dev/null 2>&1
   ) || true
   echo "t_end=$(now)" >> "$d/meta.txt"
+  env_check
   python3 "$root/analysis/score.py" drill "$d" "$csv" "$build" "$started" || true
   log "lite-delete-restore: $(tail -1 "$csv")"
 }
@@ -392,5 +439,6 @@ if [ -z "${SKIP_UPGRADE:-}" ] && [ -n "$prev_install" ]; then
   fi
 fi
 
+env_check
 [ -n "$qualify" ] || python3 "$root/analysis/page.py" "$csv" "$root/docs/index.html"
 log "done: build $build"

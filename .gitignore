@@ -3,5 +3,6 @@ tools/ackcheck/ackcheck
 __pycache__/
 .backups/
 .nightly.log
+.run.log
 .observer/
 results/candidates/

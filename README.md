@@ -19,9 +19,9 @@ Each run adds one row per drill to [`results/scorecard.csv`](results/scorecard.c
 | `time_to_healthy_s` | From the fault until the Shard is `Healthy` with every pooler Ready, for good |
 | `observer_errors`, `observer_first_s`, `observer_pre` | What the operator's own [observer](https://github.com/multigres/multigres-operator/tree/main/tools/observer) reported at its default 10 s cycle: new error or fatal findings during the drill, seconds until the first, and findings already present before the fault |
 
-A run fails if an acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or WAL is not archived within 60 s or not contiguous. `two_primaries_s`, `roles_stale_s` and the observer columns are recorded, not judged: they show what was seen, and the raw samples are kept with each run.
+A run fails if an acknowledged insert is lost, the shard never becomes Healthy again, no primary answers afterwards, or WAL is not archived within 60 s or not contiguous. "Never Healthy again" means the harness's own check (Shard `Healthy`, every pooler Ready, a primary answering) still failed 15 minutes after the writes ended; `time_to_healthy_s` counts the samples up to that check, not a sample taken after it. `two_primaries_s`, `roles_stale_s` and the observer columns are recorded, not judged: they show what was seen, and the raw samples are kept with each run.
 
-A run is `void` when the test environment itself failed (for example the test VM ran out of disk): its rows stay in the CSV, with the reason and the original result in `note`, and it is not used as the previous build when comparing.
+A run is `void` when the test environment itself failed, not Multigres: its rows stay in the CSV, with the reason and the original result in `note`, and it is not used as the previous build when comparing. A row is void when the writer acknowledged under 30% of the 100 inserts/s it sends, leaving out its longest outage (the test machine was starved); a row with lost or unexpected writes stays a failure. A night is not scored at all, and nothing is committed, when the test machine has under 10 GiB free or a high load before the run, or when any step reports "no space left on device" or the free disk falls under 2 GiB during it; the next night tries again if the build is still the newest.
 
 ## Drills
 

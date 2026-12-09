@@ -7,6 +7,11 @@ now() { date -u +%s.%N | cut -c1-14; }
 stamp() { date -u +%FT%T.%3NZ; }
 log() { echo "$(stamp) $*" | tee -a "$out/timeline.txt" >&2; }
 
+# Whole GiB free on / and on Docker's data directory (Kind's nodes and images), the lower.
+free_gb() {
+  df -Pk / "$(docker info -f '{{.DockerRootDir}}' 2>/dev/null || echo /)" | awk 'NR > 1 && (m == "" || $4 < m) {m = $4} END {print int(m / 1048576)}'
+}
+
 shard_phase() {
   kubectl -n $ns get shard -o jsonpath='{.items[0].status.phase}' 2>/dev/null || echo "?"
 }
@@ -96,10 +101,11 @@ observer_up() { # commit build
   if ! docker image inspect "$img" >/dev/null 2>&1 || [ ! -d "$cache" ]; then
     src="$(mktemp -d)"
     # Without BuildKit $BUILDPLATFORM is empty, so build for this machine's platform.
+    # --force-rm: a failed build must not leave its intermediate container (and its disk) behind.
     ( cd "$src" && git init -q && git fetch -q --depth 1 https://github.com/multigres/multigres-operator "$1" \
         && git checkout -q FETCH_HEAD \
         && sed -i 's/--platform=$BUILDPLATFORM //' tools/observer/Dockerfile \
-        && docker build -q --build-arg TARGETOS=linux --build-arg TARGETARCH=amd64 -t "$img" -f tools/observer/Dockerfile . >/dev/null ) \
+        && docker build -q --force-rm --build-arg TARGETOS=linux --build-arg TARGETARCH=amd64 -t "$img" -f tools/observer/Dockerfile . >/dev/null ) \
       || { rm -rf "$src"; return 1; }
     mkdir -p "$cache" && cp -r "$src/tools/observer/deploy/base/." "$cache/"
     rm -rf "$src"

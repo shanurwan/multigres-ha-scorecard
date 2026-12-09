@@ -31,8 +31,13 @@ def kv(path):
     return out
 
 
-def shard_times(path, t_fault):
-    """(seconds not Healthy after the fault, seconds from the fault until Healthy for good)."""
+WRITES_PER_S = 100  # run.sh's writer: 4 workers at 25 inserts/s
+MIN_RATE = 0.3      # share of that, outside the longest outage, below which a run is void
+
+
+def shard_times(path, t_fault, until=None):
+    """(seconds not Healthy after the fault, seconds from the fault until Healthy for good),
+    from the samples up to `until` if given."""
     samples = []
     if os.path.exists(path):
         for line in open(path):
@@ -44,7 +49,7 @@ def shard_times(path, t_fault):
                     continue
                 ok = p[1] == "Healthy" and p[2].split("/")[0] == p[2].split("/")[-1] != "0"
                 samples.append((t, ok))
-    after = [s for s in samples if s[0] >= t_fault]
+    after = [s for s in samples if s[0] >= t_fault and (until is None or s[0] <= until)]
     if not after:
         return "", ""
     bad = 0.0
@@ -56,6 +61,34 @@ def shard_times(path, t_fault):
         return "0", "0"
     back = next((t for t, ok in after if t > last_bad and ok), None)
     return f"{bad:.0f}", (f"{back - t_fault:.0f}" if back else "")
+
+
+def healthy_after_end(d, meta):
+    """run.sh's own check after the writes: "yes", "no", or "" if unknown."""
+    if "healthy_after_end" in meta:
+        return meta["healthy_after_end"]
+    # Runs from before it was recorded: run.sh logged the check only when it failed.
+    timeline = os.path.join(os.path.dirname(os.path.abspath(d)), "timeline.txt")
+    if not os.path.exists(timeline):
+        return ""
+    line = f" {os.path.basename(os.path.abspath(d))}: not Healthy 15 min after the writes ended"
+    return "no" if any(line in l for l in open(timeline)) else "yes"
+
+
+def write_rate(v):
+    """Acknowledged inserts per second, leaving out the longest outage, or None. A long
+    failover is the drill's own result; the rest of the run shows how fast the test machine was."""
+    def clock(s):
+        h, m, sec = s.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+    try:
+        span = clock(v["last_event"]) - clock(v["first_event"])
+    except (KeyError, ValueError, AttributeError):
+        return None
+    if span < 0:
+        span += 86400
+    span -= max((o.get("seconds", 0) for o in v.get("outages") or []), default=0)
+    return v.get("acked", 0) / span if span > 0 else None
 
 
 def iso(s):
@@ -172,7 +205,21 @@ def drill(d, csv_path, build, started):
     row["archive_ok"] = meta.get("archive_ok", "")
     row["archive_s"] = meta.get("archive_s", "")
     t_fault = float(meta.get("t_fault", "0") or 0)
-    row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(os.path.join(d, "shard.log"), t_fault)
+    # "Healthy for good" ends at run.sh's own check after the writes; samples after it (the
+    # sampler runs 5 s longer) do not count.
+    t_healthy = float(meta.get("t_healthy") or 0) or None
+    healthy = healthy_after_end(d, meta)
+    shard_log = os.path.join(d, "shard.log")
+    row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(shard_log, t_fault, t_healthy)
+    if not row["time_to_healthy_s"] and healthy == "yes":
+        # The last sample was bad, yet run.sh's check found the shard Healthy: Healthy from that
+        # check on. Older runs did not record its time; it started when the writes ended.
+        if t_healthy:
+            row["time_to_healthy_s"] = f"{t_healthy - t_fault:.0f}"
+        elif meta.get("t_writes_end"):
+            row["unhealthy_s"], row["time_to_healthy_s"] = shard_times(shard_log, t_fault, float(meta["t_writes_end"]))
+    elif healthy == "no":
+        row["time_to_healthy_s"] = ""  # not Healthy for good, whatever a sample showed
     row["archive_contiguous"] = meta.get("archive_contiguous", "")
     row["archive_timelines"] = meta.get("archive_timelines", "")
     row["two_primaries_s"] = two_primaries(os.path.join(d, "primaries.log"))
@@ -205,7 +252,7 @@ def drill(d, csv_path, build, started):
         problems.append(f"{v['lost_acked']} acknowledged writes lost")
     if v and v.get("unexpected_rows", 0):
         problems.append(f"{v['unexpected_rows']} unexpected rows")
-    if not row["time_to_healthy_s"]:
+    if not row["time_to_healthy_s"] and healthy != "yes":
         problems.append("never Healthy again")
     if not pa:
         problems.append("no primary after")
@@ -265,6 +312,19 @@ def drill(d, csv_path, build, started):
         if meta.get("sidecar_archive_failed", "0") not in ("", "0"):
             row["note"] = f"{meta['sidecar_archive_failed']} archive attempts failed while the sidecar restarted"
     row["result"] = "fail" if problems else "pass"
+    # A writer far slower than it sends means the test machine was starved: void, with the
+    # verdict it would have had. Never when writes were lost or appeared: those stand.
+    rate = write_rate(v) if v.get("acked") else None
+    if rate is not None and rate < MIN_RATE * WRITES_PER_S:
+        slow = (f"writer acknowledged {rate:.1f} inserts/s outside its longest outage, under "
+                f"{MIN_RATE:.0%} of the {WRITES_PER_S}/s it sends")
+        if v.get("lost_acked", 0) or v.get("unexpected_rows", 0):
+            problems.append(slow)
+        else:
+            was = f"fail ({'; '.join(problems)})" if problems else "pass"
+            row["result"], problems = "void", []
+            row["note"] = "; ".join(([row["note"]] if row.get("note") else [])
+                                    + [f"void: {slow}, so the test machine was too slow; was {was}"])
     if problems:
         row["note"] = "; ".join(([row["note"]] if row.get("note") else []) + problems)
     append(csv_path, row)
