@@ -5,7 +5,8 @@
 #   alerts/run.sh <full commit>   # any commit, such as a PR head
 #
 # Fetches config/monitoring/prometheus-rules.yaml (a PrometheusRule), unwraps its groups,
-# checks them, and runs every alerts/test-*.yaml against them. Needs curl and docker.
+# checks them, and runs every alerts/test-*.yaml against them (a test file can require a rule
+# by its first line; see below). Needs curl and docker.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 ref="${1:-main}"
@@ -20,6 +21,13 @@ echo "multigres-operator $ref, $prom"
 promtool check rules rules.yaml
 rc=0
 for t in "$work"/test-*.yaml; do
+  # A test file whose first line is "# requires: <text>" tests a rule that not every commit
+  # has (such as a rule a PR rewrites): it runs only if the rules contain <text>.
+  req="$(sed -n "1s/^# requires: //p" "$t")"
+  if [ -n "$req" ] && ! grep -qF -- "$req" "$work/rules.yaml"; then
+    echo "SKIPPED: $(basename "$t") (the rules at $ref have no: $req)"
+    continue
+  fi
   promtool test rules "$(basename "$t")" || rc=1
 done
 exit "$rc"

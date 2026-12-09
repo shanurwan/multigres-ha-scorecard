@@ -1,0 +1,25 @@
+# A variant of MultigresDrainTimeout that fires on a single timeout (MultigresDrainTimeoutSingle
+# in variant-drain-timeout.yaml): the result="timeout" series created at 0 for each shard,
+# and increase() over 15 minutes with no "for". It does not depend on the operator's rules,
+# so it runs at every commit.
+rule_files: [variant-drain-timeout.yaml]
+evaluation_interval: 30s
+tests:
+  - name: variant - a single timeout fires when the series starts at 0
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "0x20 1x100"
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: MultigresDrainTimeoutSingle
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, shard: s1, result: timeout}
+      - {eval_time: 40m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}
+  - name: variant - without the series at 0, the first timeout is still missed
+    interval: 30s
+    input_series:
+      - series: multigres_operator_drain_operations_total{cluster="demo",shard="s1",result="timeout"}
+        values: "_x20 1x100"
+    alert_rule_test:
+      - {eval_time: 12m, alertname: MultigresDrainTimeoutSingle, exp_alerts: []}

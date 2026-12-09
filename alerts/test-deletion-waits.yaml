@@ -1,0 +1,113 @@
+# requires: alert: MultigresDrainStuck
+#
+# MultigresDrainStuck:     time() - multigres_operator_deletion_wait_start_timestamp_seconds{kind="Pod"} > 900, for 1m
+# MultigresDeletionBlocked: the same with {kind!="Pod"}, for 1m
+# (multigres-operator#873; this file runs only against rules that have them.)
+#
+# The gauge holds the unix time a wait started: a pool-pod drain (kind="Pod", parent = the
+# Shard) or a child the parent is waiting on to report ReadyForDeletion (kind = Cell,
+# TableGroup or Shard). The operator deletes the series when the wait ends, so Prometheus
+# writes a stale marker on its next scrape; `stale` below stands for that. Labels as the
+# operator exports them: cluster, namespace, parent, kind, name. promtool time starts at 0,
+# so a value of 1 is a wait that started 1 s into the test.
+rule_files: [rules.yaml]
+evaluation_interval: 30s
+tests:
+  - name: a drain 899 s old is not pending; past 900 s it is pending, and firing 1 minute later
+    interval: 30s
+    input_series:
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo-s1",kind="Pod",name="demo-s1-pool-z1-0"}
+        values: "1x60"
+    promql_expr_test:
+      # 15m = 900 s: the wait is 899 s old.
+      - expr: time() - multigres_operator_deletion_wait_start_timestamp_seconds{kind="Pod"} > 900
+        eval_time: 15m
+        exp_samples: []
+      - expr: time() - multigres_operator_deletion_wait_start_timestamp_seconds{kind="Pod"} > 900
+        eval_time: 15m30s
+        exp_samples:
+          - labels: '{cluster="demo",namespace="db",parent="demo-s1",kind="Pod",name="demo-s1-pool-z1-0"}'
+            value: 929
+    alert_rule_test:
+      - {eval_time: 15m, alertname: MultigresDrainStuck, exp_alerts: []}
+      # Pending from 15m30s; not firing yet at 16m.
+      - {eval_time: 16m, alertname: MultigresDrainStuck, exp_alerts: []}
+      - eval_time: 16m30s
+        alertname: MultigresDrainStuck
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, namespace: db, parent: demo-s1, kind: Pod, name: demo-s1-pool-z1-0}
+            exp_annotations:
+              summary: "Pod demo-s1-pool-z1-0 has been draining for more than 15 minutes"
+              description: "Pod demo-s1-pool-z1-0 of shard demo-s1 in namespace db has been draining for 16m 29s. The operator forces a drain to end after 5 minutes, so the drain state machine is not running for this Shard."
+              runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDrainStuck.md"
+      # A Pod wait never raises MultigresDeletionBlocked.
+      - {eval_time: 25m, alertname: MultigresDeletionBlocked, exp_alerts: []}
+
+  - name: a stuck drain resolves when its series is deleted
+    interval: 30s
+    input_series:
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo-s1",kind="Pod",name="demo-s1-pool-z1-0"}
+        values: "1x40 stale"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: MultigresDrainStuck
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, namespace: db, parent: demo-s1, kind: Pod, name: demo-s1-pool-z1-0}
+            exp_annotations: &pod19m59s
+              summary: "Pod demo-s1-pool-z1-0 has been draining for more than 15 minutes"
+              description: "Pod demo-s1-pool-z1-0 of shard demo-s1 in namespace db has been draining for 19m 59s. The operator forces a drain to end after 5 minutes, so the drain state machine is not running for this Shard."
+              runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDrainStuck.md"
+      # The stale marker lands at 20m30s.
+      - {eval_time: 20m30s, alertname: MultigresDrainStuck, exp_alerts: []}
+      - {eval_time: 30m, alertname: MultigresDrainStuck, exp_alerts: []}
+
+  - name: a drain that ends at 14 minutes never fires
+    interval: 30s
+    input_series:
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo-s1",kind="Pod",name="demo-s1-pool-z1-0"}
+        values: "1x28 stale"
+    alert_rule_test:
+      - {eval_time: 16m30s, alertname: MultigresDrainStuck, exp_alerts: []}
+      - {eval_time: 20m, alertname: MultigresDrainStuck, exp_alerts: []}
+
+  - name: a blocked Cell deletion fires MultigresDeletionBlocked, not MultigresDrainStuck
+    interval: 30s
+    input_series:
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo",kind="Cell",name="demo-z3"}
+        values: "1x60 stale"
+    alert_rule_test:
+      - {eval_time: 15m, alertname: MultigresDeletionBlocked, exp_alerts: []}
+      - {eval_time: 16m, alertname: MultigresDeletionBlocked, exp_alerts: []}
+      - eval_time: 16m30s
+        alertname: MultigresDeletionBlocked
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, namespace: db, parent: demo, kind: Cell, name: demo-z3}
+            exp_annotations:
+              summary: "Cell demo-z3 has been pending deletion for more than 15 minutes"
+              description: "Cell demo-z3 in namespace db has been marked for deletion by demo for 16m 29s without reporting ReadyForDeletion. The parent has set DeletionBlocked=True."
+              runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDeletionBlocked.md"
+      - {eval_time: 25m, alertname: MultigresDrainStuck, exp_alerts: []}
+      # Deleted (stale) at 30m30s.
+      - {eval_time: 30m30s, alertname: MultigresDeletionBlocked, exp_alerts: []}
+
+  - name: Pod and non-Pod waits in the same shard split between the two alerts
+    interval: 30s
+    input_series:
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo-tg",kind="Shard",name="demo-s1"}
+        values: "1x60"
+      - series: multigres_operator_deletion_wait_start_timestamp_seconds{cluster="demo",namespace="db",parent="demo-s1",kind="Pod",name="demo-s1-pool-z1-0"}
+        values: "1x60"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: MultigresDrainStuck
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, namespace: db, parent: demo-s1, kind: Pod, name: demo-s1-pool-z1-0}
+            exp_annotations: *pod19m59s
+      - eval_time: 20m
+        alertname: MultigresDeletionBlocked
+        exp_alerts:
+          - exp_labels: {severity: warning, cluster: demo, namespace: db, parent: demo-tg, kind: Shard, name: demo-s1}
+            exp_annotations:
+              summary: "Shard demo-s1 has been pending deletion for more than 15 minutes"
+              description: "Shard demo-s1 in namespace db has been marked for deletion by demo-tg for 19m 59s without reporting ReadyForDeletion. The parent has set DeletionBlocked=True."
+              runbook_url: "https://github.com/multigres/multigres-operator/blob/main/docs/monitoring/runbooks/MultigresDeletionBlocked.md"
