@@ -1,0 +1,42 @@
+{
+  "run": "3876831d-20261209T190003Z-upgrade-1",
+  "attempts": 46865,
+  "acked": 46854,
+  "failed": 0,
+  "ambiguous": 11,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 7,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:36:21.014",
+  "last_event": "19:44:20.968",
+  "outages": [
+    {
+      "from": "19:37:29.649",
+      "to": "19:37:30.783",
+      "seconds": 1.133878,
+      "errors_in_window": 3,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "19:38:58.521",
+      "to": "19:39:01.161",
+      "seconds": 2.639399,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "timeout: context deadline exceeded": 7,
+    "unexpected EOF": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1522,
+    "p50": 4,
+    "p95": 23,
+    "p99": 52
+  }
+}

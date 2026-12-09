@@ -12,6 +12,15 @@ th{font-weight:600;font-size:13px;color:#555}small{font-weight:400;color:#666;fo
 <p>Failure drills against each Multigres operator <code>current</code> build on a three-zone Kind cluster.
 Write gap is the longest stretch with no acknowledged insert. Highlighted cells are worse than the previous build.
 Raw data: <a href="scorecard.csv">scorecard.csv</a>.</p>
+<section><h2><code>3876831d</code> <small>20261209T190003Z · all drills passed</small></h2>
+<table><tr><th>Drill</th><th>Runs</th><th>Result</th><th>Write gap (s)</th><th>Acked writes lost</th><th>Time to Healthy (s)</th><th>WAL archived after switch (s)</th><th>Two primaries (s)</th><th>podRoles wrong (s)</th><th>Observer errors</th><th>Failover</th><th>Note</th></tr>
+<tr><td>primary-pod-delete</td><td>2</td><td class="pass">pass</td><td>2.4</td><td>0</td><td>35.0</td><td>1.5</td><td>0.0</td><td>2.0</td><td>5.0</td><td>yes</td><td></td></tr>
+<tr><td>primary-postgres-crash</td><td>2</td><td class="pass">pass</td><td>2.8</td><td>0</td><td>0.0</td><td>2.2</td><td>0.0</td><td>69.5</td><td>21.5</td><td>yes</td><td></td></tr>
+<tr><td>primary-sidecar-kill</td><td>2</td><td class="pass">pass</td><td>2.8</td><td>0</td><td>14.5</td><td>1.1</td><td>0.0</td><td>5.0</td><td>13.0</td><td>yes</td><td></td></tr>
+<tr><td>primary-node-kill</td><td>2</td><td class="pass">pass</td><td>23.3</td><td>0</td><td>124.5</td><td>1.6</td><td>0.0</td><td>93.0</td><td>27.5</td><td>yes</td><td></td></tr>
+<tr><td>upgrade</td><td>1</td><td class="pass">pass</td><td>2.6</td><td>0</td><td>169.0</td><td>2.6</td><td>0.0</td><td>4.0</td><td>7.0</td><td>yes</td><td>from a1830a6b; data-plane images unchanged</td></tr>
+<tr><td>rollback</td><td>1</td><td class="pass">pass</td><td>2.9</td><td>0</td><td>190.0</td><td>2.5</td><td>0.0</td><td>2.0</td><td>8.0</td><td>yes</td><td>from 3876831d; data-plane images unchanged</td></tr>
+</table></section>
 <section><h2><code>a1830a6b</code> <small>20261208T190004Z · 2 of 9 runs failed</small></h2>
 <table><tr><th>Drill</th><th>Runs</th><th>Result</th><th>Write gap (s)</th><th>Acked writes lost</th><th>Time to Healthy (s)</th><th>WAL archived after switch (s)</th><th>Two primaries (s)</th><th>podRoles wrong (s)</th><th>Observer errors</th><th>Failover</th><th>Note</th></tr>
 <tr><td>primary-pod-delete</td><td>2</td><td class="pass">pass</td><td>5.2</td><td>0</td><td>43.0</td><td>4.6</td><td>0.0</td><td>3.0</td><td></td><td>yes</td><td></td></tr>
