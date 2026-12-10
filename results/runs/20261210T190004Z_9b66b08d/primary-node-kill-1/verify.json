@@ -1,0 +1,38 @@
+{
+  "run": "9b66b08d-20261210T190004Z-primary-node-kill-1",
+  "attempts": 11785,
+  "acked": 11682,
+  "failed": 103,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:24:16.212",
+  "last_event": "19:26:46.154",
+  "outages": [
+    {
+      "from": "19:24:36.155",
+      "to": "19:25:04.928",
+      "seconds": 28.77301,
+      "errors_in_window": 98,
+      "first_error": "08006 connection to server lost"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "57P03 no writable primary is currently available": 39,
+    "connection refused": 1,
+    "context deadline exceeded": 55,
+    "i/o timeout": 4
+  },
+  "ok_latency_ms": {
+    "p100": 1828,
+    "p50": 4,
+    "p95": 23,
+    "p99": 40
+  }
+}

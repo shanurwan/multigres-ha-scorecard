@@ -1,0 +1,39 @@
+2026-12-10T19:00:06.258Z scoring build 9b66b08d (9b66b08d638a12a8fb17298b8af0bd0ff4719f8e)
+2026-12-10T19:02:05.628Z operator ready: ghcr.io/multigres/multigres-operator:9b66b08d638a12a8fb17298b8af0bd0ff4719f8e@sha256:1cbe1897e9b5cc30ea3941095f71c5e5fca452ee171b233634376b570124e1b4
+2026-12-10T19:04:03.733Z cluster Healthy, primary: z2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 scorecard-worker2
+2026-12-10T19:07:28.608Z observer running (10 s cycle)
+2026-12-10T19:07:38.776Z primary-pod-delete-1: writer started, primary z2 (demo-postgres-default-0-inf-pool-default-az2-7166e172-0 on scorecard-worker2)
+2026-12-10T19:07:58.873Z primary-pod-delete-1: fault done
+2026-12-10T19:10:23.328Z primary-pod-delete-1: 20261210,9b66b08d,20261210T190004Z,primary-pod-delete,1,pass,z2,z1,yes,2.7,14652,0,4,33,33,yes,1.2,yes,3,0,2,,,,,,7,7,3,
+2026-12-10T19:10:24.618Z primary-pod-delete-2: writer started, primary z1 (demo-postgres-default-0-inf-pool-default-az1-4b646709-0 on scorecard-worker)
+2026-12-10T19:10:44.708Z primary-pod-delete-2: fault done
+2026-12-10T19:13:11.380Z primary-pod-delete-2: 20261210,9b66b08d,20261210T190004Z,primary-pod-delete,2,pass,z1,z3,yes,2.8,14682,0,4,36,36,yes,2.3,yes,4,0,3,,,,,,1,9,10,
+2026-12-10T19:13:13.441Z primary-postgres-crash-1: writer started, primary z3 (demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 on scorecard-worker3)
+2026-12-10T19:13:33.634Z primary-postgres-crash-1: fault done
+2026-12-10T19:15:55.677Z primary-postgres-crash-1: 20261210,9b66b08d,20261210T190004Z,primary-postgres-crash,1,pass,z3,z1,yes,4.4,14326,0,0,0,0,yes,3.5,yes,5,0,134,,,,,,17,1,12,
+2026-12-10T19:15:56.982Z primary-postgres-crash-2: writer started, primary z1 (demo-postgres-default-0-inf-pool-default-az1-4b646709-0 on scorecard-worker)
+2026-12-10T19:16:17.115Z primary-postgres-crash-2: fault done
+2026-12-10T19:18:41.921Z primary-postgres-crash-2: 20261210,9b66b08d,20261210T190004Z,primary-postgres-crash,2,pass,z1,z2,yes,2.8,14468,0,0,0,0,yes,2.0,yes,6,0,137,,,,,,25,8,22,
+2026-12-10T19:18:43.604Z primary-sidecar-kill-1: writer started, primary z2 (demo-postgres-default-0-inf-pool-default-az2-7166e172-0 on scorecard-worker2)
+2026-12-10T19:19:03.935Z primary-sidecar-kill-1: fault done
+2026-12-10T19:21:27.212Z primary-sidecar-kill-1: 20261210,9b66b08d,20261210T190004Z,primary-sidecar-kill,1,pass,z2,z1,yes,3.2,14334,0,0,8,9,yes,0.8,yes,7,0,6,,,,,,16,1,47,
+2026-12-10T19:21:28.592Z primary-sidecar-kill-2: writer started, primary z1 (demo-postgres-default-0-inf-pool-default-az1-4b646709-0 on scorecard-worker)
+2026-12-10T19:21:48.818Z primary-sidecar-kill-2: fault done
+2026-12-10T19:24:14.277Z primary-sidecar-kill-2: 20261210,9b66b08d,20261210T190004Z,primary-sidecar-kill,2,pass,z1,z3,yes,2.2,14718,0,0,9,10,yes,0.9,yes,8,0,5,,,,,,7,7,49,
+2026-12-10T19:24:16.155Z primary-node-kill-1: writer started, primary z3 (demo-postgres-default-0-inf-pool-default-az3-97695bdb-0 on scorecard-worker3)
+2026-12-10T19:26:06.675Z primary-node-kill-1: fault done
+2026-12-10T19:26:57.768Z primary-node-kill-1: 20261210,9b66b08d,20261210T190004Z,primary-node-kill,1,pass,z3,z1,yes,28.8,11682,0,0,24,118,yes,0.8,yes,9,0,109,,,,,,49,77,56,
+2026-12-10T19:26:59.208Z primary-node-kill-2: writer started, primary z1 (demo-postgres-default-0-inf-pool-default-az1-4b646709-0 on scorecard-worker)
+2026-12-10T19:28:49.811Z primary-node-kill-2: fault done
+2026-12-10T19:29:45.341Z primary-node-kill-2: 20261210,9b66b08d,20261210T190004Z,primary-node-kill,2,pass,z1,z3,yes,28.5,11947,0,4,71,121,yes,3.6,yes,10,0,84,,,,,,38,68,89,
+2026-12-10T19:29:45.362Z upgrade drill: 3876831d -> 9b66b08d -> 3876831d
+2026-12-10T19:31:00.299Z operator ready: ghcr.io/multigres/multigres-operator:3876831d10d22ece6a4f8f274b947c33b607c996@sha256:e1ef2b2dcd95a6bed33277e275bd3ecdf14fc72ea1eccaaca7d8430bbb4cb058
+2026-12-10T19:33:02.062Z cluster Healthy, primary: z2 demo-postgres-default-0-inf-pool-default-az2-7166e172-0 scorecard-worker2
+2026-12-10T19:33:09.188Z observer running (10 s cycle)
+2026-12-10T19:33:17.264Z upgrade-1: writer started, primary z2 (demo-postgres-default-0-inf-pool-default-az2-7166e172-0 on scorecard-worker2)
+2026-12-10T19:34:29.920Z upgrade-1: fault done
+2026-12-10T19:41:28.248Z upgrade-1: 20261210,9b66b08d,20261210T190004Z,upgrade,1,pass,z2,z1,yes,5.5,45046,0,16,172,209,yes,1.0,yes,3,0,3,,,,,,10,5,0,from 3876831d; data-plane images unchanged
+2026-12-10T19:41:29.521Z rollback-1: writer started, primary z1 (demo-postgres-default-0-inf-pool-default-az1-4b646709-0 on scorecard-worker)
+2026-12-10T19:42:42.986Z rollback-1: fault done
+2026-12-10T19:49:40.941Z rollback-1: 20261210,9b66b08d,20261210T190004Z,rollback,1,pass,z1,z3,yes,2.5,47559,0,8,146,185,yes,0.8,yes,4,0,2,,,,,,5,13,0,from 9b66b08d; data-plane images unchanged
+2026-12-10T19:49:41.268Z done: build 9b66b08d

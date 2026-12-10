@@ -1,0 +1,36 @@
+{
+  "run": "9b66b08d-20261210T190004Z-primary-postgres-crash-1",
+  "attempts": 14650,
+  "acked": 14326,
+  "failed": 324,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:13:13.500",
+  "last_event": "19:15:43.448",
+  "outages": [
+    {
+      "from": "19:13:33.568",
+      "to": "19:13:37.961",
+      "seconds": 4.392932,
+      "errors_in_window": 324,
+      "first_error": "08006 connection to server lost"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 4,
+    "28P01 password authentication failed for user \"postgres\"": 5,
+    "57P03 no writable primary is currently available": 315
+  },
+  "ok_latency_ms": {
+    "p100": 725,
+    "p50": 5,
+    "p95": 37,
+    "p99": 63
+  }
+}
