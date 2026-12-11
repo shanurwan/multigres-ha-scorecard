@@ -1,0 +1,24 @@
+{
+  "run": "749c6d50-20261211T190004Z-upgrade-1",
+  "attempts": 47504,
+  "acked": 47504,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:32:18.710",
+  "last_event": "19:40:18.637",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 973,
+    "p50": 5,
+    "p95": 35,
+    "p99": 50
+  }
+}

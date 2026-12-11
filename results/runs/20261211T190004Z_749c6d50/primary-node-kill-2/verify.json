@@ -1,0 +1,37 @@
+{
+  "run": "749c6d50-20261211T190004Z-primary-node-kill-2",
+  "attempts": 13488,
+  "acked": 13453,
+  "failed": 34,
+  "ambiguous": 1,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 1,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "19:26:05.133",
+  "last_event": "19:28:35.072",
+  "outages": [
+    {
+      "from": "19:26:25.111",
+      "to": "19:26:40.339",
+      "seconds": 15.227887,
+      "errors_in_window": 34,
+      "first_error": "unexpected EOF"
+    }
+  ],
+  "error_kinds": {
+    "08006 connection to server lost": 3,
+    "connection refused": 2,
+    "context deadline exceeded": 29,
+    "unexpected EOF": 1
+  },
+  "ok_latency_ms": {
+    "p100": 1176,
+    "p50": 4,
+    "p95": 15,
+    "p99": 33
+  }
+}

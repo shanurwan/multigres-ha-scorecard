@@ -1,0 +1,1 @@
+ghcr.io/multigres/multigres-operator@sha256:39eae62c69c5c059a6428e987081c5ebd4d80fe4b9bb03e762f2bc7cc8618a4f

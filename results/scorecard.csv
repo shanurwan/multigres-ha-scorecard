@@ -50,3 +50,13 @@ date,build,started,drill,repeat,result,primary_before,primary_after,failover,wri
 20261210,9b66b08d,20261210T190004Z,primary-node-kill,2,pass,z1,z3,yes,28.5,11947,0,4,71,121,yes,3.6,yes,10,0,84,,,,,,38,68,89,
 20261210,9b66b08d,20261210T190004Z,upgrade,1,pass,z2,z1,yes,5.5,45046,0,16,172,209,yes,1.0,yes,3,0,3,,,,,,10,5,0,from 3876831d; data-plane images unchanged
 20261210,9b66b08d,20261210T190004Z,rollback,1,pass,z1,z3,yes,2.5,47559,0,8,146,185,yes,0.8,yes,4,0,2,,,,,,5,13,0,from 9b66b08d; data-plane images unchanged
+20261211,749c6d50,20261211T190004Z,primary-pod-delete,1,pass,z1,z3,yes,3.2,14617,0,4,35,38,yes,1.1,yes,3,0,3,,,,,,1,5,2,
+20261211,749c6d50,20261211T190004Z,primary-pod-delete,2,pass,z3,z2,yes,2.2,14749,0,4,31,32,yes,3.7,yes,4,0,3,,,,,,11,8,3,
+20261211,749c6d50,20261211T190004Z,primary-postgres-crash,1,pass,z2,z3,yes,2.5,14720,0,0,0,0,yes,2.4,yes,5,0,138,,,,,,17,9,15,
+20261211,749c6d50,20261211T190004Z,primary-postgres-crash,2,pass,z3,z1,yes,2.3,14712,0,0,0,0,yes,0.8,yes,6,0,137,,,,,,14,0,30,
+20261211,749c6d50,20261211T190004Z,primary-sidecar-kill,1,pass,z1,z3,yes,3.8,14540,0,0,10,11,yes,0.8,yes,7,0,2,,,,,,12,7,37,
+20261211,749c6d50,20261211T190004Z,primary-sidecar-kill,2,pass,z3,z2,yes,2.9,14683,0,0,12,13,yes,1.1,yes,8,0,11,,,,,,12,9,37,
+20261211,749c6d50,20261211T190004Z,primary-node-kill,1,pass,z2,z3,yes,28.2,12009,0,1,21,115,yes,1.1,yes,9,0,112,,,,,,47,84,50,
+20261211,749c6d50,20261211T190004Z,primary-node-kill,2,pass,z3,z1,yes,15.2,13453,0,1,66,120,yes,0.8,yes,10,0,93,,,,,,36,69,84,
+20261211,749c6d50,20261211T190004Z,upgrade,1,pass,z2,z2,no,0.0,47504,0,0,0,0,yes,0.9,yes,2,0,0,,,,,,1,6,1,from 9b66b08d; data-plane images unchanged
+20261211,749c6d50,20261211T190004Z,rollback,1,pass,z2,z2,no,0.0,47538,0,0,0,0,yes,1.5,yes,2,0,0,,,,,,1,10,1,from 749c6d50; data-plane images unchanged
